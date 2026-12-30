@@ -1,0 +1,31 @@
+.release-nav {
+  display: flex;
+  gap: .65rem;
+  flex-wrap: wrap;
+  margin: 0 0 1rem;
+}
+.release-nav [aria-pressed="true"] {
+  background: #c7b7ff;
+  color: #151125;
+}
+.release-nav #exit { margin-inline-start: auto; }
+#release-controls { margin-top: 0; }
+.release-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.release-card { margin: 0; min-width: 0; }
+.release-card h3, .release-draft h3 { margin: 0 0 .5rem; font-size: 1.28rem; }
+.release-card select { width: 100%; }
+.release-card .actions { gap: .5rem; flex-wrap: wrap; }
+.release-card details { margin-top: 1rem; }
+.release-card summary { color: #c7b7ff; cursor: pointer; }
+.release-card details img { display: block; margin-top: .75rem; image-rendering: pixelated; }
+.release-review { padding: .45rem 0; border-top: 1px solid #444056; }
+.release-review input { width: auto; accent-color: #c7b7ff; }
+.release-review label { display: flex; align-items: center; gap: .6rem; }
+.release-review p, .release-draft p { margin: .45rem 0; }
+#frankly-grant { margin-top: 1rem; padding: .8rem; border: 1px solid #53496d; border-radius: .8rem; }
+#frankly-code { font: bold clamp(1.1rem, 4vw, 1.65rem) monospace; color: #9cead0; }
+#release-message { overflow-wrap: anywhere; }
+.release-draft { margin-top: 1rem; }
+@media (max-width: 740px) {
+  .release-grid { grid-template-columns: 1fr; }
+}

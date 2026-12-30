@@ -1,0 +1,12 @@
+--- boof_panel.py
++++ boof_panel.py
+@@ -4,0 +5 @@
++import release_panel
+@@ -68 +69,2 @@
+-    if data.get('action') not in ('login','logout','list','issue','revoke'):
++    action = data.get('action')
++    if not isinstance(action, str) or (action not in ('login','logout','list','issue','revoke') and action not in release_panel.ACTIONS):
+@@ -78,0 +81,3 @@
++        if action in release_panel.ACTIONS:
++            status, reply = release_panel.handle(root, data)
++            return handler.reply(status, **reply)

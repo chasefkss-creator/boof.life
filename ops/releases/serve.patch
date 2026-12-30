@@ -1,0 +1,21 @@
+--- serve.py
++++ serve.py
+@@ -39,0 +40,5 @@
++    def do_GET(self):
++        if self.server is dashboard and self.path == '/release':
++            return self.send(200, {'version': item.get('version')})
++        self.send(404, {})
++
+@@ -41 +46 @@
+-        if self.server is issuer and self.path == '/issue':
++        if self.server in (issuer, dashboard) and self.path == '/issue':
+@@ -52,0 +58,4 @@
++dashboard_path = Path('/run/frankly-release-panel/admin.sock')
++dashboard_path.unlink(missing_ok=True)
++dashboard = UnixStreamServer(str(dashboard_path), Handler)
++dashboard_path.chmod(0o660)
+@@ -54 +63 @@
+-issuer.shelf = public.shelf = SimpleNamespace(catalog=lambda: {'frankly': item}, directory=root)
++dashboard.shelf = issuer.shelf = public.shelf = SimpleNamespace(catalog=lambda: {'frankly': item}, directory=root)
+@@ -55,0 +65 @@
++threading.Thread(target=dashboard.serve_forever, daemon=True).start()

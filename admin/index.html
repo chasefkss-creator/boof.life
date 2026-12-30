@@ -7,9 +7,12 @@
   <title>Administration — boof.life</title>
   <link rel="stylesheet" href="/status/status.css">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://house.polecat-arctic.ts.net; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://house.polecat-arctic.ts.net https://api.github.com; base-uri 'none'; object-src 'none'; form-action 'none'">
   <link rel="stylesheet" href="/admin/friends.css">
-  <script src="/admin/friends.js" defer></script>
+  <link rel="stylesheet" href="/admin/releases.css">
+  <script src="/downloads/harbor-builds.js" defer></script>
+  <script src="/admin/releases.js" defer></script>
+  <script src="/admin/friends.js?v=releases1" defer></script>
   <script src="/admin/admin.js" defer></script>
 </head>
 <body>
@@ -21,8 +24,8 @@
     <div id="friends" hidden>
       <div class="banner">
         <div class="eyebrow">Administration</div>
-        <h1>BoofBox Friends</h1>
-        <p>Invite a friend or manage access to a linked device.</p>
+        <h1>Admin panel</h1>
+        <p>Manage friend access and prepare app releases.</p>
       </div>
       <form class="panel inset" id="signin" method="post">
         <h2>Admin sign in</h2>
@@ -41,8 +44,14 @@
       </form>
       <p id="message" role="status"></p>
       <div id="manage" hidden>
+        <nav class="release-nav" aria-label="Administration">
+          <button type="button" id="friends-tab" aria-pressed="true" aria-controls="friend-controls">BoofBox Friends</button>
+          <button type="button" id="releases-tab" aria-pressed="false" aria-controls="release-controls">Releases</button>
+          <button type="button" id="exit">Sign out</button>
+        </nav>
+        <div id="friend-controls">
         <form id="invite" class="panel inset" method="post">
-          <div class="row"><h2>Invite a friend</h2><button type="button" id="exit">Sign out</button></div>
+          <h2>Invite a friend</h2>
           <p>Each code works on one device and expires in 10 minutes.</p>
           <label for="device">Friend or device name (optional)</label>
           <input id="device" maxlength="48" placeholder="Living room TV" autocomplete="off">
@@ -56,6 +65,77 @@
         <section>
           <div class="row"><h2>Devices</h2><button id="reload">Refresh</button></div>
           <div id="devices" class="panel"></div>
+        </section>
+        </div>
+        <section id="release-controls" hidden aria-labelledby="release-heading">
+          <div class="row">
+            <h2 id="release-heading">Releases</h2>
+            <button type="button" id="release-refresh">Refresh builds</button>
+          </div>
+          <p id="release-message" role="status"></p>
+          <div class="release-grid">
+            <section class="panel inset release-card" aria-labelledby="harbor-heading">
+              <h3 id="harbor-heading">Game Harbor</h3>
+              <p id="harbor-current">Loading the public download selection…</p>
+              <div id="harbor-builds" hidden>
+                <label for="release-build">Build</label>
+                <select id="release-build"></select>
+                <label for="release-platform">Platform</label>
+                <select id="release-platform">
+                  <option value="windows">Windows x64</option>
+                  <option value="linux">Linux x64</option>
+                </select>
+                <div class="actions">
+                  <a class="button primary" id="release-asset">Open installer</a>
+                  <a class="button" id="release-notes">Release notes</a>
+                  <a class="button" id="release-sums">Checksums</a>
+                  <button type="button" id="copy-harbor">Copy exact installer link</button>
+                  <button type="button" id="check-harbor">Check installer link</button>
+                </div>
+                <p id="harbor-check" role="status"></p>
+                <div class="release-review">
+                  <label><input type="checkbox" id="harbor-tested" disabled> Installed and tested on this platform</label>
+                  <p id="harbor-reviewed"></p>
+                </div>
+              </div>
+              <details>
+                <summary>Open Game Harbor downloads on another device</summary>
+                <img src="/downloads/qr/game-harbor.png" alt="QR code for the public Game Harbor downloads page" width="144" height="144" loading="lazy">
+              </details>
+            </section>
+            <section class="panel inset release-card" aria-labelledby="frankly-heading">
+              <h3 id="frankly-heading">Frankly</h3>
+              <p id="frankly-current">Loading the Android installer version…</p>
+              <div class="actions">
+                <button type="button" id="issue-frankly" class="primary" disabled>Create Android download code</button>
+                <button type="button" id="check-frankly">Check code entry</button>
+              </div>
+              <p>Each new code replaces any unused code. It expires in 10 minutes and grants one download. Chat and Windows setup have separate invitations.</p>
+              <div id="frankly-grant" hidden>
+                <output id="frankly-code"></output>
+                <p id="frankly-expires"></p>
+                <button type="button" id="copy-frankly">Copy download invite</button>
+              </div>
+              <p id="frankly-check" role="status"></p>
+              <div class="release-review">
+                <label><input type="checkbox" id="frankly-tested" disabled> Installed and tested on Android</label>
+                <p id="frankly-reviewed"></p>
+              </div>
+              <details>
+                <summary>Open Frankly downloads on another device</summary>
+                <img src="/downloads/qr/frankly.png" alt="QR code for the public Frankly download instructions" width="144" height="144" loading="lazy">
+              </details>
+            </section>
+          </div>
+          <section class="panel inset release-draft" aria-labelledby="draft-heading">
+            <h3 id="draft-heading">Draft a What’s New update</h3>
+            <label for="draft-product">App</label>
+            <select id="draft-product"><option value="harbor">Game Harbor</option><option value="frankly">Frankly</option></select>
+            <label for="draft-text">What changed</label>
+            <textarea id="draft-text" rows="3" maxlength="1500"></textarea>
+            <div class="actions"><button type="button" id="copy-draft">Copy update draft</button></div>
+            <p>Review the draft before adding it to What’s New.</p>
+          </section>
         </section>
       </div>
     </div>

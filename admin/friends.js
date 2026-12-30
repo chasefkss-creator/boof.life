@@ -24,6 +24,7 @@
     el('result').hidden = true;
   }
   function lock() {
+    window.boofReleases?.close();
     generation++;
     clearTimeout(expiry);
     clearCode();
@@ -65,17 +66,20 @@
       list.append(item);
     }
   }
+  function request(action, fields={}) {
+    return fetch('https://house.polecat-arctic.ts.net/boof-access/panel',{
+      method:'POST', headers:{'Content-Type':'application/json'}, credentials:'omit', redirect:'error',
+      body:JSON.stringify({session,action,...fields}), signal:AbortSignal.timeout(15000)
+    });
+  }
   async function run(action, fields={}) {
     if (busy && action !== "logout") return;
-    if (action === "logout") { generation++; el("manage").hidden = true; }
+    if (action === "logout") { generation++; window.boofReleases?.close(); el("manage").hidden = true; }
     busy = true;
     const turn = generation;
     tell('Working…');
     try {
-      const response = await fetch('https://house.polecat-arctic.ts.net/boof-access/panel',{
-        method:'POST', headers:{'Content-Type':'application/json'}, credentials:'omit', redirect:'error',
-        body:JSON.stringify({session,action,...fields}), signal:AbortSignal.timeout(15000)
-      });
+      const response = await request(action, fields);
       const data = await response.json();
       if (generation !== turn) return;
       if (response.status === 401) {
@@ -92,6 +96,19 @@
         expiry = setTimeout(lock,900000);
         el('signin').hidden = true;
         el('manage').hidden = false;
+        window.boofReleases?.connect(async (action, fields) => {
+          const currentGeneration = generation;
+          const result = await request(action, fields);
+          const output = await result.json();
+          if (currentGeneration !== generation) throw new Error('Session ended.');
+          if (result.status === 401) {
+            lock();
+            tell('Session expired. Sign in again.');
+            throw new Error('Session expired.');
+          }
+          if (!result.ok) throw new Error(output.error || 'Release request failed.');
+          return output;
+        });
         busy = false;
         return run('list');
       }

@@ -29,6 +29,7 @@ class TestDownloads(unittest.TestCase):
         wrong['assets'][0]['browser_download_url'] = 'https://example.org/other.exe'
         cases = [[release(19), dict(release(20), draft=True), partial, wrong, release(18)],
                  [dict(release(20), prerelease=False), release(19)], [], None]
+        selector = (ROOT/'harbor-builds.js').read_text()
         script = (ROOT/'harbor-release.js').read_text().strip().rstrip(';')
         page = (ROOT/'index.html').read_text()
         section = page[page.index('<section class="panel wide" id="game-harbor"'):].split('</section>')[0]+'</section>'
@@ -49,7 +50,7 @@ class TestDownloads(unittest.TestCase):
                 self.send_response(200)
                 self.send_header('Content-Type','text/html;charset=utf-8')
                 self.end_headers()
-                self.wfile.write(('<main></main><script>(async()=>{'+tests+'})()</script>').encode())
+                self.wfile.write(('<main></main><script>'+selector+'\n(async()=>{'+tests+'})()</script>').encode())
 
             def do_POST(self):
                 results.put(json.loads(self.rfile.read(int(self.headers['Content-Length']))))

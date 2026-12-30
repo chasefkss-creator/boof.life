@@ -67,3 +67,20 @@ is separate. If JavaScript is disabled or the GitHub API is unavailable, the sta
 links remain. When retiring that fallback, update its links, label and
 `data-published` timestamp together. Run `python3 tools/test_harbor_release.py` with
 Firefox installed to test selection, missing files and offline behavior.
+
+## Private release dashboard
+
+Sign in at [boof.life/admin](https://boof.life/admin/) with the existing paired
+browser and open **Releases**. Game Harbor uses the same release picker as the
+public Downloads page. Select a version and platform to copy the exact installer
+link, verify it responds, or record a successful device test.
+
+Frankly shows the Android version loaded by the VPS installer service. Each new
+code replaces any unused code and expires after 10 minutes. Copy the invite only
+to the intended recipient. The Android download code is separate from Windows
+setup and chat access. The dashboard can copy a draft for What’s New.
+
+The paired API uses the deployment files in `ops/releases/`. Frankly’s existing
+issuer also listens on a separate private Unix socket accessible to the BoofBox
+service. The website admin authenticates requests before using that socket.
+Install the backend before publishing its dashboard frontend.
