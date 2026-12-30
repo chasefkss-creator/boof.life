@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://house.polecat-arctic.ts.net; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; connect-src https://house.polecat-arctic.ts.net; base-uri 'none'; object-src 'none'; form-action 'none'">
   <title>Boof Drop · boof.life</title>
   <link rel="stylesheet" href="/status/status.css">
-  <script src="/drop/receive.js" defer></script>
+  <link rel="stylesheet" href="/drop/receive.css">
+  <script src="/drop/receive.js?v=2" defer></script>
 </head>
 <body>
   <header><a class="logo" href="/">boof.life</a><a class="button" href="/admin/">Send a file</a></header>
@@ -19,7 +20,15 @@
       <p id="message" role="status">Open the link from the sender to receive a file or text.</p>
       <div class="actions"><button id="receive" class="primary" hidden>Receive</button></div>
       <textarea id="text" aria-label="Received text" readonly hidden rows="6"></textarea>
-      <div class="actions"><button id="copy" hidden>Copy text</button><a id="save" hidden class="button">Save file</a></div>
+      <div class="actions">
+        <button id="copy" hidden>Copy text</button>
+        <button id="view" aria-controls="preview" aria-expanded="false" hidden>View file</button>
+        <a id="save" hidden class="button">Download file</a>
+      </div>
+      <div id="preview" hidden>
+        <img id="preview-image" width="500" alt="Received image" hidden>
+        <textarea id="preview-text" aria-label="File preview" rows="12" readonly hidden></textarea>
+      </div>
     </section>
   </main>
 </body>
