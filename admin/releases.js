@@ -13,12 +13,8 @@
 
   const tell = message => set('release-message', message);
 
-  function nav(open) {
-    el('friend-controls').hidden = open;
-    el('release-controls').hidden = !open;
-    el('friends-tab').setAttribute('aria-pressed', !open);
-    el('releases-tab').setAttribute('aria-pressed', open);
-    if (open && !opened) {
+  function open() {
+    if (api && !opened) {
       opened = true;
       refresh();
     }
@@ -58,7 +54,6 @@
     }
     el('issue-frankly').disabled = true;
     el('release-refresh').disabled = false;
-    nav(false);
     tell('');
   }
 
@@ -266,8 +261,6 @@
     }
   }
 
-  el('friends-tab').onclick = () => nav(false);
-  el('releases-tab').onclick = () => nav(true);
   el('release-refresh').onclick = refresh;
   el('release-build').onchange = renderHarbor;
   el('release-platform').onchange = renderHarbor;
@@ -298,5 +291,5 @@
     const link = product === 'frankly' ? 'https://boof.life/downloads/#frankly' : harborPage;
     copy(name + ' ' + version + '\n\n' + notes + '\n\n' + link, 'What’s New draft copied.');
   };
-  window.boofReleases = {connect, close};
+  window.boofReleases = {connect, close, open};
 })();

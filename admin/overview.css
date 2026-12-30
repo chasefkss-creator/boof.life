@@ -1,0 +1,41 @@
+#overview-controls { margin-top: 24px }
+#overview-controls small { display: block; font-weight: 400; color: var(--accent, #c9c7dc) }
+#ops-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  padding: 18px 20px;
+  font-variant-numeric: tabular-nums;
+}
+#ops-metrics strong { display: block; font-size: 1.2rem; letter-spacing: -.035em; margin: 3px 0 }
+#ops-metrics meter { display: block; width: 100%; height: 12px; margin-top: 5px }
+.ops-columns, .ops-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+.ops-directory { margin-top: 14px; gap: 10px }
+.ops-directory > * {
+  border-radius: 14px;
+  padding: 13px 18px;
+  font-size: 1rem;
+  text-align: start;
+  color: #d4c7ff;
+  background: #1c1b36;
+  border: 1px solid #45405d;
+}
+.ops-directory a[href]:hover { background: #443663; color: white }
+.ops-directory a:not([href]) { background: #191c2a; color: #c9c7dc }
+.ops-directory a:not([href])::after { content: "Link unavailable"; color: #ffd39d; font-size: .875rem }
+.ops-columns article { padding: 14px 18px }
+.ops-columns .row > div { min-width: 0; flex: 1 }
+.ops-columns .badge { text-transform: capitalize }
+.ops-columns a { color: #c7b7ff }
+@media (max-width: 900px) {
+  #ops-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 700px) {
+  .ops-columns, .ops-directory { grid-template-columns: minmax(0, 1fr); gap: 8px }
+  .release-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+  .release-nav button { padding: 10px 5px }
+  .release-nav #exit { margin: 0 }
+  #ops-metrics { gap: 14px; padding: 14px }
+  #ops-metrics strong { font-size: 1rem }
+  .ops-columns article { padding: 13px }
+}

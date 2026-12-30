@@ -23,3 +23,16 @@ checks are reported separately.
 
 To roll back, restore the original Python files, remove the drop-in and
 `release_panel.py`, reload systemd, and restart both services.
+
+## Admin overview
+
+Install `operations.py` in the same VPS directory as `release_panel.py`.
+Create `/etc/boof-operations-links.json` with the tailnet addresses for
+`jarvis` and `household`. Set ownership to `root:boofbox` and mode 0640.
+Keep that file outside Git. The Overview works with the shortcuts omitted
+when no file is present.
+
+After restarting `boofbox-friends.service`, verify a signed-out overview
+request returns 401 and that the paired view can read the VPS, show services,
+and probe public endpoints. Service states describe systemd units. The backup
+timestamp is the timer’s last trigger. Probes run from the VPS.

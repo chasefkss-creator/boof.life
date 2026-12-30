@@ -86,3 +86,21 @@ The paired API uses the deployment files in `ops/releases/`. Frankly’s existin
 issuer also listens on a separate private Unix socket accessible to the BoofBox
 service. The website admin authenticates requests before using that socket.
 Install the backend before publishing its dashboard frontend.
+
+## Admin overview
+
+After signing in, **Overview** shows VPS uptime, load, memory, disk, service
+states, and the last trigger of the household backup timer. **Check** runs a
+single fixed endpoint probe from the VPS. The public Status page provides
+external uptime history. A timer trigger records when a backup was started.
+
+| Existing panel | Where its controls live |
+| --- | --- |
+| BoofBox Friends and app release handoff | Friends and Releases tabs |
+| Jarvis owner controls, Forge approvals, DBOX builds, App Shelf, and Movie Night | Jarvis shortcut over Tailscale |
+| Household backups, VPS and PC health | Household dashboard over Tailscale |
+| Game Harbor host, invitations, packs and Minecraft server management | Game Harbor and Jarvis |
+| Game Lab, Save Vault and Crash Detective | Desktop tools on the PC |
+
+The Overview backend reads service state and exposes a fixed list of probes.
+Private shortcuts come from a server-side configuration file.

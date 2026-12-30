@@ -23,15 +23,37 @@
     el('digits').textContent = el('until').textContent = '';
     el('result').hidden = true;
   }
-  function lock() {
+  const tabs = ['overview-tab', 'friends-tab', 'releases-tab'].map(el);
+  function navigate(tab) {
+    if (!session || el('manage').hidden) return;
+    for (const item of tabs) {
+      el(item.getAttribute('aria-controls')).hidden = item !== tab;
+      item.setAttribute('aria-pressed', item === tab);
+    }
+    if (tab === el('releases-tab')) window.boofReleases?.open();
+    if (tab === el('friends-tab')) run('list');
+  }
+  for (const tab of tabs) tab.onclick = () => navigate(tab);
+  for (const name of ['friends', 'releases']) {
+    el('ops-' + name).onclick = () => {
+      const tab = el(name + '-tab');
+      navigate(tab);
+      tab.focus();
+    };
+  }
+  function closePanels() {
+    window.boofOverview?.close();
     window.boofReleases?.close();
     generation++;
+    el('manage').hidden = true;
+  }
+  function lock() {
+    closePanels();
     clearTimeout(expiry);
     clearCode();
     session = '';
     el('invite').reset();
     el('signin').reset();
-    el('manage').hidden = true;
     el('signin').hidden = false;
     el('devices').replaceChildren();
     pairing(!localStorage.getItem(key));
@@ -74,7 +96,7 @@
   }
   async function run(action, fields={}) {
     if (busy && action !== "logout") return;
-    if (action === "logout") { generation++; window.boofReleases?.close(); el("manage").hidden = true; }
+    if (action === 'logout') closePanels();
     busy = true;
     const turn = generation;
     tell('Working…');
@@ -92,25 +114,29 @@
       if (action === 'logout') return;
       if (action === 'login') {
         if (data.browser) localStorage.setItem(key,data.browser);
+        if (!data.session) return tell('Sign-in failed. Please try again.');
         session = data.session;
         expiry = setTimeout(lock,900000);
         el('signin').hidden = true;
         el('manage').hidden = false;
-        window.boofReleases?.connect(async (action, fields) => {
+        const send = async (action, fields) => {
           const currentGeneration = generation;
           const result = await request(action, fields);
-          const output = await result.json();
           if (currentGeneration !== generation) throw new Error('Session ended.');
           if (result.status === 401) {
             lock();
             tell('Session expired. Sign in again.');
             throw new Error('Session expired.');
           }
-          if (!result.ok) throw new Error(output.error || 'Release request failed.');
+          const output = await result.json();
+          if (currentGeneration !== generation) throw new Error('Session ended.');
+          if (!result.ok) throw new Error(output.error || 'Request failed.');
           return output;
-        });
-        busy = false;
-        return run('list');
+        };
+        window.boofReleases?.connect(send);
+        navigate(el('overview-tab'));
+        window.boofOverview?.connect(send);
+        return;
       }
       if (action === 'issue') {
         clearCode();
@@ -126,7 +152,7 @@
       if (turn === generation) tell('Couldn’t confirm the request. Check your connection and try refreshing.');
     } finally {
       if (action === "logout") lock();
-      if (action !== 'login' || !session) busy = false;
+      busy = false;
     }
   }
   el('signin').onsubmit = event => {
