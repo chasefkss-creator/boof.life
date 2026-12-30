@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-30T14:15:10.115967+00:00",
+  "checkedAt": "2026-12-30T14:29:45.997526+00:00",
   "services": {
     "website": {
       "ok": true,
       "days": {
         "2026-12-30": {
-          "passed": 52,
-          "total": 52
+          "passed": 53,
+          "total": 53
         }
       }
     },
@@ -14,8 +14,8 @@
       "ok": true,
       "days": {
         "2026-12-30": {
-          "passed": 52,
-          "total": 52
+          "passed": 53,
+          "total": 53
         }
       }
     },
@@ -23,8 +23,8 @@
       "ok": true,
       "days": {
         "2026-12-30": {
-          "passed": 52,
-          "total": 52
+          "passed": 53,
+          "total": 53
         }
       }
     },
@@ -32,17 +32,8 @@
       "ok": true,
       "days": {
         "2026-12-30": {
-          "passed": 52,
-          "total": 52
-        }
-      }
-    },
-    "harbor-guest": {
-      "ok": false,
-      "days": {
-        "2026-12-30": {
-          "passed": 2,
-          "total": 52
+          "passed": 53,
+          "total": 53
         }
       }
     },
@@ -50,8 +41,8 @@
       "ok": true,
       "days": {
         "2026-12-30": {
-          "passed": 52,
-          "total": 52
+          "passed": 53,
+          "total": 53
         }
       }
     },
@@ -59,8 +50,8 @@
       "ok": true,
       "days": {
         "2026-12-30": {
-          "passed": 52,
-          "total": 52
+          "passed": 53,
+          "total": 53
         }
       }
     },
@@ -68,8 +59,8 @@
       "ok": true,
       "days": {
         "2026-12-30": {
-          "passed": 52,
-          "total": 52
+          "passed": 53,
+          "total": 53
         }
       }
     },
@@ -77,8 +68,8 @@
       "ok": true,
       "days": {
         "2026-12-30": {
-          "passed": 52,
-          "total": 52
+          "passed": 53,
+          "total": 53
         }
       }
     }
