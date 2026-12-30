@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install and troubleshoot Game Harbor, Frankly, Frank’s Journey, and HDR Stream Check.">
+  <title>Support · boof.life</title>
+  <link rel="stylesheet" href="/site-pages.css">
+</head>
+<body class="shell">
+  <header class="site-header">
+    <a class="logo" href="/">boof.life</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/downloads/">Downloads</a>
+      <a href="/whats-new/">What’s New</a>
+      <a href="/roadmap/">Roadmap</a>
+      <a aria-current="page" href="/support/">Support</a>
+      <a href="/status/">Status</a>
+    </nav>
+  </header>
+  <main>
+    <div class="page-heading">
+      <h1>Support</h1>
+      <p>Install an app, fix a connection problem, or check for a service outage.</p>
+      <nav class="jump-links" aria-label="Jump to help">
+        <a href="#game-harbor">Game Harbor</a>
+        <a href="#android">Android APKs</a>
+        <a href="#frankly">Frankly</a>
+        <a href="#hdr-stream-check">HDR Stream Check</a>
+        <a href="/status/">Service status</a>
+      </nav>
+    </div>
+    <div class="stack">
+      <section class="panel" id="game-harbor">
+        <h2>Game Harbor</h2>
+        <details class="details">
+          <summary>How do I install it?</summary>
+          <p>On Windows 10 or 11 (x64), close Game Harbor if it’s running, then open the Setup EXE. The preview installer is unsigned. Check the file against the release’s SHA-256 checksum before running it.</p>
+          <p>On Linux x64, extract the ZIP and open <code>Install Game Harbor.sh</code>. The Android Companion handles chat and invitations. Use a gaming PC to host a server or install a Minecraft pack.</p>
+        </details>
+        <details class="details">
+          <summary>Why can’t my friend join?</summary>
+          <ol>
+            <li>Use the same Game Harbor preview on both PCs. Start the game server and keep Game Harbor open during the session.</li>
+            <li>If you’re on different home networks, sign in through <strong>Friends &amp; chat</strong> and send an invite from Game Harbor. A home network address works only on that network.</li>
+            <li>Open <strong>Friends &amp; chat → Connection help</strong> for host or guest troubleshooting. Check <a href="/status/">service status</a> if the online connection fails.</li>
+          </ol>
+        </details>
+        <div class="actions">
+          <a class="button" href="/downloads/#game-harbor">Downloads and checksums</a>
+          <a class="button" href="https://github.com/chasefkss-creator/game-harbor/blob/main/portable/Connection%20guide.md">Connection guide</a>
+        </div>
+      </section>
+      <section class="panel" id="android">
+        <h2>Installing an Android APK</h2>
+        <ol>
+          <li>On your Android device, open the app’s <a href="/downloads/">download link</a>. A QR code can take you to the same app page from another screen.</li>
+          <li>Open the downloaded APK. If Android asks, review the prompt allowing installs from the browser or file manager you used.</li>
+          <li>Follow the Android installer. If Play Protect flags the file, stop and verify the source and release before trying again.</li>
+        </ol>
+        <div class="actions"><a class="button" href="https://support.google.com/android/answer/2812853">About Google Play Protect</a></div>
+      </section>
+      <section class="panel" id="frankly">
+        <h2>Frankly</h2>
+        <details class="details">
+          <summary>My download code was rejected</summary>
+          <p>Check that you entered all 12 digits. Android download codes expire after 10 minutes and work once. If your code expired or was already used, ask the sender for a fresh one.</p>
+        </details>
+        <details class="details">
+          <summary>How do I join a chat or install on Windows?</summary>
+          <p>Ask the sender for a chat invitation to join a conversation. For Windows, use the PC setup link and code from your invitation.</p>
+        </details>
+        <div class="actions"><a class="button" href="/#frankly">Find the Android code entry</a></div>
+      </section>
+      <section class="panel" id="hdr-stream-check">
+        <h2>HDR Stream Check</h2>
+        <p>Extract the ZIP on the Linux PC running Sunshine. Wake the streaming display, open a terminal in the extracted folder, and run <code>python3 hdr_check.py</code>. The live check needs Python 3.9 or later and <code>modetest</code> from libdrm.</p>
+        <p>To see sample output, run <code>python3 hdr_check.py --demo</code>.</p>
+        <div class="actions"><a class="button" href="/downloads/#hdr-stream-check">Get the Linux ZIP</a></div>
+      </section>
+      <section class="panel" id="report">
+        <h2>Report a problem</h2>
+        <p>For a public app issue, include the version, device or operating system, what you tried, and the exact error. Remove invitation codes and other private details before posting. For an invite-only app, contact the person who invited you.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/chasefkss-creator/game-harbor/issues">Game Harbor issues</a>
+          <a class="button" href="https://github.com/chasefkss-creator/hdr-stream-check/issues">HDR Stream Check issues</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <span>© 2026 Chase</span>
+    <a href="/status/">Check service status</a>
+  </footer>
+</body>
+</html>
