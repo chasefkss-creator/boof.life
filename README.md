@@ -4,7 +4,7 @@ The project page at https://boof.life, served by GitHub Pages. App downloads are
 
 ## Android downloads
 
-- [BoofBox Mobile](https://boof.life/downloads/#boofbox) · [GitHub release, APK, and source](https://github.com/chasefkss-creator/boof.life/releases/tag/boofbox-mobile-0.2.1)
+- [BoofBox Mobile](https://boof.life/downloads/#boofbox) · [GitHub release, APK, and source](https://github.com/chasefkss-creator/boof.life/releases/tag/boofbox-mobile-0.2.2)
 - [BoofBox Friends](https://boof.life/downloads/#boofbox-friends) · Android phones and Android TV by invitation
 - [Movie Night](https://boof.life/downloads/#movie-night) · [GitHub release](https://github.com/chasefkss-creator/boof.life/releases/tag/movie-night-0.13.0)
 - [Frank’s Journey](https://boof.life/downloads/#franks-journey) · [GitHub release](https://github.com/chasefkss-creator/boof.life/releases/tag/franks-journey-1.4)
