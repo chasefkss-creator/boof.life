@@ -50,3 +50,20 @@ under `~/.local/share/boof-life-uptime/repo`. Check the latest run with
 Set a service back to Unknown in the editor to hand its live status back to
 the monitor. Missing samples do not count for or against the uptime percentage.
 The page expires automated current statuses after 45 minutes.
+
+## Game Harbor downloads
+
+The downloads page includes a working set of desktop links in HTML. On each page load,
+`downloads/harbor-release.js` checks the 50 most recent public releases of
+`chasefkss-creator/game-harbor`. It uses the newest published release with all three
+uploaded assets, sorted by publication time. GitHub pre-releases display “In testing”.
+
+- Windows uses `Game-Harbor-Lighthouse-Setup-x64.exe`.
+- Linux uses `Game-Harbor-Lighthouse-Preview-N-linux-x64.zip`.
+- Checksums use `SHA256SUMS`.
+
+The optional `Preview-N-` segment works for both desktop files. The Android companion
+is separate. If JavaScript is disabled or the GitHub API is unavailable, the static
+links remain. When retiring that fallback, update its links, label and
+`data-published` timestamp together. Run `python3 tools/test_harbor_release.py` with
+Firefox installed to test selection, missing files and offline behavior.
