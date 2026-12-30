@@ -1,0 +1,49 @@
+[Unit]
+Description=boof.life VPS control helper
+After=dbus.service systemd-journald.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/boof-control/control_helper.py
+Restart=on-failure
+RestartSec=2
+
+# Root is needed for systemctl and the journal. The group only labels the socket.
+User=root
+Group=boofbox
+UMask=0077
+RuntimeDirectory=boof-control
+RuntimeDirectoryMode=0755
+# Keep the maintenance window when this helper restarts.
+RuntimeDirectoryPreserve=yes
+StateDirectory=boof-control
+StateDirectoryMode=0700
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+MemoryMax=128M
+TasksMax=16
+
+[Install]
+WantedBy=multi-user.target

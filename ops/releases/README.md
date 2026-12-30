@@ -45,3 +45,29 @@ The /boof-access/drop route uses the existing Funnel and checks the site origin.
 Uploads require an authenticated admin session. The public receiver submits
 its single-use link secret in a POST body. Release panel actions remain behind
 browser pairing and password authentication.
+
+## Notification Center and VPS controls
+
+Back up the deployed Python modules first. Install alerts.py and control.py
+beside release_panel.py, update release_panel.py and apply alerts.patch to
+the already patched boof_panel.py. Install control_helper.py as root-owned
+0644 at /usr/local/lib/boof-control/control_helper.py. Only the boofbox group
+and root should have access to its socket. The helper receives a fixed set of
+requests. It writes /var/lib/boof-control/audit.jsonl before making changes.
+Include this file in local log rotation. Never give the web process sudo.
+
+Provide /etc/boof-alerts.topic as a root-owned 0600 file holding only the
+owner's Jarvis ntfy topic. Use an empty file for inbox-only installations.
+Keep the topic outside Git. Disable phone delivery before rotating that file.
+Install boof-control.service and boof-alerts.{service,timer} under
+/etc/systemd/system, reload systemd and enable and start boof-control.service
+and boof-alerts.timer. Restart boofbox-friends.service when transfers are idle.
+Check the alerts service result and sign in to verify graphs and backup history.
+Use disposable records or mocks to test actions. Restart requests have a
+30-second cooldown per service and backup requests a five-minute cooldown.
+
+Service and endpoint probes run once per minute. Two consecutive failures
+trigger an alert. Release baselines refresh every ten minutes. No build
+notification is sent on the first successful sample. To roll back, disable
+and stop the timer and helper, stop the alert worker, restore both previous
+panel modules and restart boofbox-friends.service.

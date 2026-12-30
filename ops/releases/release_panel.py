@@ -12,6 +12,8 @@ from urllib.request import Request, urlopen
 import boof_access as access
 import operations
 import drop_store
+import alerts
+import control
 
 FRANKLY_SOCKET = "/run/frankly-release-panel/admin.sock"
 ORIGIN = "https://boof.life"
@@ -25,7 +27,7 @@ COMPANION_FILE = re.compile(r"Game-Harbor-Android-Preview-[0-9]{1,9}\.apk", re.I
 CODE = re.compile(r"[0-9]{12}")
 TARGETS = {"harbor": {"windows", "linux", "android"}, "frankly": {"android"}}
 ACTIONS = {"release-info", "release-issue", "release-check", "release-review",
-           "release-reviewed"} | operations.ACTIONS | drop_store.ACTIONS
+           "release-reviewed"} | operations.ACTIONS | drop_store.ACTIONS | alerts.ACTIONS | control.ACTIONS
 
 
 class FranklyConnection(http.client.HTTPConnection):
@@ -102,6 +104,10 @@ def review(root, data, *, save=False):
 
 def handle(root, data):
     action = data["action"]
+    if action in alerts.ACTIONS:
+        return alerts.handle(root, data)
+    if action in control.ACTIONS:
+        return control.handle(root, data)
     if action in drop_store.ACTIONS:
         return drop_store.manage(data)
     if action in operations.ACTIONS:

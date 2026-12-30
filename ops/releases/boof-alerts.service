@@ -1,0 +1,17 @@
+[Unit]
+Description=Check boof.life and deliver private alerts
+After=network-online.target
+[Service]
+Type=oneshot
+User=boofbox
+Group=boofbox
+ExecStart=/usr/bin/python3 -B /opt/boofbox-friends/jarvis/alerts.py
+LoadCredential=topic:/etc/boof-alerts.topic
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/boofbox/friends
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+TimeoutStartSec=55

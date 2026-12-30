@@ -72,7 +72,10 @@ class TestDownloads(unittest.TestCase):
         self.assertEqual(stable[0],'Lighthouse Preview 20')
         self.assertIn('preview.19',stable[5])
         self.assertEqual(empty,offline)
-        self.assertIn('18 · In testing',offline[0])
+        self.assertRegex(offline[0], r'^Lighthouse Preview [0-9]+ · In testing$')
+        preview = offline[0].split()[2]
+        for link in offline[1:5]:
+            self.assertIn(f'preview.{preview}/' if '/download/' in link else f'preview.{preview}', link)
 
 
 if __name__ == '__main__':

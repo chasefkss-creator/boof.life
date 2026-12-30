@@ -123,3 +123,19 @@ the VPS finishes sending, create a new link. Admins can remove unused links.
 The VPS holds up to 12 transfers totaling 96 MiB in memory. Transfers expire
 after ten minutes and disappear on service restart. The VPS can read the
 contents. Keep transfer links out of public posts.
+
+## Notifications and VPS controls
+
+In Admin → Alerts, review the last 200 notifications and mark them read.
+Phone delivery starts off. To receive generic reminders, subscribe to the Jarvis
+background topic in ntfy and enable phone alerts here. The VPS uses its own
+copy of that topic while your PC is offline. Disable here before changing
+the topic or turning off Jarvis alerts. The VPS cannot report its own total
+outage, so keep external monitoring enabled.
+
+VPS controls shows the last three minutes of measurements collected while
+viewing the tab. It also shows service lifecycle events, backup history and
+recent changes. Restart requests can interrupt connected users. An accepted
+request means systemd queued the action. Check service state or backup
+history for the outcome. Maintenance pauses routine phone notifications
+for 15 minutes to four hours. Access alerts and inbox entries continue.

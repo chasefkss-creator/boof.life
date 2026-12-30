@@ -1,0 +1,9 @@
+--- boof_panel.py
++++ boof_panel.py
+@@ -74,4 +74,6 @@
+         guard.check(who)
+     auth = authenticate(root,data)
++    if action == "login":
++        release_panel.alerts.login(root, auth)
+     if auth is None:
+         if data.get('action') == 'login':

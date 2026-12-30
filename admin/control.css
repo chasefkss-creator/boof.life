@@ -1,0 +1,24 @@
+#control-controls { margin-top: 24px }
+#control-controls small { display: block; font-weight: 400; color: var(--accent, #c9c7dc) }
+.control-graphs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.control-graph { padding: 16px 18px; min-width: 0; font-variant-numeric: tabular-nums }
+.control-graph strong { display: block; font-size: 1.2rem; margin: 3px 0; overflow-wrap: anywhere }
+.control-graph svg { display: block; width: 100%; height: 90px; margin-top: 8px; border-bottom: 1px solid #45405d }
+.control-graph path { fill: none; stroke: #c7b7ff; stroke-width: 2; vector-effect: non-scaling-stroke }
+.control-graph path + path { stroke: #7fd6c2; stroke-dasharray: 5 3 }
+.control-list article { padding: 14px 18px }
+.control-list .row > div { min-width: 0; flex: 1 }
+.control-list strong[data-status], .control-scroll strong[data-status] { color: var(--accent) }
+.control-list .badge { text-transform: capitalize }
+.control-list select { width: auto; max-width: 100% }
+.control-scroll { max-height: 360px; overflow-y: auto }
+@media (max-width: 700px) {
+  .control-graphs { gap: 8px }
+  .control-graph { padding: 12px }
+  .control-graph strong { font-size: 1rem }
+  .control-graph svg { height: 64px }
+  .control-list article { padding: 13px }
+  .control-list .row { flex-wrap: wrap }
+  .control-list .control-wide > div { flex-basis: 100% }
+  .control-list button, .control-list select { min-height: 44px }
+}

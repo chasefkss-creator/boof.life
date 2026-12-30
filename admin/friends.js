@@ -23,7 +23,7 @@
     el('digits').textContent = el('until').textContent = '';
     el('result').hidden = true;
   }
-  const tabs = ['overview-tab', 'friends-tab', 'releases-tab', 'drop-tab'].map(el);
+  const tabs = ['overview-tab', 'friends-tab', 'releases-tab', 'drop-tab', 'alerts-tab', 'control-tab'].map(el);
   function navigate(tab) {
     if (!session || el('manage').hidden) return;
     for (const item of tabs) {
@@ -31,6 +31,9 @@
       item.setAttribute('aria-pressed', item === tab);
     }
     if (tab === el('releases-tab')) window.boofReleases?.open();
+    if (tab === el('control-tab')) window.boofControl?.open();
+    else window.boofControl?.hide();
+    if (tab === el('alerts-tab')) window.boofAlerts?.open();
     if (tab === el('drop-tab')) window.boofDrop.open();
     if (tab === el('friends-tab')) run('list');
   }
@@ -43,6 +46,8 @@
     };
   }
   function closePanels() {
+    window.boofAlerts?.close();
+    window.boofControl?.close();
     window.boofDrop?.close();
     window.boofOverview?.close();
     window.boofReleases?.close();
@@ -148,6 +153,8 @@
           return data.key;
         });
         window.boofReleases?.connect(send);
+        window.boofControl?.connect(send);
+        window.boofAlerts?.connect(send);
         navigate(el('overview-tab'));
         window.boofOverview?.connect(send);
         return;
