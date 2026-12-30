@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-12-30T01:44:34.745247+00:00",
+  "services": {
+    "website": {
+      "ok": true,
+      "days": {
+        "2026-12-30": {
+          "passed": 1,
+          "total": 1
+        }
+      }
+    },
+    "vps": {
+      "ok": true,
+      "days": {
+        "2026-12-30": {
+          "passed": 1,
+          "total": 1
+        }
+      }
+    },
+    "harbor-community": {
+      "ok": true,
+      "days": {
+        "2026-12-30": {
+          "passed": 1,
+          "total": 1
+        }
+      }
+    },
+    "harbor-public": {
+      "ok": true,
+      "days": {
+        "2026-12-30": {
+          "passed": 1,
+          "total": 1
+        }
+      }
+    },
+    "harbor-guest": {
+      "ok": true,
+      "days": {
+        "2026-12-30": {
+          "passed": 1,
+          "total": 1
+        }
+      }
+    },
+    "harbor-minecraft": {
+      "ok": true,
+      "days": {
+        "2026-12-30": {
+          "passed": 1,
+          "total": 1
+        }
+      }
+    },
+    "frankly-downloads": {
+      "ok": true,
+      "days": {
+        "2026-12-30": {
+          "passed": 1,
+          "total": 1
+        }
+      }
+    },
+    "boofbox": {
+      "ok": true,
+      "days": {
+        "2026-12-30": {
+          "passed": 1,
+          "total": 1
+        }
+      }
+    },
+    "tailscale": {
+      "ok": true,
+      "days": {
+        "2026-12-30": {
+          "passed": 1,
+          "total": 1
+        }
+      }
+    }
+  }
+}
