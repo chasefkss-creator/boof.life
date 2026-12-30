@@ -14,11 +14,11 @@
   <script src="/admin/releases.js?v=ops1" defer></script>
   <link rel="stylesheet" href="/admin/overview.css?v=access1">
   <script src="/admin/overview.js?v=access1" defer></script>
-  <script src="/admin/drop.js" defer></script>
+  <script src="/admin/drop.js?v=inbox1" defer></script>
   <link rel="stylesheet" href="/admin/control.css?v=1">
   <script src="/admin/control.js?v=1" defer></script>
   <script src="/admin/alerts.js?v=1" defer></script>
-  <script src="/admin/friends.js?v=control1" defer></script>
+  <script src="/admin/friends.js?v=inbox1" defer></script>
   <script src="/admin/admin.js" defer></script>
 </head>
 <body>
@@ -108,8 +108,8 @@
             <input id="drop-file" type="file">
             <label for="drop-text">Or paste text · up to 64 KiB</label>
             <textarea rows="3" id="drop-text" autocomplete="off" spellcheck="false"></textarea>
-            <p>Anyone with the link can receive it once within 10 minutes. Transfers stay in VPS memory until received, removed or expired.</p>
-            <div class="actions"><button class="primary">Create transfer link</button></div>
+            <p>Files appear here on every signed-in device for 10 minutes after upload. Use a one-time link to share a file with someone outside Admin.</p>
+            <div class="actions"><button class="primary">Add to Boof Drop</button></div>
           </form>
           <p id="drop-status" role="status"></p>
           <div id="drop-items" class="panel"></div>

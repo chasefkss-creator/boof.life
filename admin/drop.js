@@ -2,7 +2,8 @@
   const el = id => document.getElementById('drop-' + id);
   const tell = text => { el('status').textContent = text; };
   const url = key => 'https://boof.life/drop/#' + key;
-  let api, upload, pending, timer, generation = 0, revision = 0;
+  let api, upload, download, pending, timer, generation = 0, revision = 0;
+  const downloads = new Map();
   const submit = el('send').querySelector('button');
 
   function close() {
@@ -10,11 +11,45 @@
     revision++;
     pending?.abort();
     clearTimeout(timer);
-    api = upload = undefined;
+    for (const controller of downloads.values()) controller.abort();
+    downloads.clear();
+    api = upload = download = undefined;
     submit.disabled = false;
     el('send').reset();
     el('items').replaceChildren();
     tell('');
+  }
+
+  async function saveFile(item, button) {
+    if (!download || downloads.has(item.key)) return;
+    const turn = generation;
+    const controller = new AbortController();
+    downloads.set(item.key, controller);
+    const timeout = setTimeout(() => controller.abort(), 600000);
+    button.disabled = true;
+    tell('Downloading ' + item.name + '…');
+    try {
+      const blob = await download(item.key, controller.signal);
+      if (turn !== generation) return;
+      if (blob.size !== item.size) throw new Error('Incomplete download. Try again.');
+      const link = document.createElement('a');
+      const objectUrl = URL.createObjectURL(blob);
+      link.href = objectUrl;
+      link.download = item.name;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+      tell(item.name + ' is ready to save.');
+    } catch (error) {
+      if (turn === generation) tell(error.name === 'AbortError' ? 'Download timed out.' : error.message);
+    } finally {
+      clearTimeout(timeout);
+      if (turn === generation) {
+        downloads.delete(item.key);
+        button.disabled = false;
+      }
+    }
   }
 
   function row(item) {
@@ -45,7 +80,13 @@
     remove.onclick = () => {
       if (confirm('Remove this transfer and invalidate its link?')) list(item.key);
     };
-    actions.append(copy, link, remove);
+    const save = document.createElement('button');
+    save.textContent = 'Download';
+    save.className = 'primary';
+    save.onclick = () => saveFile(item, save);
+    actions.append(save);
+    if (!item.linkUsed) actions.append(copy, link);
+    actions.append(remove);
     article.append(label, info, actions);
     return article;
   }
@@ -60,10 +101,9 @@
       const items = result.items;
       el('items').replaceChildren(...items.map(row));
       if (!items.length) tell('No active transfers.');
-      else {
-        tell(key ? 'Transfer removed.' : 'Open on another paired device or copy a link.');
-        timer = setTimeout(() => list(), 30000);
-      }
+      else tell(key ? 'File removed.' : 'Available on your signed-in devices until the time shown.');
+      const nextExpiry = Math.min(...items.map(item => item.expires * 1000));
+      timer = setTimeout(() => list(), Math.max(1000, Math.min(15000, nextExpiry - Date.now())));
     } catch {
       if (turn === revision) {
         tell('Couldn’t refresh transfers. Retrying in 30 seconds.');
@@ -103,5 +143,5 @@
     }
   };
   el('refresh').onclick = () => list();
-  window.boofDrop = {connect(send, transfer) { close(); api = send; upload = transfer; }, open: list, close};
+  window.boofDrop = {connect(send, transfer, fetchFile) { close(); api = send; upload = transfer; download = fetchFile; }, open: list, close};
 })();

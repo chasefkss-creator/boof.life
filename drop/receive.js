@@ -3,7 +3,7 @@
   window.addEventListener('hashchange', () => location.reload());
   window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
   const key = location.hash.slice(1);
-  if (!/^[\w-]{43}$/.test(key) || self !== top) return;
+  if (self !== top) return;
   const tell = text => { el('message').textContent = text; };
   async function request(action) {
     const result = await fetch('https://house.polecat-arctic.ts.net/boof-access/drop', {
@@ -19,6 +19,50 @@
   const textExtensions = /^(txt|md|csv|tsv|log|json|xml|html?|css|js|yaml|yml|ini)$/;
   let item, objectUrl, previewUrl, receivedFile, previewType, expiresAt, expiryTimer;
   let leaving = false;
+  let savedId;
+  let database;
+
+  function openDatabase() {
+    if (database) return database;
+    database = new Promise((resolve, reject) => {
+      const request = indexedDB.open('boof-drop', 1);
+      request.onupgradeneeded = () => {
+        const files = request.result.createObjectStore('files');
+        files.createIndex('expiry', 'expiresAt');
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    return database;
+  }
+
+  async function withFiles(mode, operation) {
+    const db = await openDatabase();
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction('files', mode);
+      const request = operation(transaction.objectStore('files'));
+      transaction.oncomplete = () => resolve(request?.result);
+      transaction.onabort = () => reject(transaction.error);
+    });
+  }
+
+  function purgeExpired() {
+    return withFiles('readwrite', files => {
+      const scan = files.index('expiry').openCursor(IDBKeyRange.upperBound(Date.now()));
+      scan.onsuccess = () => {
+        const cursor = scan.result;
+        if (cursor) {
+          cursor.delete();
+          cursor.continue();
+        }
+      };
+    });
+  }
+
+  function showExpired() {
+    el('name').textContent = 'File expired';
+    tell('This browser’s 10-minute copy has expired. Ask the sender for a new link.');
+  }
 
   function clearFile() {
     clearTimeout(expiryTimer);
@@ -37,8 +81,8 @@
     if (!objectUrl) return false;
     if (Date.now() < expiresAt) return true;
     clearFile();
-    el('name').textContent = 'File expired';
-    tell('This browser’s 10-minute copy has expired. Ask the sender for a new link.');
+    if (savedId) withFiles('readwrite', files => files.delete(savedId)).catch(() => {});
+    showExpired();
     return false;
   }
 
@@ -46,19 +90,21 @@
     if (fileAvailable()) expiryTimer = setTimeout(checkExpiry, expiresAt - Date.now());
   }
 
-  function keepFile(blob) {
-    const extension = item.name.split('.').pop().toLowerCase();
+  function displayFile({blob, name, expiresAt: deadline}) {
+    el('name').textContent = name;
+    const extension = name.split('.').pop().toLowerCase();
     receivedFile = blob;
     previewType = Object.hasOwn(imageTypes, extension) ? imageTypes[extension] :
       textExtensions.test(extension) ? 'text' : undefined;
-    expiresAt = Date.now() + keepFor;
+    expiresAt = deadline;
     objectUrl = URL.createObjectURL(blob);
     el('save').href = objectUrl;
-    el('save').download = item.name;
+    el('save').download = name;
     el('save').hidden = false;
     el('view').hidden = !previewType;
     tell('Available in this tab until ' + new Date(expiresAt).toLocaleTimeString() + '.'
       + (previewType ? '' : ' Download to open this file type.'));
+    if (!savedId) tell(el('message').textContent + ' Browser storage is unavailable. Keep this page open.');
     checkExpiry();
   }
 
@@ -89,6 +135,21 @@
   };
   window.addEventListener('focus', fileAvailable);
   document.addEventListener('visibilitychange', fileAvailable);
+  purgeExpired().catch(() => {});
+  if (!/^[\w-]{43}$/.test(key)) {
+    savedId = history.state?.boofDropFile;
+    if (!savedId) return;
+    tell('Restoring file…');
+    try {
+      const record = await withFiles('readonly', files => files.get(savedId));
+      if (leaving) return;
+      if (!record || record.expiresAt <= Date.now()) return showExpired();
+      displayFile(record);
+    } catch {
+      if (!leaving) tell('Couldn’t restore this file. Check browser storage or ask the sender for a new link.');
+    }
+    return;
+  }
   try {
     tell('Checking link…');
     item = await (await request('info')).json();
@@ -104,14 +165,24 @@
       const blob = await (await request('receive')).blob();
       if (blob.size !== item.size) throw new Error('Incomplete transfer. Ask the sender for a fresh link.');
       if (leaving) return;
-      history.replaceState(null, '', location.pathname);
       el('receive').hidden = true;
       if (item.kind === 'text') {
+        history.replaceState(null, '', location.pathname);
         el('text').value = await blob.text();
         el('text').hidden = el('copy').hidden = false;
         tell('Received. The link has been used.');
       } else {
-        keepFile(blob);
+        const record = {blob, name: item.name, expiresAt: Date.now() + keepFor};
+        const id = crypto.randomUUID();
+        // Store the ID before the write so a refresh can restore a completed write.
+        history.replaceState({boofDropFile: id}, '', location.pathname);
+        try {
+          await withFiles('readwrite', files => files.put(record, id));
+          savedId = id;
+        } catch {
+          if (!leaving) history.replaceState(null, '', location.pathname);
+        }
+        if (!leaving) displayFile(record);
       }
     } catch (error) { tell(error.message + ' If the link no longer works, ask the sender for a new one.'); el('receive').disabled = false; }
   };

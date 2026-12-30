@@ -39,7 +39,7 @@ def manage(data):
             return 400, {'error': 'Invalid transfer.'}
         discard(key)
     with lock:
-        rows = [dict(details(item), key=key) for key, item in entries.items() if active(key)]
+        rows = [dict(details(item), key=key, linkUsed=item.get('link_used', False)) for key, item in entries.items() if active(key)]
     return 200, {'items': rows[::-1]}
 
 
@@ -97,26 +97,35 @@ def handle(handler, root, panel):
     data = handler.object(256)
     key = data.get('key')
     action = data.get('action')
-    if not isinstance(key, str) or action not in ('info', 'receive'):
+    if not isinstance(key, str) or action not in ('info', 'receive', 'admin-download'):
         return handler.reply(400, error='Invalid transfer request.')
+    private = action == 'admin-download'
+    if private:
+        session = handler.headers.get('Authorization', '').removeprefix('Bearer ')
+        if panel.authenticate(root, {'action': action, 'session': session}) is not True:
+            return handler.reply(401, error='Sign in again.')
     with lock:
         item = active(key)
-        if not item or item.get('claimed'):
+        if not item or (not private and (item.get('claimed') or item.get('link_used'))):
             status, reply = 404, {'error': 'Link unavailable. It may be in use, expired, removed or already used.'}
         elif action == 'info':
             status, reply = 200, details(item)
         elif not slots.acquire(blocking=False):
             status, reply = 503, {'error': 'Transfers busy. Try again shortly.'}
         else:
-            item['claimed'] = True
+            if not private:
+                item['claimed'] = True
             status = None
     if status:
         return handler.reply(status, **reply)
     try:
         result = handler.send(200, item['content'], 'application/octet-stream', Content_Disposition='attachment')
-        discard(key)
+        if not private:
+            with lock:
+                item['link_used'] = True
         return result
     finally:
-        with lock:
-            item['claimed'] = False
+        if not private:
+            with lock:
+                item['claimed'] = False
         slots.release()

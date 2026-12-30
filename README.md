@@ -114,11 +114,15 @@ linked devices alone. Neither action cancels existing Boof Drop links.
 ## Boof Drop
 
 Sign in to Admin and choose Boof Drop to send a file (up to 32 MiB) or pasted
-text (up to 64 KiB). Send the link privately or open the transfer list on a
-second paired browser. The person who opens the link can see the filename and
+text (up to 64 KiB). Open Admin → Boof Drop on any paired and signed-in
+device to download it for ten minutes after upload. Downloads leave the
+file in the inbox until it expires or you remove it. To share with someone
+outside Admin, send the optional one-time link privately. The person who opens the link can see the filename and
 size. Pressing Receive reserves the link until the VPS finishes sending.
 A failed server write releases the reservation. If a connection fails after
-the VPS finishes sending, create a new link. Admins can remove unused links.
+the VPS finishes sending, create a new link. A successful receive consumes the shared link. The file stays in Admin
+until its original expiry or removal. The receive page keeps its own
+ten-minute browser copy and uses browser storage to survive refreshes.
 
 The VPS holds up to 12 transfers totaling 96 MiB in memory. Transfers expire
 after ten minutes and disappear on service restart. The VPS can read the

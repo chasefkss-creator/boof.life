@@ -151,6 +151,19 @@
           const data = await result.json();
           if (!result.ok) throw new Error(data.error || 'Upload failed.');
           return data.key;
+        }, async (key, signal) => {
+          const currentGeneration = generation;
+          const result = await fetch('https://house.polecat-arctic.ts.net/boof-access/drop', {
+            method: 'POST', credentials: 'omit', redirect: 'error', signal,
+            headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + session},
+            body: JSON.stringify({action: 'admin-download', key})
+          });
+          if (result.status === 401 && currentGeneration === generation) {
+            lock();
+            tell('Session expired. Sign in again.');
+          }
+          if (!result.ok) throw new Error((await result.json()).error || 'Download failed.');
+          return result.blob();
         });
         window.boofReleases?.connect(send);
         window.boofControl?.connect(send);

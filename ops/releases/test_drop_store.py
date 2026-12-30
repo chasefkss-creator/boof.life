@@ -50,6 +50,22 @@ class Transfers(unittest.TestCase):
         self.assertEqual(sorted(status for status, _ in reads), [200, 404])
         self.assertIn((200, b'hello'), reads)
 
+    def test_admin_inbox_survives_downloads_and_one_time_link(self):
+        _, uploaded = Request(b'hello').run()
+        admin = Request(action='admin-download', **uploaded)
+        signed_out = Request(action='admin-download', **uploaded)
+        del signed_out.headers['Authorization']
+        self.assertEqual(signed_out.run()[0], 401)
+        self.assertEqual(admin.run(), (200, b'hello'))
+        self.assertEqual(Request(action='receive', **uploaded).run(), (200, b'hello'))
+        self.assertEqual(Request(action='receive', **uploaded).run()[0], 404)
+        self.assertEqual(admin.run(), (200, b'hello'))
+        listed = drop.manage({'action': 'drop-list'})[1]['items'][0]
+        self.assertTrue(listed['linkUsed'])
+        with patch('drop_store.time.time', return_value=listed['expires']):
+            self.assertEqual(admin.run()[0], 404)
+            self.assertEqual(drop.manage({'action': 'drop-list'})[1]['items'], [])
+
     def test_interruption_and_capacity(self):
         _, uploaded = Request(b'data').run()
         req = Request(action='receive', **uploaded)
