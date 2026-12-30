@@ -73,7 +73,9 @@ Firefox installed to test selection, missing files and offline behavior.
 Sign in at [boof.life/admin](https://boof.life/admin/) with the existing paired
 browser and open **Releases**. Game Harbor uses the same release picker as the
 public Downloads page. Select a version and platform to copy the exact installer
-link, verify it responds, or record a successful device test.
+link, verify it responds, or record a successful device test. The Android
+Companion follows its own APK link from Downloads and keeps a separate test
+record from the desktop builds.
 
 Frankly shows the Android version loaded by the VPS installer service. Each new
 code replaces any unused code and expires after 10 minutes. Copy the invite only

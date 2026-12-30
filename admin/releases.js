@@ -7,8 +7,9 @@
   const franklyPage = 'https://boof.life/#frankly';
   const platformLabel = {windows: 'Windows x64', linux: 'Linux x64', android: 'Android'};
   let api, session = 0, refreshId = 0, builds = [], franklyVersion = '';
-  let code, codeTimer, opened = false;
-  const reviewIds = {harbor: 0, frankly: 0};
+  let companion, code, codeTimer, opened = false;
+  const products = ['harbor', 'companion', 'frankly'];
+  const reviewIds = {harbor: 0, companion: 0, frankly: 0};
 
   const tell = message => set('release-message', message);
 
@@ -37,13 +38,17 @@
     api = undefined;
     opened = false;
     builds = [];
+    companion = undefined;
     franklyVersion = '';
     clearCode();
     el('draft-text').value = '';
     el('harbor-builds').hidden = true;
+    el('companion-build').hidden = true;
     el('release-build').replaceChildren();
-    for (const id of ['release-asset', 'release-notes', 'release-sums']) el(id).removeAttribute('href');
-    for (const product of ['harbor', 'frankly']) {
+    for (const id of ['release-asset', 'release-notes', 'release-sums', 'companion-asset', 'companion-notes', 'companion-sums']) {
+      el(id).removeAttribute('href');
+    }
+    for (const product of products) {
       reviewIds[product]++;
       el(product + '-tested').disabled = true;
       el(product + '-tested').checked = false;
@@ -67,6 +72,9 @@
   }
 
   function choice(product) {
+    if (product === 'companion') {
+      return {product: 'harbor', version: companion?.reviewKey, target: 'android'};
+    }
     return product === 'frankly'
       ? {product, version: franklyVersion, target: 'android'}
       : {product, version: selected()?.tag, target: el('release-platform').value};
@@ -112,7 +120,33 @@
     review('harbor');
   }
 
-  async function publicFallback() {
+  function readCompanion(href) {
+    const prefix = 'https://github.com/' + harborRepository + '/releases/';
+    if (!href?.startsWith(prefix)) return undefined;
+    const match = /^download\/([a-z0-9][a-z0-9._-]{0,74})\/(Game-Harbor-Android-Preview-([0-9]{1,9})\.apk)$/i
+      .exec(href.slice(prefix.length));
+    if (!match) return undefined;
+    const [, tag, filename, preview] = match;
+    return {
+      apk: href, filename, tag, label: 'Preview ' + preview,
+      reviewKey: tag + '-android-' + preview,
+      notes: prefix + 'tag/' + tag,
+      sums: prefix + 'download/' + tag + '/SHA256SUMS'
+    };
+  }
+
+  function renderCompanion() {
+    el('companion-build').hidden = !companion;
+    set('companion-check', '');
+    set('companion-current', companion ? 'Downloads page: ' + companion.label : 'Couldn’t find the public Android APK.');
+    if (!companion) return;
+    el('companion-asset').href = companion.apk;
+    el('companion-notes').href = companion.notes;
+    el('companion-sums').href = companion.sums;
+    review('companion');
+  }
+
+  async function publicDownloads() {
     const response = await fetch('/downloads/', {cache: 'no-store', signal: AbortSignal.timeout(6000)});
     if (!response.ok) throw new Error('Couldn’t read the Downloads page.');
     const page = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -121,9 +155,10 @@
     const tag = href('notes')?.split('/').at(-1);
     const published = panel?.dataset.published;
     const files = ['windows', 'linux', 'sums'].map(field => href(field)).filter(Boolean);
-    return selectHarborBuilds([{tag_name: tag, published_at: published, prerelease: /In testing/i.test(
+    const desktop = selectHarborBuilds([{tag_name: tag, published_at: published, prerelease: /In testing/i.test(
       panel?.querySelector('[data-harbor="badge"]')?.textContent || ''
     ), assets: files.map(url => ({state: 'uploaded', size: 1, name: url.split('/').at(-1), browser_download_url: url}))}])[0];
+    return {desktop, android: readCompanion(href('companion'))};
   }
 
   async function liveBuilds() {
@@ -141,11 +176,12 @@
     el('issue-frankly').disabled = true;
     tell('Checking release sources…');
     const [metadata, fallback, android] = await Promise.allSettled([
-      liveBuilds(), publicFallback(), api('release-info', {})
+      liveBuilds(), publicDownloads(), api('release-info', {})
     ]);
     if (turn !== refreshId) return;
     const published = metadata.status === 'fulfilled' ? metadata.value : [];
-    const backup = fallback.status === 'fulfilled' ? fallback.value : undefined;
+    const downloads = fallback.status === 'fulfilled' ? fallback.value : {};
+    const backup = downloads.desktop;
     const live = published[0] && (!backup || published[0].published >= backup.published);
     const current = live ? published[0] : backup;
     builds = current ? [current, ...published.filter(row => row.tag !== current.tag)] : [];
@@ -158,6 +194,8 @@
       ? 'Downloads page: ' + current.label + (current.testing ? ' · In testing' : '') + (live ? '' : ' · Site fallback')
       : 'Couldn’t find the public desktop build.');
     renderHarbor();
+    companion = downloads.android;
+    renderCompanion();
     franklyVersion = android.status === 'fulfilled' ? android.value.version : '';
     set('frankly-current', franklyVersion
       ? 'Android installer: ' + franklyVersion : 'Couldn’t verify the Android installer version.');
@@ -171,19 +209,25 @@
     if (!api) return;
     const button = el('check-' + product);
     const fields = choice(product);
-    if (product === 'harbor' && !fields.version) return;
-    const asset = selected()?.[fields.target];
-    if (asset) fields.filename = new URL(asset).pathname.split('/').at(-1);
+    const selection = fields.version;
+    if (product !== 'frankly' && !selection) return;
+    if (product === 'companion') {
+      fields.version = companion.tag;
+      fields.filename = companion.filename;
+    } else if (product === 'harbor') {
+      fields.filename = new URL(selected()[fields.target]).pathname.split('/').at(-1);
+    }
     const turn = session;
     button.disabled = true;
     set(product + '-check', 'Checking…');
     try {
       const result = await api('release-check', fields);
-      if (turn !== session || (product === 'harbor' && (selected()?.tag !== fields.version
-          || el('release-platform').value !== fields.target))) return;
-      set(product + '-check', result.passed
-        ? (product === 'harbor' ? platformLabel[fields.target] + ' installer responded.' : 'Android code entry responded.')
-        : 'The download endpoint returned an unexpected result.');
+      const current = choice(product);
+      if (turn !== session || current.version !== selection || current.target !== fields.target) return;
+      const success = product === 'frankly'
+        ? 'Android code entry responded.'
+        : platformLabel[fields.target] + ' installer responded.';
+      set(product + '-check', result.passed ? success : 'The download endpoint returned an unexpected result.');
     } catch {
       if (turn === session) set(product + '-check', 'Couldn’t verify the download endpoint.');
     } finally {
@@ -227,7 +271,7 @@
   el('release-refresh').onclick = refresh;
   el('release-build').onchange = renderHarbor;
   el('release-platform').onchange = renderHarbor;
-  for (const product of ['harbor', 'frankly']) {
+  for (const product of products) {
     el('check-' + product).onclick = () => check(product);
     el(product + '-tested').onchange = () => review(product, true);
   }
@@ -238,19 +282,20 @@
       + ' to download Frankly. The code works once and expires at '
       + new Date(code.expires * 1000).toLocaleTimeString() + '.', 'Frankly download invite copied.');
   };
+  el('copy-companion').onclick = () => copy(companion?.apk, 'Android APK link copied.');
   el('copy-harbor').onclick = () => copy(selected()?.[el('release-platform').value], 'Installer link copied.');
   el('copy-draft').onclick = () => {
     const product = el('draft-product').value;
     const build = selected();
     const version = product === 'harbor'
       ? (build ? build.label + (build.testing ? ' · In testing' : '') : '')
-      : franklyVersion;
+      : (product === 'companion' ? companion?.label : franklyVersion);
     const notes = el('draft-text').value.trim();
     if (!notes || !version) {
       return tell('Select an available build and enter what changed.');
     }
-    const name = product === 'harbor' ? 'Game Harbor' : 'Frankly';
-    const link = product === 'harbor' ? harborPage : 'https://boof.life/downloads/#frankly';
+    const name = {harbor: 'Game Harbor', companion: 'Game Harbor Android Companion', frankly: 'Frankly'}[product];
+    const link = product === 'frankly' ? 'https://boof.life/downloads/#frankly' : harborPage;
     copy(name + ' ' + version + '\n\n' + notes + '\n\n' + link, 'What’s New draft copied.');
   };
   window.boofReleases = {connect, close};

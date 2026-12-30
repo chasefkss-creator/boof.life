@@ -13,6 +13,8 @@
 .release-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .release-card { margin: 0; min-width: 0; }
 .release-card h3, .release-draft h3 { margin: 0 0 .5rem; font-size: 1.28rem; }
+.release-companion { border-top: 1px solid #444056; margin-top: 1rem; padding-top: .9rem; }
+.release-companion h4 { margin: 0; font-size: 1.08rem; }
 .release-card select { width: 100%; }
 .release-card .actions { gap: .5rem; flex-wrap: wrap; }
 .release-card details { margin-top: 1rem; }

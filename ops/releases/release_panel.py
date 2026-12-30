@@ -19,8 +19,9 @@ VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,95}")
 HARBOR_FILE = re.compile(
     r"Game-Harbor-Lighthouse-(?:Preview-[0-9]+-)?(?:Setup-x64\.exe|linux-x64\.zip)", re.I
 )
+COMPANION_FILE = re.compile(r"Game-Harbor-Android-Preview-[0-9]{1,9}\.apk", re.I)
 CODE = re.compile(r"[0-9]{12}")
-TARGETS = {"harbor": {"windows", "linux"}, "frankly": {"android"}}
+TARGETS = {"harbor": {"windows", "linux", "android"}, "frankly": {"android"}}
 ACTIONS = {"release-info", "release-issue", "release-check", "release-review", "release-reviewed"}
 
 
@@ -57,7 +58,8 @@ def check_handoff(data):
             with error:
                 return {"passed": error.code == 400 and b"Download unavailable." in error.read(256)}
     version, name = data.get("version"), data.get("filename")
-    if product != "harbor" or not valid(VERSION, version) or not valid(HARBOR_FILE, name):
+    pattern = COMPANION_FILE if data.get("target") == "android" else HARBOR_FILE
+    if product != "harbor" or not valid(VERSION, version) or not valid(pattern, name):
         raise ValueError("Invalid Game Harbor asset")
     with urlopen(Request(f"{HARBOR_BASE}{version}/{name}", method="HEAD"), timeout=6) as response:
         return {"passed": response.status == 200}

@@ -9,9 +9,9 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://house.polecat-arctic.ts.net https://api.github.com; base-uri 'none'; object-src 'none'; form-action 'none'">
   <link rel="stylesheet" href="/admin/friends.css">
-  <link rel="stylesheet" href="/admin/releases.css">
+  <link rel="stylesheet" href="/admin/releases.css?v=companion1">
   <script src="/downloads/harbor-builds.js" defer></script>
-  <script src="/admin/releases.js" defer></script>
+  <script src="/admin/releases.js?v=companion1" defer></script>
   <script src="/admin/friends.js?v=releases1" defer></script>
   <script src="/admin/admin.js" defer></script>
 </head>
@@ -98,6 +98,24 @@
                   <p id="harbor-reviewed"></p>
                 </div>
               </div>
+              <section class="release-companion" aria-labelledby="companion-heading">
+                <h4 id="companion-heading">Android Companion</h4>
+                <p id="companion-current">Loading the Android Companion build…</p>
+                <div id="companion-build" hidden>
+                  <div class="actions">
+                    <a class="button primary" id="companion-asset">Open APK</a>
+                    <a class="button" id="companion-notes">Release notes</a>
+                    <a class="button" id="companion-sums">Checksums</a>
+                    <button type="button" id="copy-companion">Copy APK link</button>
+                    <button type="button" id="check-companion">Check APK link</button>
+                  </div>
+                  <p id="companion-check" role="status"></p>
+                  <div class="release-review">
+                    <label><input type="checkbox" id="companion-tested" disabled> Installed and tested on Android</label>
+                    <p id="companion-reviewed"></p>
+                  </div>
+                </div>
+              </section>
               <details>
                 <summary>Open Game Harbor downloads on another device</summary>
                 <img src="/downloads/qr/game-harbor.png" alt="QR code for the public Game Harbor downloads page" width="144" height="144" loading="lazy">
@@ -130,7 +148,7 @@
           <section class="panel inset release-draft" aria-labelledby="draft-heading">
             <h3 id="draft-heading">Draft a What’s New update</h3>
             <label for="draft-product">App</label>
-            <select id="draft-product"><option value="harbor">Game Harbor</option><option value="frankly">Frankly</option></select>
+            <select id="draft-product"><option value="harbor">Game Harbor</option><option value="companion">Game Harbor Android Companion</option><option value="frankly">Frankly</option></select>
             <label for="draft-text">What changed</label>
             <textarea id="draft-text" rows="3" maxlength="1500"></textarea>
             <div class="actions"><button type="button" id="copy-draft">Copy update draft</button></div>
