@@ -1,19 +1,24 @@
-"""Read-only admin Overview actions called after website admin authentication."""
+"""Admin Overview actions called after website admin authentication."""
 
 import ipaddress
 import json
 import re
 import shutil
 import socket
+import sqlite3
 import subprocess
 import time
+from contextlib import closing
 from datetime import datetime, timezone
 from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-ACTIONS = {"ops-overview", "ops-check"}
+import boof_access as access
+
+ACCESS_ACTIONS = {"ops-revoke-browsers", "ops-cancel-codes"}
+ACTIONS = {"ops-overview", "ops-check"} | ACCESS_ACTIONS
 
 SERVICES = {
     "frankly-chat.service": "Frankly chat",
@@ -250,10 +255,57 @@ def check(check_id):
     return {"id": check_id, "ok": ok, "message": passed if ok else failed}
 
 
-def handle(data):
-    if data.get("action") == "ops-overview":
-        return 200, overview()
+def access_counts(db, current, now):
+    def count(query, *values):
+        return db.execute("SELECT count(*) FROM " + query, values).fetchone()[0]
+
+    return {
+        "browsers": count("panel WHERE kind='browser' AND expiry>?", now),
+        "otherSessions": count("panel WHERE kind='session' AND expiry>? AND key<>?", now, current),
+        "pairingCodes": count("panel WHERE kind='pair' AND expiry>?", now),
+        "friendCodes": count("devices WHERE device IS NULL AND active AND expires>?", now),
+    }
+
+
+def read_access(root, session):
+    try:
+        with closing(access.connect(root)) as db:
+            return access_counts(db, access.digest(session), int(time.time()))
+    except sqlite3.Error:
+        return None
+
+
+def change_access(root, action, session):
+    current = access.digest(session)
+    try:
+        with closing(access.connect(root)) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            now = int(time.time())
+            # Another session may have revoked this one since it was authenticated.
+            if not db.execute("SELECT 1 FROM panel WHERE kind='session' AND key=? AND expiry>?",
+                              (current, now)).fetchone():
+                return 401, {"error": "Sign in again."}
+            if action == "ops-revoke-browsers":
+                # Includes this browser's pairing and any unused pairing code.
+                db.execute("DELETE FROM panel WHERE kind IN ('browser','session','pair') AND key<>?", (current,))
+            else:
+                # A linked device can still hold its code, so match on device, not code.
+                db.execute("UPDATE devices SET active=0, code=NULL WHERE device IS NULL AND active")
+            return 200, {"access": access_counts(db, current, now)}
+    except sqlite3.Error:
+        return 503, {"error": "Access could not be changed. Try again shortly."}
+
+
+def handle(root, data):
+    action = data.get("action")
+    if action == "ops-overview" or action in ACCESS_ACTIONS:
+        session = data.get("session")
+        if not isinstance(session, str):
+            return 401, {"error": "Sign in again."}
+        if action in ACCESS_ACTIONS:
+            return change_access(root, action, session)
+        return 200, {**overview(), "access": read_access(root, session)}
     check_id = data.get("id")
-    if data.get("action") != "ops-check" or not isinstance(check_id, str) or check_id not in CHECKS:
+    if action != "ops-check" or not isinstance(check_id, str) or check_id not in CHECKS:
         return 400, {"error": "Invalid operations request."}
     return 200, check(check_id)

@@ -12,9 +12,10 @@
   <link rel="stylesheet" href="/admin/releases.css?v=companion1">
   <script src="/downloads/harbor-builds.js" defer></script>
   <script src="/admin/releases.js?v=ops1" defer></script>
-  <link rel="stylesheet" href="/admin/overview.css?v=ops1">
-  <script src="/admin/overview.js?v=ops1" defer></script>
-  <script src="/admin/friends.js?v=ops1" defer></script>
+  <link rel="stylesheet" href="/admin/overview.css?v=access1">
+  <script src="/admin/overview.js?v=access1" defer></script>
+  <script src="/admin/drop.js" defer></script>
+  <script src="/admin/friends.js?v=drop1" defer></script>
   <script src="/admin/admin.js" defer></script>
 </head>
 <body>
@@ -50,6 +51,7 @@
           <button type="button" id="overview-tab" aria-pressed="true" aria-controls="overview-controls">Overview</button>
           <button type="button" id="friends-tab" aria-pressed="false" aria-controls="friend-controls">BoofBox Friends</button>
           <button type="button" id="releases-tab" aria-pressed="false" aria-controls="release-controls">Releases</button>
+          <button type="button" id="drop-tab" aria-pressed="false" aria-controls="drop-controls">Boof Drop</button>
           <button type="button" id="exit">Sign out</button>
         </nav>
         <section id="overview-controls" aria-labelledby="overview-heading">
@@ -80,6 +82,19 @@
               <p>Checks run from the VPS. See <a href="/status/" target="_blank" rel="noopener noreferrer">public uptime history ↗</a> for external checks.</p>
             </section>
           </div>
+        </section>
+        <section id="drop-controls" hidden>
+          <div class="row"><h2>Boof Drop</h2><button type="button" id="drop-refresh">Refresh</button></div>
+          <form id="drop-send" class="panel inset">
+            <label for="drop-file">Choose a file · up to 32 MiB</label>
+            <input id="drop-file" type="file">
+            <label for="drop-text">Or paste text · up to 64 KiB</label>
+            <textarea rows="3" id="drop-text" autocomplete="off" spellcheck="false"></textarea>
+            <p>Anyone with the link can receive it once within 10 minutes. Transfers stay in VPS memory until received, removed or expired.</p>
+            <div class="actions"><button class="primary">Create transfer link</button></div>
+          </form>
+          <p id="drop-status" role="status"></p>
+          <div id="drop-items" class="panel"></div>
         </section>
         <div id="friend-controls" hidden>
         <form id="invite" class="panel inset" method="post">

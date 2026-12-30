@@ -1,16 +1,118 @@
 """Run from this directory: python3 -m unittest test_operations"""
 
-import subprocess
+import hashlib
+import sqlite3
+import sys
+import tempfile
+import time
 import unittest
+import subprocess
+from contextlib import closing
+from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
-import operations
+
+def connect(root):
+    return sqlite3.connect(root / "access.sqlite3", timeout=5)
+
+
+def digest(value):
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
+# The real module lives only on the VPS and needs third-party packages.
+sys.modules["boof_access"] = SimpleNamespace(connect=connect, digest=digest)
+
+import operations  # noqa: E402
+
+
+class AccessTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        now = int(time.time())
+        with closing(connect(self.root)) as db, db:
+            # Same schemas as boof_panel.prepare and boof_access.prepare.
+            db.execute("CREATE TABLE panel (key TEXT PRIMARY KEY, kind TEXT, expiry INTEGER)")
+            db.execute("""CREATE TABLE devices (
+                id TEXT PRIMARY KEY, token TEXT UNIQUE, label TEXT, created INTEGER,
+                device TEXT, code TEXT, expires INTEGER, active INTEGER DEFAULT 1)""")
+            db.executemany("INSERT INTO panel VALUES (?, ?, ?)", [
+                (digest("mine"), "session", now + 900),
+                (digest("other"), "session", now + 900),
+                (digest("browser-a"), "browser", now + 9000),
+                (digest("browser-b"), "browser", now + 9000),
+                (digest("old"), "browser", now - 1),
+                (digest("12345678"), "pair", now + 600),
+            ])
+            db.executemany(
+                "INSERT INTO devices(id, token, device, code, expires, active) VALUES (?, ?, ?, ?, ?, ?)", [
+                    ("pending-a", "t1", None, "c1", now + 600, 1),
+                    ("pending-b", "t2", None, "c2", now + 600, 1),
+                    ("just-linked", "t3", "d3", "c3", now + 600, 1),
+                    ("linked", "t4", "d4", None, now - 600, 1),
+                    ("revoked", "t5", "d5", None, now - 600, 0),
+                ])
+
+    def rows(self, query):
+        with closing(connect(self.root)) as db:
+            return db.execute(query).fetchall()
+
+    def act(self, action, session="mine"):
+        return operations.handle(self.root, {"action": action, "session": session})
+
+    def test_overview_counts(self):
+        with mock.patch.object(operations, "overview", return_value={"sampledAt": 1}):
+            self.assertEqual(self.act("ops-overview"), (200, {"sampledAt": 1, "access": {
+                "browsers": 2, "otherSessions": 1, "pairingCodes": 1, "friendCodes": 2}}))
+
+    def test_overview_survives_unreadable_access(self):
+        with mock.patch.object(operations, "overview", return_value={"sampledAt": 1}), \
+                mock.patch.object(operations.access, "connect", side_effect=sqlite3.OperationalError):
+            self.assertEqual(self.act("ops-overview"), (200, {"sampledAt": 1, "access": None}))
+
+    def test_revoke_keeps_only_current_session(self):
+        before = self.rows("SELECT * FROM panel WHERE key='" + digest("mine") + "'")
+        devices = self.rows("SELECT * FROM devices")
+        status, reply = self.act("ops-revoke-browsers")
+        self.assertEqual(status, 200)
+        self.assertEqual(reply["access"], {
+            "browsers": 0, "otherSessions": 0, "pairingCodes": 0, "friendCodes": 2})
+        # The surviving row is unchanged, so the session is not extended.
+        self.assertEqual(self.rows("SELECT * FROM panel"), before)
+        self.assertEqual(self.rows("SELECT * FROM devices"), devices)
+
+    def test_cancel_leaves_linked_devices_and_pairings(self):
+        kept = "SELECT * FROM devices WHERE device IS NOT NULL ORDER BY id"
+        linked, panel = self.rows(kept), self.rows("SELECT * FROM panel")
+        status, reply = self.act("ops-cancel-codes")
+        self.assertEqual(status, 200)
+        self.assertEqual(reply["access"]["friendCodes"], 0)
+        self.assertEqual(self.rows("SELECT active, code FROM devices WHERE device IS NULL"),
+                         [(0, None), (0, None)])
+        self.assertEqual(self.rows(kept), linked)
+        self.assertEqual(self.rows("SELECT * FROM panel"), panel)
+
+    def test_only_a_live_session_can_change_access(self):
+        panel, devices = self.rows("SELECT * FROM panel"), self.rows("SELECT * FROM devices")
+        for action in operations.ACCESS_ACTIONS:
+            for session in (None, [], "", "gone", "browser-a", "12345678"):
+                self.assertEqual(self.act(action, session)[0], 401, (action, session))
+        self.assertEqual(self.rows("SELECT * FROM panel"), panel)
+        self.assertEqual(self.rows("SELECT * FROM devices"), devices)
+
+    def test_database_failure_is_reported(self):
+        with mock.patch.object(operations.access, "connect", side_effect=sqlite3.OperationalError):
+            for action in operations.ACCESS_ACTIONS:
+                self.assertEqual(self.act(action)[0], 503)
 
 
 class OperationsTest(unittest.TestCase):
     def test_only_fixed_check_ids_run(self):
         for check_id in (None, [], {}, "", "vps", "https://example.com/"):
-            status, _ = operations.handle({"action": "ops-check", "id": check_id})
+            status, _ = operations.handle(None, {"action": "ops-check", "id": check_id})
             self.assertEqual(status, 400, check_id)
 
     def test_only_chat_probe_omits_origin(self):

@@ -104,3 +104,22 @@ external uptime history. A timer trigger records when a backup was started.
 
 The Overview backend reads service state and exposes a fixed list of probes.
 Private shortcuts come from a server-side configuration file.
+
+Overview → Remote access shows pairing and invite counts. Revoking pairings
+signs out other sessions and clears saved pairings and unused pairing codes.
+Your current session keeps its original expiry. Get a new Jarvis pairing
+code at the next sign-in. Cancel pending BoofBox codes separately to leave
+linked devices alone. Neither action cancels existing Boof Drop links.
+
+## Boof Drop
+
+Sign in to Admin and choose Boof Drop to send a file (up to 32 MiB) or pasted
+text (up to 64 KiB). Send the link privately or open the transfer list on a
+second paired browser. The person who opens the link can see the filename and
+size. Pressing Receive reserves the link until the VPS finishes sending.
+A failed server write releases the reservation. If a connection fails after
+the VPS finishes sending, create a new link. Admins can remove unused links.
+
+The VPS holds up to 12 transfers totaling 96 MiB in memory. Transfers expire
+after ten minutes and disappear on service restart. The VPS can read the
+contents. Keep transfer links out of public posts.

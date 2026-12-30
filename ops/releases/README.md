@@ -36,3 +36,12 @@ After restarting `boofbox-friends.service`, verify a signed-out overview
 request returns 401 and that the paired view can read the VPS, show services,
 and probe public endpoints. Service states describe systemd units. The backup
 timestamp is the timer’s last trigger. Probes run from the VPS.
+
+## Transfers and access controls
+
+Deploy drop_store.py alongside operations.py and release_panel.py. Apply
+drop.patch to boof_friends.py, then restart boofbox-friends.service.
+The /boof-access/drop route uses the existing Funnel and checks the site origin.
+Uploads require an authenticated admin session. The public receiver submits
+its single-use link secret in a POST body. Release panel actions remain behind
+browser pairing and password authentication.

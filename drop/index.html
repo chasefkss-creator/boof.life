@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://house.polecat-arctic.ts.net; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Boof Drop · boof.life</title>
+  <link rel="stylesheet" href="/status/status.css">
+  <script src="/drop/receive.js" defer></script>
+</head>
+<body>
+  <header><a class="logo" href="/">boof.life</a><a class="button" href="/admin/">Send a file</a></header>
+  <main>
+    <div class="banner"><div class="eyebrow">One-time transfer</div><h1>Boof Drop</h1></div>
+    <section class="panel inset">
+      <h2 id="name">Receive a transfer</h2>
+      <p id="message" role="status">Open the link from the sender to receive a file or text.</p>
+      <div class="actions"><button id="receive" class="primary" hidden>Receive</button></div>
+      <textarea id="text" aria-label="Received text" readonly hidden rows="6"></textarea>
+      <div class="actions"><button id="copy" hidden>Copy text</button><a id="save" hidden class="button">Save file</a></div>
+    </section>
+  </main>
+</body>
+</html>

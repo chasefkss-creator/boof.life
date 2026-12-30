@@ -11,7 +11,7 @@
     active: 'operational', failed: 'outage', inactive: 'degraded',
     activating: 'maintenance', deactivating: 'maintenance', unknown: 'unknown',
   };
-  let api, generation = 0, staleTimer;
+  let api, generation = 0, accessRevision = 0, staleTimer;
   const validTime = seconds => Number.isFinite(seconds) && seconds > 0 && seconds <= 8.64e12;
   const date = seconds => new Date(seconds * 1000).toLocaleString();
 
@@ -90,6 +90,77 @@
     }
   }
 
+  function control(title, note, label) {
+    const row = node('article', '', 'row');
+    const info = node('div');
+    const count = node('small');
+    const button = node('button', label);
+    button.type = 'button';
+    info.append(node('strong', title), count, node('small', note));
+    row.append(info, button);
+    return {row, count, button};
+  }
+
+  const browsers = control('Admin browsers',
+    'Revoking includes this browser. You stay signed in until this session ends, then need a new pairing code from Jarvis.',
+    'Revoke all pairings');
+  const codes = control('BoofBox friend codes', 'Canceling does not affect linked devices.', 'Cancel all pending codes');
+  const accessMessage = node('p');
+  accessMessage.setAttribute('role', 'status');
+  const accessButtons = [browsers.button, codes.button];
+
+  function showAccess(access) {
+    const text = (key, one, many) => {
+      const n = access?.[key];
+      return Number.isInteger(n) && n >= 0 ? n + ' ' + (n === 1 ? one : many) : many + ' unavailable';
+    };
+    browsers.count.textContent = [
+      text('browsers', 'browser pairing', 'browser pairings'),
+      text('otherSessions', 'other signed-in session', 'other signed-in sessions'),
+      text('pairingCodes', 'unused pairing code', 'unused pairing codes'),
+    ].join(' · ');
+    codes.count.textContent = text('friendCodes', 'pending code', 'pending codes');
+  }
+
+  async function changeAccess(action, question, done) {
+    if (!api || accessButtons.some(button => button.disabled) || !confirm(question)) return;
+    const turn = generation;
+    accessRevision++;
+    for (const button of accessButtons) button.disabled = true;
+    accessMessage.textContent = 'Working…';
+    try {
+      const data = await api(action, {});
+      if (turn !== generation) return;
+      if (!data?.access) throw new Error('Invalid result');
+      showAccess(data.access);
+      accessMessage.textContent = done;
+    } catch {
+      if (turn === generation) accessMessage.textContent = 'Couldn’t confirm the change. Refresh and check the counts before retrying.';
+    } finally {
+      if (turn === generation) {
+        accessRevision++;
+        for (const button of accessButtons) button.disabled = false;
+      }
+    }
+  }
+
+  browsers.button.onclick = () => changeAccess('ops-revoke-browsers',
+    'Revoke all browser pairings, including this browser, cancel unused pairing codes and sign out every other session? Active Boof Drop links will still work. '
+    + 'You stay signed in here until this session ends. After that, every browser needs a new pairing code from Jarvis.',
+    'All browser pairings revoked and other sessions signed out. This browser must be paired again at the next sign-in.');
+  codes.button.onclick = () => changeAccess('ops-cancel-codes',
+    'Cancel all pending friend codes? Linked devices keep their access.',
+    'Pending friend codes canceled. Linked devices were not changed.');
+
+  const accessSection = node('section');
+  const accessHeading = node('h3', 'Remote access');
+  accessHeading.id = 'access-heading';
+  accessSection.setAttribute('aria-labelledby', accessHeading.id);
+  const accessPanel = node('div', '', 'panel ops-access');
+  accessPanel.append(browsers.row, codes.row);
+  accessSection.append(accessHeading, accessPanel, accessMessage);
+  el('overview-controls').append(accessSection);
+
   function display(data) {
     const vps = data?.vps || {};
     el('ops-metrics').replaceChildren(...metrics(vps), capacity('Memory used', vps.memory), capacity('Disk used', vps.disk));
@@ -107,7 +178,7 @@
   async function refresh() {
     const button = el('ops-refresh');
     if (!api || button.disabled) return;
-    const turn = generation;
+    const turn = generation, accessTurn = accessRevision;
     const message = el('ops-message');
     clearTimeout(staleTimer);
     message.textContent = 'Refreshing VPS information…';
@@ -117,6 +188,8 @@
       if (turn !== generation) return;
       if (!validTime(data?.sampledAt)) throw new Error('Missing sample time');
       display(data);
+      // Counts read before or during a change may be out of date.
+      if (accessTurn === accessRevision) showAccess(data.access);
       const sampled = 'Sampled ' + date(data.sampledAt);
       const expires = data.sampledAt * 1000 + 300000 - Date.now();
       const stale = () => { message.textContent = sampled + ' · May be out of date. Refresh to check.'; };
@@ -128,6 +201,7 @@
     } catch {
       if (turn !== generation) return;
       display(null);
+      if (accessTurn === accessRevision) showAccess(null);
       message.textContent = 'VPS information unavailable. Check your connection and refresh.';
     } finally {
       if (turn === generation) button.disabled = false;
@@ -171,7 +245,9 @@
     clearTimeout(staleTimer);
     shortcuts(null);
     for (const id of ['ops-checks', 'ops-services', 'ops-metrics', 'ops-message']) el(id).replaceChildren();
-    el('ops-refresh').disabled = false;
+    showAccess(null);
+    accessMessage.textContent = '';
+    for (const button of [el('ops-refresh'), ...accessButtons]) button.disabled = false;
   }
 
   function connect(send) {

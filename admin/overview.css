@@ -23,8 +23,8 @@
 .ops-directory a[href]:hover { background: #443663; color: white }
 .ops-directory a:not([href]) { background: #191c2a; color: #c9c7dc }
 .ops-directory a:not([href])::after { content: "Link unavailable"; color: #ffd39d; font-size: .875rem }
-.ops-columns article { padding: 14px 18px }
-.ops-columns .row > div { min-width: 0; flex: 1 }
+.ops-columns article, .ops-access article { padding: 14px 18px }
+.ops-columns .row > div, .ops-access .row > div { min-width: 0; flex: 1 }
 .ops-columns .badge { text-transform: capitalize }
 .ops-columns a { color: #c7b7ff }
 @media (max-width: 900px) {
@@ -37,5 +37,7 @@
   .release-nav #exit { margin: 0 }
   #ops-metrics { gap: 14px; padding: 14px }
   #ops-metrics strong { font-size: 1rem }
-  .ops-columns article { padding: 13px }
+  .ops-columns article, .ops-access article { padding: 13px }
+  .ops-access .row { flex-wrap: wrap }
+  .ops-access .row > div { flex-basis: 100% }
 }

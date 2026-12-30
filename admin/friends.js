@@ -23,7 +23,7 @@
     el('digits').textContent = el('until').textContent = '';
     el('result').hidden = true;
   }
-  const tabs = ['overview-tab', 'friends-tab', 'releases-tab'].map(el);
+  const tabs = ['overview-tab', 'friends-tab', 'releases-tab', 'drop-tab'].map(el);
   function navigate(tab) {
     if (!session || el('manage').hidden) return;
     for (const item of tabs) {
@@ -31,6 +31,7 @@
       item.setAttribute('aria-pressed', item === tab);
     }
     if (tab === el('releases-tab')) window.boofReleases?.open();
+    if (tab === el('drop-tab')) window.boofDrop.open();
     if (tab === el('friends-tab')) run('list');
   }
   for (const tab of tabs) tab.onclick = () => navigate(tab);
@@ -42,6 +43,7 @@
     };
   }
   function closePanels() {
+    window.boofDrop?.close();
     window.boofOverview?.close();
     window.boofReleases?.close();
     generation++;
@@ -131,8 +133,20 @@
           const output = await result.json();
           if (currentGeneration !== generation) throw new Error('Session ended.');
           if (!result.ok) throw new Error(output.error || 'Request failed.');
+          if (action === 'ops-revoke-browsers') localStorage.removeItem(key);
+          if (action === 'ops-cancel-codes') clearCode();
           return output;
         };
+        window.boofDrop.connect(send, async (file, kind, signal) => {
+          const result = await fetch('https://house.polecat-arctic.ts.net/boof-access/drop', {
+            method: 'POST', credentials: 'omit', redirect: 'error', signal,
+            headers: {'Content-Type': 'application/octet-stream', Authorization: 'Bearer ' + session,
+              'X-Drop-Name': encodeURIComponent(file.name), 'X-Drop-Kind': kind}, body: file
+          });
+          const data = await result.json();
+          if (!result.ok) throw new Error(data.error || 'Upload failed.');
+          return data.key;
+        });
         window.boofReleases?.connect(send);
         navigate(el('overview-tab'));
         window.boofOverview?.connect(send);

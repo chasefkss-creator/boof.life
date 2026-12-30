@@ -1,0 +1,34 @@
+--- boof_friends.py
++++ boof_friends.py
+@@ -34,2 +34,3 @@
+ import boof_panel
++import drop_store
+ import boof_rooms
+@@ -454,3 +455,8 @@
+         if self.command != 'HEAD':
+-            self.wfile.write(body)
++            if self.path == drop_store.PATH:
++                view = memoryview(body)
++                for offset in range(0, len(view), 65536):
++                    self.wfile.write(view[offset:offset+65536])
++            else:
++                self.wfile.write(body)
+
+@@ -486,3 +492,3 @@
+     def end_headers(self):
+-        if self.path == boof_panel.PATH and self.headers.get('Origin') == boof_panel.ORIGIN:
++        if self.path in (boof_panel.PATH, drop_store.PATH) and self.headers.get('Origin') == boof_panel.ORIGIN:
+             self.send_header('Access-Control-Allow-Origin', boof_panel.ORIGIN)
+@@ -492,5 +498,5 @@
+     def do_OPTIONS(self):
+-        if self.path != boof_panel.PATH or self.headers.get('Origin') != boof_panel.ORIGIN:
++        if self.path not in (boof_panel.PATH, drop_store.PATH) or self.headers.get('Origin') != boof_panel.ORIGIN:
+             return self.reply(403, error='Forbidden')
+-        self.send(204,b'',Access_Control_Allow_Methods='POST',Access_Control_Allow_Headers='Content-Type')
++        self.send(204,b'',Access_Control_Allow_Methods='POST',Access_Control_Allow_Headers='Content-Type, Authorization, X-Drop-Kind, X-Drop-Name')
+
+@@ -505,2 +511,4 @@
+     def post(self):
++        if self.path == drop_store.PATH:
++            return drop_store.handle(self, ROOT, boof_panel)
+         if self.path == boof_panel.PATH:
