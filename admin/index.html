@@ -4,8 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Status editor — boof.life</title>
+  <title>Administration — boof.life</title>
   <link rel="stylesheet" href="/status/status.css">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://house.polecat-arctic.ts.net; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <link rel="stylesheet" href="/admin/friends.css">
+  <script src="/admin/friends.js" defer></script>
   <script src="/admin/admin.js" defer></script>
 </head>
 <body>
@@ -14,6 +18,49 @@
     <a class="button" href="/status/">View status →</a>
   </header>
   <main>
+    <div id="friends" hidden>
+      <div class="banner">
+        <div class="eyebrow">Administration</div>
+        <h1>BoofBox Friends</h1>
+        <p>Invite a friend or manage access to a linked device.</p>
+      </div>
+      <form class="panel inset" id="signin" method="post">
+        <h2>Admin sign in</h2>
+        <div class="fields">
+          <div>
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" maxlength="128" required>
+          </div>
+          <div id="pairfield">
+            <label for="pair">Browser pairing code</label>
+            <input id="pair" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="8 digits from Jarvis" autocomplete="one-time-code" required>
+          </div>
+        </div>
+        <p id="pairhelp">Pair once every 90 days on this browser. In Jarvis, open Family PCs → BoofBox friend codes → Pair browser. On a paired phone, start in My PC → BoofBox Friends.</p>
+        <div class="actions"><button class="primary">Sign in</button><button type="button" id="again" hidden>Pair again</button></div>
+      </form>
+      <p id="message" role="status"></p>
+      <div id="manage" hidden>
+        <form id="invite" class="panel inset" method="post">
+          <div class="row"><h2>Invite a friend</h2><button type="button" id="exit">Sign out</button></div>
+          <p>Each code works on one device and expires in 10 minutes.</p>
+          <label for="device">Friend or device name (optional)</label>
+          <input id="device" maxlength="48" placeholder="Living room TV" autocomplete="off">
+          <div class="actions"><button class="primary">Create 4-digit code</button></div>
+          <div id="result" hidden>
+            <output id="digits"></output>
+            <span id="until"></span>
+            <button type="button" id="copy">Copy invite</button>
+          </div>
+        </form>
+        <section>
+          <div class="row"><h2>Devices</h2><button id="reload">Refresh</button></div>
+          <div id="devices" class="panel"></div>
+        </section>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to open the admin panel.</noscript>
+    <div id="local" hidden>
     <div class="banner">
       <div class="eyebrow">Admin panel</div>
       <h1>Status editor</h1>
@@ -72,6 +119,7 @@
         </form>
       </section>
       <p class="hint">Changes stay local until you commit and push the status file.</p>
+    </div>
     </div>
   </main>
   <footer><span>© 2026 Chase</span><a href="/status/">Service status →</a></footer>

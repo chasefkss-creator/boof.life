@@ -1,0 +1,134 @@
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  if (['127.0.0.1','localhost'].includes(location.hostname)) {
+    el('local').hidden = false;
+    return;
+  }
+  if (location.origin !== 'https://boof.life' || window.top !== window.self) return;
+  el('friends').hidden = false;
+  const key = 'boof-admin-browser';
+  let session = '', busy = false, expiry, current, timeout, generation = 0;
+  const tell = message => { el('message').textContent = message; };
+  function pairing(show) {
+    el('pairhelp').hidden = el('pairfield').hidden = !show;
+    el('pair').required = show;
+    el('again').hidden = show;
+  }
+  el('again').onclick = () => pairing(true);
+  pairing(!localStorage.getItem(key));
+  function clearCode() {
+    clearTimeout(timeout);
+    current = null;
+    el('digits').textContent = el('until').textContent = '';
+    el('result').hidden = true;
+  }
+  function lock() {
+    generation++;
+    clearTimeout(expiry);
+    clearCode();
+    session = '';
+    el('invite').reset();
+    el('signin').reset();
+    el('manage').hidden = true;
+    el('signin').hidden = false;
+    el('devices').replaceChildren();
+    pairing(!localStorage.getItem(key));
+    tell('');
+  }
+  window.addEventListener('pagehide', lock);
+  function render(rows) {
+    const list = el('devices');
+    list.replaceChildren();
+    const active = rows.filter(row => row.active);
+    if (!active.some(row => row.pending && row.id === current?.id)) clearCode();
+    if (!active.length) {
+      const empty = document.createElement('article');
+      empty.textContent = 'No pending codes or linked devices.';
+      list.append(empty);
+    }
+    for (const row of active) {
+      const item = document.createElement('article');
+      item.className = 'row';
+      const name = document.createElement('div');
+      name.textContent = row.label;
+      const detail = document.createElement('small');
+      detail.textContent = row.pending ? 'Pending · expires ' + new Date(row.expires*1000).toLocaleTimeString()
+        : 'Linked · invited ' + new Date(row.created*1000).toLocaleDateString();
+      name.append(detail);
+      const button = document.createElement('button');
+      button.textContent = row.pending ? 'Cancel code' : 'Revoke access';
+      button.onclick = () => {
+        if (confirm(button.textContent + ' for ' + row.label + '?')) run('revoke',{id:row.id});
+      };
+      item.append(name,button);
+      list.append(item);
+    }
+  }
+  async function run(action, fields={}) {
+    if (busy && action !== "logout") return;
+    if (action === "logout") { generation++; el("manage").hidden = true; }
+    busy = true;
+    const turn = generation;
+    tell('Working…');
+    try {
+      const response = await fetch('https://house.polecat-arctic.ts.net/boof-access/panel',{
+        method:'POST', headers:{'Content-Type':'application/json'}, credentials:'omit', redirect:'error',
+        body:JSON.stringify({session,action,...fields}), signal:AbortSignal.timeout(15000)
+      });
+      const data = await response.json();
+      if (generation !== turn) return;
+      if (response.status === 401) {
+        lock();
+        return tell(action === 'login' ? 'Check your password. If pairing expired, pair again through Jarvis.' : 'Session expired. Sign in again.');
+      }
+      if (response.status === 429) return tell('Too many attempts. Try again in 15 minutes.');
+      if (!response.ok) return tell('Request failed. Refresh and check the device list.');
+      tell('');
+      if (action === 'logout') return;
+      if (action === 'login') {
+        if (data.browser) localStorage.setItem(key,data.browser);
+        session = data.session;
+        expiry = setTimeout(lock,900000);
+        el('signin').hidden = true;
+        el('manage').hidden = false;
+        busy = false;
+        return run('list');
+      }
+      if (action === 'issue') {
+        clearCode();
+        current = data;
+        el('device').value = '';
+        el('digits').textContent = data.code;
+        el('until').textContent = 'Expires ' + new Date(data.expires*1000).toLocaleTimeString();
+        el('result').hidden = false;
+        timeout = setTimeout(() => { clearCode(); run('list'); },data.expires*1000-Date.now());
+      }
+      render(data.devices);
+    } catch {
+      if (turn === generation) tell('Couldn’t confirm the request. Check your connection and try refreshing.');
+    } finally {
+      if (action === "logout") lock();
+      if (action !== 'login' || !session) busy = false;
+    }
+  }
+  el('signin').onsubmit = event => {
+    event.preventDefault();
+    const fields = {password:el('password').value, pair:el('pair').value, browser:localStorage.getItem(key)};
+    el('signin').reset();
+    run('login',fields);
+  };
+  el('invite').onsubmit = event => {
+    event.preventDefault();
+    run('issue',{label:el('device').value.trim()});
+  };
+  el('reload').onclick = () => run('list');
+  el('exit').onclick = () => run('logout');
+  el('copy').onclick = async () => {
+    if (!current || Date.now() >= current.expires*1000) return clearCode();
+    try {
+      await navigator.clipboard.writeText('Download BoofBox Mobile at https://boof.life/downloads/#boofbox and open Profile → TorBox → Enter friend code. On TV, open Settings → Integrations → Connected Services. Enter ' + current.code + ' within 10 minutes of issue.');
+      tell('Invite copied.');
+    } catch { tell('Select the four digits to copy them.'); }
+  };
+})();

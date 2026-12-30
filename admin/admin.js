@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  // The save endpoint only exists on the local server; elsewhere #setup stays visible.
+  // The save endpoint only exists on the local server; the live site uses the Friends panel.
   if (!['127.0.0.1', 'localhost'].includes(location.hostname)) return;
 
   const $ = (id) => document.getElementById(id);

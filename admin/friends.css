@@ -1,0 +1,12 @@
+#friends .banner::before { background-image:linear-gradient(90deg,#1c1b36,transparent 40%),url(/artwork/boofbox/scene-1.svg); background-position:center; background-size:cover }
+#friends p { color:#d6d5e5; margin:14px 0 }
+#friends #message { color:#ffd39d }
+#friends .row { flex-wrap:wrap }
+#result { margin-top:18px; padding-top:14px; border-top:1px solid #504e68; display:flex; flex-wrap:wrap; align-items:center; gap:16px }
+#digits { font:bold 38px monospace; letter-spacing:.14em; color:#89e5ce }
+#devices small { display:block; color:#c5b5ff }
+#devices button { color:#ffbdaf }
+#devices .row div { min-width:0 }
+@media (max-width:680px) {
+  #friends .banner::before { background-image:linear-gradient(0deg,#1c1b36,transparent 32%),url(/artwork/boofbox/scene-1.svg) }
+}
