@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="2048" height="2048" viewBox="0 0 640 640" fill="#0e2019" stroke-linecap="round" stroke-linejoin="round">
+  <title>Orbital Replay</title>
+  <desc>The BoofBox penguin rockets past a ringed purple planet in a bubble helmet.</desc>
+  <defs>
+    <linearGradient id="feathers" x2=".32" y2="1">
+      <stop stop-color="#224938"/><stop offset=".32" stop-color="#0e2019"/><stop offset=".8" stop-color="#0e2019"/><stop offset="1" stop-color="#143729"/>
+    </linearGradient>
+    <linearGradient id="down" x2=".15" y2="1">
+      <stop stop-color="#fcfff4"/><stop offset=".56" stop-color="#f0f8e9"/><stop offset=".84" stop-color="#f0f8e9"/><stop offset="1" stop-color="#cfe8cd"/>
+    </linearGradient>
+    <linearGradient id="honey" x2=".2" y2="1">
+      <stop stop-color="#ffd582"/><stop offset=".48" stop-color="#f7b862"/><stop offset="1" stop-color="#f19145"/>
+    </linearGradient>
+    <linearGradient id="red" x2=".3" y2="1">
+      <stop stop-color="#ff9070"/><stop offset=".4" stop-color="#ff594f"/><stop offset="1" stop-color="#ce3049"/>
+    </linearGradient>
+    <path id="spark" d="M0-32C4-32 4-14 12-9S29-4 29 0 17 4 11 10 4 32 0 32-5 16-11 10-29 4-29 0-17-4-11-10-4-32 0-32Z"/>
+    <path id="star" d="M-5-26Q0-36 5-26L12-12 28-10Q38-8 30 0L19 10 21 26Q22 35 13 31L0 24-14 31Q-23 35-21 25L-19 10-30-1Q-37-9-27-10L-12-12Z"/>
+    <g id="body">
+      <path fill="url(#feathers)" stroke="#b8e88b" stroke-width="20" d="M256 15C136 15 69 113 81 264 85 390 137 481 256 481S427 390 431 264C443 113 376 15 256 15Z"/>
+      <path fill="#41795a" opacity=".66" d="M112 153C127 82 185 37 254 37 273 37 279 46 256 47 185 50 135 97 112 153Z"/>
+      <path fill="url(#down)" d="M256 179C198 80 106 122 138 256 86 395 129 447 256 456 383 447 426 395 374 256 406 122 314 80 256 179Z"/>
+      <path fill="#bcdcb9" d="M215 256 256 241 297 256 256 287Z"/>
+      <path fill="#f7b862" d="M215 251 256 235.5 297 251 256 281Z"/>
+      <path fill="#ffd587" d="M215 251 256 235.5 297 251 256 255Z"/>
+      <path id="play" transform="translate(256 388) scale(.85) translate(-256 -358)" fill="#205538" d="M220 312Q220 298 232 305L306 347Q324 358 306 369L232 411Q220 418 220 404Z"/>
+    </g>
+    <g id="eye">
+      <circle r="21" fill="#0e2019"/><circle cx="-6" cy="-7" r="6" fill="#fff"/>
+    </g>
+    <g id="face">
+      <use xlink:href="#eye" x="189.5" y="215"/>
+      <use xlink:href="#eye" x="322.5" y="215"/>
+      <g fill="#ffb09a">
+        <ellipse cx="167" cy="250" rx="20" ry="9"/><ellipse cx="345" cy="250" rx="20" ry="9"/>
+      </g>
+    </g>
+    <g id="foot">
+      <path fill="url(#honey)" stroke="#0e2019" stroke-width="7" d="M113 475Q143 436 215 466L206 497H123Z"/>
+      <path fill="none" stroke="#ffdc91" stroke-width="7" d="M132 473Q144 463 160 464"/>
+    </g>
+    <g id="feet">
+      <use xlink:href="#foot"/><use xlink:href="#foot" transform="translate(512) scale(-1 1)"/>
+    </g>
+
+    <linearGradient id="glass" x2=".35" y2="1">
+      <stop stop-color="#9efbf6" stop-opacity=".45"/><stop offset=".68" stop-color="#45c5e3" stop-opacity=".09"/><stop offset="1" stop-color="#576fff" stop-opacity=".19"/>
+    </linearGradient>
+    <linearGradient id="suit" x2=".35" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".56" stop-color="#d6ebfb"/><stop offset="1" stop-color="#9d97e4"/>
+    </linearGradient>
+    <linearGradient id="planet" x2=".23" y2="1">
+      <stop stop-color="#eea3ff"/><stop offset=".6" stop-color="#9966ff"/><stop offset="1" stop-color="#5732b3"/>
+    </linearGradient>
+    <linearGradient id="jet" x2="0" y2="1">
+      <stop stop-color="#fff698"/><stop offset=".42" stop-color="#ffb84c"/><stop offset="1" stop-color="#ff5c61"/>
+    </linearGradient>
+    <clipPath id="disc"><circle r="64"/></clipPath>
+    <g id="headset" stroke="#17273f" stroke-width="8">
+      <rect x="-32" y="-54" width="64" height="108" rx="28" fill="#6460b3"/>
+      <rect x="-46" y="-46" width="59" height="92" rx="29" fill="url(#suit)"/>
+      <rect x="-27" y="-21" width="19" height="42" rx="9" stroke-width="6" fill="#52e0e8"/>
+    </g>
+  </defs>
+  <!-- Stars and slipstream -->
+  <g fill="#ffcf62">
+    <use xlink:href="#star" transform="translate(68 112) rotate(-16) scale(.96)"/>
+    <use xlink:href="#spark" transform="translate(147 53) scale(.75)"/>
+    <use xlink:href="#spark" transform="translate(350 569) scale(.75)"/>
+    <use xlink:href="#spark" transform="translate(585 362) scale(.53)"/>
+    <circle cx="45" cy="215" r="7"/>
+  </g>
+  <g fill="#9ff7ff">
+    <use xlink:href="#spark" transform="translate(551 74) scale(.85)"/>
+    <use xlink:href="#spark" transform="translate(56 305) scale(.64)"/>
+    <use xlink:href="#spark" transform="translate(46 555) scale(.56)"/>
+    <circle cx="69" cy="198" r="6"/><circle cx="390" cy="475" r="6"/>
+    <circle cx="601" cy="403" r="9"/><circle cx="223" cy="605" r="7"/>
+  </g>
+  <path d="M177 503 129 584M251 548 238 574M65 382 36 431" stroke="#ada5ff" stroke-width="10" fill="none"/>
+  <!-- A striped gas giant -->
+  <g transform="translate(501 519) rotate(-23)" stroke="#231940" stroke-width="7">
+    <ellipse rx="113" ry="24" fill="none" stroke-width="24"/>
+    <ellipse rx="113" ry="24" fill="none" stroke="#ffc081" stroke-width="12"/>
+    <circle r="64" fill="url(#planet)"/>
+    <g clip-path="url(#disc)" fill="none">
+      <path d="M-57-58Q-17-25 69-40M-67-34Q-47-20-20-19" stroke="#ffbaff" stroke-width="11"/>
+      <path d="M-70-19Q-3 7 69-11" stroke="#7744dd" stroke-width="9"/>
+      <path d="M-57 36Q-17 50 75 38" stroke="#522aba" stroke-width="12"/>
+      <ellipse cy="-2" rx="64" ry="66"/>
+    </g>
+    <path d="M-113 0A113 24 0 0 0 113 0" fill="none" stroke-width="24"/>
+    <path d="M-113 0A113 24 0 0 0 113 0" fill="none" stroke="#ffd180" stroke-width="12"/>
+    <path d="M-109 5Q-94 19-21 23" fill="none" stroke="#fff8c1" stroke-width="6"/>
+  </g>
+  <g transform="translate(314 310) rotate(26) scale(.796) translate(-256 -256)">
+    <!-- Thruster pack -->
+    <g transform="translate(83 319)" stroke="#1a1e3f" stroke-width="9">
+      <path fill="url(#jet)" stroke="none" d="M-47 53Q-59 125-28 168L-23 139Q-22 217 0 262 20 212 23 127L33 158Q57 106 43 48Z"/>
+      <path fill="#fff5bd" stroke="none" d="M-28 60Q-23 131 0 185 21 118 26 60Z"/>
+      <path fill="#6966b3" d="M-26 18H24L52 77H-52Z"/>
+      <path d="M-34 57H30" stroke="#aaa6fe" fill="none"/>
+      <rect x="-47" y="-160" width="122" height="200" rx="35" fill="url(#suit)"/>
+      <path d="M-20 4H8" stroke="#605d98"/>
+    </g>
+    <path d="M97 287A208 208 0 1 1 415 287Z" fill="#287b9c"/>
+    <use xlink:href="#body"/>
+    <use xlink:href="#face"/>
+    <use xlink:href="#feet"/>
+    <path stroke="#b8e88b" stroke-width="20" d="M85 280Q40 290-26 233-53 210-50 254-41 341 103 350"/>
+    <path d="M97 260 34 293 97 341Q110 343 115 363L118 315Z"/>
+    <path fill="#28503e" d="M-30 260Q16 308 70 302-9 327-30 260Z"/>
+    <path stroke="#b8e88b" stroke-width="20" d="M427 276Q490 272 533 221 561 187 558 244 550 323 411 341"/>
+    <path d="M413 264 478 277 412 331Q401 333 397 354L395 298Z"/>
+    <path fill="#28503e" d="M533 247Q511 294 450 297 502 312 533 247Z"/>
+    <!-- Pressure dome -->
+    <path fill="url(#glass)" stroke="#28204c" stroke-width="23" d="M97 287A208 208 0 1 1 415 287Q256 325 97 287Z"/>
+    <path fill="none" stroke="#86e9f3" stroke-width="12" d="M97 287A208 208 0 1 1 415 287"/>
+    <path d="M92 178Q76 38 209-25M237-33 257-35" stroke="#ebffff" fill="none" stroke-width="17"/>
+    <path d="M129 136Q142 68 194 46" stroke="#bafdf8" opacity=".55" stroke-width="9" fill="none"/>
+    <path d="M419 231Q444 190 433 127" stroke="#8fe7ff" opacity=".68" fill="none" stroke-width="10"/>
+    <g transform="translate(0 11)"><path d="M80 263Q256 299 432 263L426 304Q256 340 86 304Z" stroke="#1a203d" stroke-width="9" fill="url(#suit)"/>
+    <path d="M139 293 185 298M368 293 326 298" stroke="#6460b3" stroke-width="9"/>
+    <rect x="221" y="284" width="70" height="33" rx="14" fill="#4ee1dc" stroke="#19203f" stroke-width="8"/>
+    </g><path d="M25 192H9Q-1 192-1 180V82" stroke="#211942" stroke-width="16"/>
+    <path d="M25 192H9Q-1 192-1 180V82" stroke="#e4ecff" stroke-width="6"/>
+    <circle cx="-1" cy="82" r="20" stroke="#211942" stroke-width="8" fill="url(#red)"/>
+    <use xlink:href="#headset" transform="translate(51 183) rotate(-9)"/>
+    <use xlink:href="#headset" transform="translate(461 183) rotate(9) scale(-1 1)"/>
+  </g>
+</svg>

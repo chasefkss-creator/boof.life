@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="2048" height="2048" viewBox="0 0 640 640" fill="#0e2019" stroke-linecap="round" stroke-linejoin="round">
+  <title>Snow Day</title>
+  <desc>The BoofBox penguin in a turquoise wool hat and red scarf rides a sled through fresh powder.</desc>
+  <defs>
+    <linearGradient id="feathers" x2=".32" y2="1">
+      <stop stop-color="#224938"/><stop offset=".32" stop-color="#0e2019"/><stop offset=".8" stop-color="#0e2019"/><stop offset="1" stop-color="#143729"/>
+    </linearGradient>
+    <linearGradient id="down" x2=".15" y2="1">
+      <stop stop-color="#fcfff4"/><stop offset=".56" stop-color="#f0f8e9"/><stop offset=".84" stop-color="#f0f8e9"/><stop offset="1" stop-color="#cfe8cd"/>
+    </linearGradient>
+    <linearGradient id="honey" x2=".2" y2="1">
+      <stop stop-color="#ffd582"/><stop offset=".48" stop-color="#f7b862"/><stop offset="1" stop-color="#f19145"/>
+    </linearGradient>
+    <linearGradient id="red" x2=".3" y2="1">
+      <stop stop-color="#ff9070"/><stop offset=".4" stop-color="#ff594f"/><stop offset="1" stop-color="#ce3049"/>
+    </linearGradient>
+    <path id="spark" d="M0-32C4-32 4-14 12-9S29-4 29 0 17 4 11 10 4 32 0 32-5 16-11 10-29 4-29 0-17-4-11-10-4-32 0-32Z"/>
+    <path id="star" d="M-5-26Q0-36 5-26L12-12 28-10Q38-8 30 0L19 10 21 26Q22 35 13 31L0 24-14 31Q-23 35-21 25L-19 10-30-1Q-37-9-27-10L-12-12Z"/>
+    <g id="body">
+      <path fill="url(#feathers)" stroke="#b8e88b" stroke-width="20" d="M256 15C136 15 69 113 81 264 85 390 137 481 256 481S427 390 431 264C443 113 376 15 256 15Z"/>
+      <path fill="#41795a" opacity=".66" d="M112 153C127 82 185 37 254 37 273 37 279 46 256 47 185 50 135 97 112 153Z"/>
+      <path fill="url(#down)" d="M256 179C198 80 106 122 138 256 86 395 129 447 256 456 383 447 426 395 374 256 406 122 314 80 256 179Z"/>
+      <path fill="#bcdcb9" d="M215 256 256 241 297 256 256 287Z"/>
+      <path fill="#f7b862" d="M215 251 256 235.5 297 251 256 281Z"/>
+      <path fill="#ffd587" d="M215 251 256 235.5 297 251 256 255Z"/>
+      <path id="play" transform="translate(256 399) scale(.79) translate(-256 -358)" fill="#205538" d="M220 312Q220 298 232 305L306 347Q324 358 306 369L232 411Q220 418 220 404Z"/>
+    </g>
+    <g id="eye">
+      <circle r="21" fill="#0e2019"/><circle cx="-6" cy="-7" r="6" fill="#fff"/>
+    </g>
+    <g id="face">
+      <use xlink:href="#eye" x="189.5" y="215"/>
+      <use xlink:href="#eye" x="322.5" y="215"/>
+      <g fill="#ffb09a">
+        <ellipse cx="167" cy="250" rx="20" ry="9"/><ellipse cx="345" cy="250" rx="20" ry="9"/>
+      </g>
+    </g>
+    <g id="foot">
+      <path fill="url(#honey)" stroke="#0e2019" stroke-width="7" d="M113 475Q143 436 215 466L206 497H123Z"/>
+      <path fill="none" stroke="#ffdc91" stroke-width="7" d="M132 473Q144 463 160 464"/>
+    </g>
+    <g id="feet">
+      <use xlink:href="#foot"/><use xlink:href="#foot" transform="translate(512) scale(-1 1)"/>
+    </g>
+
+    <linearGradient id="wool" x2=".45" y2=".95">
+      <stop stop-color="#7cf0d7"/><stop offset=".55" stop-color="#23cbbc"/><stop offset="1" stop-color="#00899c"/>
+    </linearGradient>
+    <linearGradient id="frost" x2=".15" y2="1">
+      <stop stop-color="#fff"/><stop offset=".56" stop-color="#e2f9ff"/><stop offset="1" stop-color="#8ed8f6"/>
+    </linearGradient>
+    <g id="flake" fill="none" stroke="#bcf2ff" stroke-width="7">
+      <path id="twig" d="M0-30V30M-10-22 0-13 10-22M-10 22 0 13 10 22"/>
+      <use xlink:href="#twig" transform="rotate(60)"/>
+      <use xlink:href="#twig" transform="rotate(-60)"/>
+    </g>
+    <g id="boot" stroke="#19252b" stroke-width="9">
+      <path fill="url(#honey)" d="M-49 40Q-74-56-8-62 59-67 45 38 0 59-49 40Z"/>
+      <path d="M-35-21Q-31-39-16-42" fill="none" stroke="#ffe59d" stroke-width="10"/>
+    </g>
+    <path id="diamond" d="M0-20 17 0 0 20-17 0Z"/>
+  </defs>
+  <g transform="translate(22 29) scale(.94)">
+  <g fill="#e4fbff">
+    <circle cx="101" cy="90" r="9"/>
+    <circle cx="147" cy="196" r="6"/>
+    <circle cx="573" cy="269" r="7"/>
+    <circle cx="495" cy="70" r="10"/>
+    <circle cx="556" cy="346" r="12"/>
+    <circle cx="61" cy="231" r="10"/>
+    <circle cx="605" cy="553" r="7"/>
+  </g>
+  <use xlink:href="#flake" transform="translate(563 127) rotate(10) scale(1.13)"/>
+  <use xlink:href="#flake" transform="translate(66 150) rotate(-16) scale(.86)"/>
+  <use xlink:href="#spark" transform="translate(131 39) scale(.5)" fill="#ffdb89"/>
+  <use xlink:href="#spark" transform="translate(607 318) scale(.6)" fill="#ffdb89"/>
+  <g transform="rotate(-7 320 492)">
+    <!-- Runners and wooden deck -->
+    <g stroke="#2d2029" stroke-width="9">
+      <path fill="#b84732" d="M182 483H215V552H182ZM408 483H441V552H408Z"/>
+      <path fill="url(#honey)" d="M115 462H503Q525 462 525 480T502 498H115Q90 498 90 480T115 462Z"/>
+      <path fill="none" d="M115 476H491" stroke="#ffe18f" stroke-width="8"/>
+      <path fill="url(#red)" d="M129 536H469Q553 536 548 466C546 438 566 416 590 423 619 431 612 463 590 464L580 463Q590 568 467 568H129Q102 568 102 552T129 536Z"/>
+      <path d="M481 546Q533 545 551 512" stroke="#ffbc92" fill="none" stroke-width="7"/>
+    </g>
+    <g transform="translate(333 289) rotate(-3) scale(.844) translate(-256 -256)">
+      <!-- Scarf ends -->
+      <g transform="translate(110) scale(.81 1) translate(-110)" fill="url(#red)" stroke="#38222a" stroke-width="9">
+        <path d="M129 290Q-12 345-107 281L-104 310-139 327Q-19 408 114 334Z"/>
+        <path d="M112 297C-4 315 3 156-132 191L-107 220-138 251C-17 225-55 406 116 350Z"/>
+        <path fill="#ffda86" stroke="none" d="M-80 191Q-58 190-46 200L-76 253-101 245ZM-50 295-38 314-61 349-78 343Z"/>
+      </g>
+      <use xlink:href="#body"/>
+      <use xlink:href="#face"/>
+      <path d="M92 274Q44 275-5 347-21 376 16 376L94 359M419 274Q490 265 522 225 550 197 546 243 540 310 421 337" stroke="#b8e88b" stroke-width="20"/>
+      <path d="M98 265 77 299 37 342 117 340 125 292ZM412 268 462 276 407 334 395 335 390 268Z"/>
+      <path d="M454 303Q501 281 529 250 519 287 454 303Z" fill="#28503e"/>
+      <!-- Knitted scarf -->
+      <g stroke="#38222a" stroke-width="9" fill="url(#red)">
+        <path d="M102 271Q246 308 408 271 425 270 425 297T411 328Q277 360 98 326Z"/>
+        <path d="M112 297Q256 336 414 295" fill="none" stroke="#ffdc8b" stroke-width="13"/>
+        <rect x="69" y="261" width="75" height="82" rx="29" transform="rotate(12 107 302)"/>
+        <path d="M88 290 91 283" stroke="#ffab8b" stroke-width="10"/>
+      </g>
+      <use xlink:href="#boot" transform="translate(146 462) rotate(-21)"/>
+      <use xlink:href="#boot" transform="translate(386 462) rotate(17)"/>
+      <!-- Knit cap -->
+      <g transform="translate(0 8) rotate(-5 256 117)" stroke="#112936" stroke-width="10">
+        <path fill="url(#wool)" d="M63 147Q64-32 253-35 423-35 452 133Z"/>
+        <path d="M109 57Q194 12 391 32" fill="none" stroke="#149d9f" stroke-width="11"/>
+        <path d="M140 21Q220-18 317-8" fill="none" stroke="#a0ffdd" stroke-width="10"/>
+        <g stroke="none" fill="#ecffeb">
+          <use xlink:href="#diamond" transform="translate(114 81) rotate(-14)"/>
+          <use xlink:href="#diamond" transform="translate(179 71) rotate(-9)"/>
+          <use xlink:href="#diamond" transform="translate(249 61) rotate(-3)"/>
+          <use xlink:href="#diamond" transform="translate(319 58)"/>
+          <use xlink:href="#diamond" transform="translate(386 62) rotate(7)"/>
+          <circle cx="146" cy="78" r="7"/><circle cx="214" cy="66" r="7"/><circle cx="284" cy="59" r="7"/><circle cx="352" cy="61" r="7"/>
+        </g>
+        <path fill="url(#wool)" d="M63 121Q241 65 443 95 468 100 466 132T442 165Q238 134 72 188 45 197 41 160T63 121Z"/>
+        <path d="M72 136 78 168M107 126 113 158M143 116 149 147M179 110 184 141M216 105 220 136M253 102 255 133M290 101 291 132M327 101 326 132M364 103 361 134M401 106 397 138M438 111 433 142" stroke="#007f8b" stroke-width="10"/>
+        <path fill="url(#frost)" d="M168-23Q142-34 157-56 145-77 170-86 177-111 202-99 226-110 235-87 260-82 248-57 260-34 235-27 225-6 203-16 178-3 168-23Z"/>
+      </g>
+    </g>
+  </g>
+  <!-- Powder -->
+  <path d="M41 584Q-3 555 39 537 13 483 84 512 111 457 157 530 186 510 213 552 242 548 264 565L548 565Q603 569 570 583 319 621 41 584Z" fill="url(#frost)" stroke="#123048" stroke-width="8"/>
+  <path d="M51 569Q109 591 205 577M325 584 496 577" stroke="#fff" stroke-width="10" fill="none"/>
+  <circle cx="47" cy="450" r="17" fill="url(#frost)"/><circle cx="99" cy="473" r="8" fill="url(#frost)"/>
+  </g>
+</svg>

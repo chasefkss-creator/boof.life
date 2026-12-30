@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="2048" height="2048" viewBox="0 0 640 640" fill="#0e2019" stroke-linecap="round" stroke-linejoin="round">
+  <title>Director’s Cut</title>
+  <desc>The BoofBox penguin in a plum beret and golden neckerchief holds an open film slate.</desc>
+  <defs>
+    <linearGradient id="feathers" x2=".32" y2="1">
+      <stop stop-color="#224938"/><stop offset=".32" stop-color="#0e2019"/><stop offset=".8" stop-color="#0e2019"/><stop offset="1" stop-color="#143729"/>
+    </linearGradient>
+    <linearGradient id="down" x2=".15" y2="1">
+      <stop stop-color="#fcfff4"/><stop offset=".56" stop-color="#f0f8e9"/><stop offset=".84" stop-color="#f0f8e9"/><stop offset="1" stop-color="#cfe8cd"/>
+    </linearGradient>
+    <linearGradient id="honey" x2=".2" y2="1">
+      <stop stop-color="#ffd582"/><stop offset=".48" stop-color="#f7b862"/><stop offset="1" stop-color="#f19145"/>
+    </linearGradient>
+    <linearGradient id="red" x2=".3" y2="1">
+      <stop stop-color="#ff9070"/><stop offset=".4" stop-color="#ff594f"/><stop offset="1" stop-color="#ce3049"/>
+    </linearGradient>
+    <path id="spark" d="M0-32C4-32 4-14 12-9S29-4 29 0 17 4 11 10 4 32 0 32-5 16-11 10-29 4-29 0-17-4-11-10-4-32 0-32Z"/>
+    <path id="star" d="M-5-26Q0-36 5-26L12-12 28-10Q38-8 30 0L19 10 21 26Q22 35 13 31L0 24-14 31Q-23 35-21 25L-19 10-30-1Q-37-9-27-10L-12-12Z"/>
+    <g id="body">
+      <path fill="url(#feathers)" stroke="#b8e88b" stroke-width="20" d="M256 15C136 15 69 113 81 264 85 390 137 481 256 481S427 390 431 264C443 113 376 15 256 15Z"/>
+      <path fill="#41795a" opacity=".66" d="M112 153C127 82 185 37 254 37 273 37 279 46 256 47 185 50 135 97 112 153Z"/>
+      <path fill="url(#down)" d="M256 179C198 80 106 122 138 256 86 395 129 447 256 456 383 447 426 395 374 256 406 122 314 80 256 179Z"/>
+      <path fill="#bcdcb9" d="M215 256 256 241 297 256 256 287Z"/>
+      <path fill="#f7b862" d="M215 251 256 235.5 297 251 256 281Z"/>
+      <path fill="#ffd587" d="M215 251 256 235.5 297 251 256 255Z"/>
+      <path id="play" transform="translate(256 380) scale(.9) translate(-256 -358)" fill="#205538" d="M220 312Q220 298 232 305L306 347Q324 358 306 369L232 411Q220 418 220 404Z"/>
+    </g>
+    <g id="eye">
+      <circle r="21" fill="#0e2019"/><circle cx="-6" cy="-7" r="6" fill="#fff"/>
+    </g>
+    <g id="face">
+      <use xlink:href="#eye" x="189.5" y="215"/>
+      <use xlink:href="#eye" x="322.5" y="215"/>
+      <g fill="#ffb09a">
+        <ellipse cx="167" cy="250" rx="20" ry="9"/><ellipse cx="345" cy="250" rx="20" ry="9"/>
+      </g>
+    </g>
+    <g id="foot">
+      <path fill="url(#honey)" stroke="#0e2019" stroke-width="7" d="M113 475Q143 436 215 466L206 497H123Z"/>
+      <path fill="none" stroke="#ffdc91" stroke-width="7" d="M132 473Q144 463 160 464"/>
+    </g>
+    <g id="feet">
+      <use xlink:href="#foot"/><use xlink:href="#foot" transform="translate(512) scale(-1 1)"/>
+    </g>
+
+    <linearGradient id="plum" x2=".45" y2="1">
+      <stop stop-color="#c3a2ff"/><stop offset=".52" stop-color="#916aed"/><stop offset="1" stop-color="#603bbc"/>
+    </linearGradient>
+    <linearGradient id="board" x2=".35" y2="1">
+      <stop stop-color="#464c6a"/><stop offset="1" stop-color="#22223d"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="333" cy="587" rx="226" ry="21" fill="#07091b" opacity=".35"/>
+  <use xlink:href="#spark" transform="translate(570 203) scale(.98)" fill="#c8a1ff"/>
+  <use xlink:href="#spark" transform="translate(537 130) scale(.46)" fill="#fff0b1"/>
+  <use xlink:href="#spark" transform="translate(529 563) scale(.7)" fill="#ffca63"/>
+  <use xlink:href="#spark" transform="translate(99 121) scale(.8)" fill="#ffd56b"/>
+  <circle fill="#fff2c0" cx="581" cy="254" r="6"/>
+  <circle fill="#c8a1ff" cx="71" cy="171" r="8"/>
+  <g transform="translate(348 360) rotate(5) scale(.9) translate(-256 -256)">
+    <use xlink:href="#body"/>
+    <path d="M430 244Q480 292 527 277 552 270 548 300 540 365 406 321" stroke="#b8e88b" stroke-width="20"/>
+    <path d="M416 237Q486 308 536 287 531 357 402 309Z"/>
+    <path fill="#234836" d="M463 322Q514 322 537 294 535 330 463 322Z"/>
+    <use xlink:href="#face"/>
+    <use xlink:href="#feet"/>
+    <!-- The soft crown and band of a tilted beret -->
+    <g transform="translate(222 19) rotate(-14)" stroke="#211937" stroke-width="9">
+      <path d="M-19-64Q-32-99-20-103T3-76L3-66Z" fill="#8051cf"/>
+      <path d="M-147 64Q-223 31-172-29C-123-87 15-103 115-60Q214-18 165 51Z" fill="url(#plum)"/>
+      <path d="M-161-13Q-130-53-54-60M-32-63-13-64" fill="none" stroke="#e1c8ff" stroke-width="12"/>
+      <path d="M-160 48Q-40-30 175 10L165 51-147 64Z" fill="#5834a7" stroke="none"/>
+      <path d="M-152 47Q-52-11 164 24L159 55Q-30 29-142 81Z" fill="#3a2d59"/>
+      <path d="M-124 50Q-68 27 24 28" stroke="#795ba5" stroke-width="6" fill="none"/>
+      <use xlink:href="#star" transform="translate(104 11) rotate(15) scale(1.04)" fill="#ffcd63" stroke="#34243c" stroke-width="7"/>
+      <path d="M88 5 98 5 105-6" fill="none" stroke="#fff4bd" stroke-width="6"/>
+    </g>
+    <!-- Knotted silk -->
+    <g stroke="#492525" stroke-width="8">
+      <path fill="url(#honey)" d="M389 293Q483 335 534 385L482 380 475 418Q431 355 370 320Z"/>
+      <path fill="#e78042" d="M398 322Q453 374 448 444L409 417 381 454Q397 383 373 328Z"/>
+      <path fill="#ffe295" d="M445 324 475 340 459 395 439 371Z" stroke="none"/>
+      <path fill="url(#honey)" d="M85 261Q227 315 394 270L406 306Q218 334 85 301Q73 281 85 261Z"/>
+      <path fill="none" stroke="#ffe799" stroke-width="7" d="M118 280Q165 295 214 297"/>
+      <path fill="url(#honey)" d="M372 278Q398 260 420 276 439 299 419 327 397 348 370 325 352 298 372 278Z"/>
+      <path d="M377 292Q383 280 399 282" fill="none" stroke="#fff1b8" stroke-width="7"/>
+    </g>
+  </g>
+  <!-- Slate, open for the next take -->
+  <g transform="translate(46 410) rotate(-10) scale(.95)" stroke="#111327" stroke-width="8">
+    <rect x="0" y="1" width="238" height="166" rx="14" fill="url(#board)"/>
+    <path fill="#181832" d="M0 0H238V44H0Z"/>
+    <path fill="#fcf6e4" stroke="none" d="M28 4H58L36 40H6ZM86 4H116L94 40H64ZM144 4H174L152 40H122ZM202 4H232L210 40H180Z"/>
+    <g transform="rotate(-22)">
+      <path fill="#252640" d="M0 0V-46H234Q241-46 241-39V0Z"/>
+      <path fill="#fcf6e4" stroke="none" d="M6-42H36L58-4H28ZM64-42H94L116-4H86ZM122-42H152L174-4H144ZM180-42H210L232-4H202Z"/>
+    </g>
+    <path d="M-7 22V-23Q-7-31 1-31H22L52 12Q57 25 43 25H-4Z" fill="#8e8aaa"/>
+    <circle cx="12" cy="-11" r="6" fill="#22213c" stroke="none"/>
+    <circle cx="31" cy="8" r="5" fill="#22213c" stroke="none"/>
+    <path d="M23 109H215M92 109V148M157 109V148" stroke="#b5aeca" fill="none" stroke-width="5"/>
+    <g fill="#ffce69" stroke="none">
+      <use xlink:href="#star" transform="translate(70 74) scale(.48)"/>
+      <use xlink:href="#star" transform="translate(119 74) scale(.48)"/>
+      <use xlink:href="#star" transform="translate(168 74) scale(.48)"/>
+    </g>
+    <path fill="none" stroke="#f6f2ff" stroke-width="7" d="M43 126 35 140M118 126 110 140M136 126 128 140M187 126 179 140"/>
+    <path d="M-3 53Q22 56 44 81 60 100 29 115-31 139-26 86-21 57-3 53Z" stroke="#b8e88b" stroke-width="10"/>
+    <path d="M-12 77Q-11 116 34 98-21 135-12 77Z" fill="#28533d" stroke="none"/>
+  </g>
+  <path d="M127 244 101 209M153 221 146 187M95 279 60 265" stroke="#ffc962" stroke-width="12" fill="none"/>
+</svg>

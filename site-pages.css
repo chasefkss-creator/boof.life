@@ -126,3 +126,47 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
   .release { gap: .45rem; }
   .site-nav { margin-inline-start: -.55rem; }
 }
+
+.boofbox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29%;
+  align-content: center;
+  column-gap: 1.25rem;
+  background: radial-gradient(ellipse 36% 115% at 84% 50%, #403562, transparent), var(--panel);
+}
+.boofbox-art {
+  grid-area: 1 / 2 / 4 / 3;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 15rem);
+  height: auto;
+}
+.boofbox-intro { align-self: end; }
+.boofbox .actions { align-self: center; }
+.boofbox .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+}
+.boofbox .button:not(.primary) { border-color: #9286b6; }
+.boofbox-install {
+  align-self: start;
+  max-width: 64ch;
+  margin-top: 1rem;
+  font-size: .93rem;
+}
+.boofbox-install strong { color: var(--text); }
+
+@media (max-width: 640px) {
+  .boofbox {
+    grid-template-columns: minmax(0, 1fr) 32%;
+    column-gap: .5rem;
+    background: radial-gradient(ellipse 50% 65% at 90% 8%, #403562, transparent), var(--panel);
+  }
+  .boofbox-art { grid-row: 1; }
+  .boofbox .heading-row { row-gap: .25rem; }
+  .boofbox .actions, .boofbox-install { grid-column: 1 / -1; }
+  .boofbox .button { flex: 1 0 auto; max-width: 100%; overflow-wrap: anywhere; }
+}
