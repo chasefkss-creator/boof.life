@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Service status — boof.life</title>
+  <meta name="description" content="Service availability and incident reports for boof.life games and apps.">
+  <link rel="stylesheet" href="/status/status.css">
+  <script src="/status/status.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="logo" href="https://boof.life/">boof.life</a>
+    <a class="button" href="https://boof.life/">← Games &amp; apps</a>
+  </header>
+  <main>
+    <div class="banner" aria-live="polite">
+      <div class="eyebrow">Service status</div>
+      <h1 id="summary">Loading status…</h1>
+      <p id="updated"></p>
+    </div>
+    <noscript>Enable JavaScript to view status updates or <a href="/status.json">read the status data</a>.</noscript>
+    <p id="notice" role="status"></p>
+    <section>
+      <div class="row">
+        <h2>Services</h2>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+      <div id="services" class="panel"></div>
+    </section>
+    <section>
+      <h2>Incident history</h2>
+      <div id="incidents" class="panel"></div>
+    </section>
+  </main>
+  <footer><span>© 2026 Chase</span><span>Updated manually</span></footer>
+</body>
+</html>

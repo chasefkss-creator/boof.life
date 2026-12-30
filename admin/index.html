@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Status editor — boof.life</title>
+  <link rel="stylesheet" href="/status/status.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="logo" href="https://boof.life/">boof.life</a>
+    <a class="button" href="/status/">View status →</a>
+  </header>
+  <main>
+    <div class="banner">
+      <div class="eyebrow">Admin panel</div>
+      <h1>Status editor</h1>
+      <p id="updated">Manage services and incident reports locally.</p>
+    </div>
+    <section id="setup">
+      <h2>Open the local editor</h2>
+      <div class="panel inset">
+        <p>From the boof.life project folder, run this command in a terminal.</p>
+        <pre><code>python3 -B tools/status_admin.py</code></pre>
+        <p>Open the local address printed in the terminal and enter the access token there.</p>
+      </div>
+    </section>
+    <noscript>Enable JavaScript to use the editor.</noscript>
+    <form id="login" method="post" autocomplete="off" hidden>
+      <label for="token">Local access token</label>
+      <div class="row">
+        <input type="password" id="token" autocomplete="off" placeholder="Paste the token from your terminal" required>
+        <button class="primary">Open editor</button>
+      </div>
+    </form>
+    <p id="notice" role="status"></p>
+    <div id="editor" hidden>
+      <form id="services-form">
+        <h2>Services</h2>
+        <div id="services" class="panel"></div>
+        <div class="actions"><button class="primary">Save services</button></div>
+      </form>
+      <section>
+        <h2>Incidents</h2>
+        <div id="incidents" class="panel"></div>
+        <form id="incident-form" class="panel inset">
+          <label for="incident-title">Incident title</label>
+          <input id="incident-title" maxlength="200" required>
+          <div class="fields">
+            <div>
+              <label for="incident-service">Affected service</label>
+              <select id="incident-service"></select>
+            </div>
+            <div>
+              <label for="incident-status">Incident status</label>
+              <select id="incident-status">
+                <option value="investigating">Investigating</option>
+                <option value="identified">Identified</option>
+                <option value="monitoring">Monitoring</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+          <label for="incident-message">Public update</label>
+          <textarea id="incident-message" maxlength="5000" rows="4" required></textarea>
+          <div class="actions">
+            <button id="incident-submit" class="primary">Add incident</button>
+            <button id="cancel-edit" type="button" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+      <p class="hint">Changes stay local until you commit and push the status file.</p>
+    </div>
+  </main>
+  <footer><span>© 2026 Chase</span><a href="/status/">Service status →</a></footer>
+</body>
+</html>

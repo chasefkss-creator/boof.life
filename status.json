@@ -1,0 +1,30 @@
+{
+  "updatedAt": null,
+  "services": [
+    {
+      "id": "website",
+      "name": "Website",
+      "status": "unknown",
+      "description": "The boof.life website."
+    },
+    {
+      "id": "frankly-chat",
+      "name": "Frankly chat",
+      "status": "unknown",
+      "description": "One-on-one and group messaging in Frankly."
+    },
+    {
+      "id": "frankly-downloads",
+      "name": "Frankly downloads",
+      "status": "unknown",
+      "description": "Frankly for Android downloads."
+    },
+    {
+      "id": "movie-night",
+      "name": "Movie Night",
+      "status": "unknown",
+      "description": "Movie Night rooms and invites."
+    }
+  ],
+  "incidents": []
+}
