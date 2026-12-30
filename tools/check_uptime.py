@@ -44,7 +44,6 @@ CHECKS = {
     "vps": lambda: tcp(22),
     "harbor-community": lambda: tcp(18879),
     "harbor-public": lambda: tcp(18880),
-    "harbor-guest": lambda: tcp(18882),
     "harbor-minecraft": lambda: tcp(18881),
     "frankly-downloads": lambda: http(
         "https://downloads.boof.life:8443/frankly-apk",

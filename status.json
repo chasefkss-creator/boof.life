@@ -50,12 +50,6 @@
       "description": "TCP listener only. Checks show that the port accepts connections, not that hosting or joining a game works."
     },
     {
-      "id": "harbor-guest",
-      "name": "Game Harbor guest",
-      "status": "unknown",
-      "description": "TCP listener only. Checks show that the port accepts connections, not that a guest can join."
-    },
-    {
       "id": "harbor-minecraft",
       "name": "Game Harbor Minecraft",
       "status": "unknown",
