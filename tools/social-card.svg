@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Source for social-card.png: rsvg-convert tools/social-card.svg -o social-card.png -->
+  <defs>
+    <radialGradient id="glow" cx="0.68" cy="0" r="0.75">
+      <stop offset="0" stop-color="#2d2549"/>
+      <stop offset="1" stop-color="#0d0f19"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="80" y="92" width="96" height="10" rx="5" fill="#c7b7ff"/>
+  <g font-family="Noto Sans, DejaVu Sans, sans-serif">
+    <text x="74" y="260" font-size="128" font-weight="800" fill="#faf9ff">boof.life</text>
+    <text x="80" y="338" font-size="46" fill="#c1bfd2">Games &amp; apps by Chase</text>
+    <g font-size="30" font-weight="600">
+      <rect x="80"  y="452" width="210" height="72" rx="36" fill="#191c2a" stroke="#353449" stroke-width="2"/>
+      <text x="185" y="498" text-anchor="middle" fill="#c7b7ff">BoofBox</text>
+      <rect x="310" y="452" width="270" height="72" rx="36" fill="#191c2a" stroke="#353449" stroke-width="2"/>
+      <text x="445" y="498" text-anchor="middle" fill="#9cead0">Game Harbor</text>
+      <rect x="600" y="452" width="200" height="72" rx="36" fill="#191c2a" stroke="#353449" stroke-width="2"/>
+      <text x="700" y="498" text-anchor="middle" fill="#ffda94">Frankly</text>
+      <rect x="820" y="452" width="300" height="72" rx="36" fill="#191c2a" stroke="#353449" stroke-width="2"/>
+      <text x="970" y="498" text-anchor="middle" fill="#faf9ff">Frank’s Journey</text>
+    </g>
+  </g>
+</svg>
