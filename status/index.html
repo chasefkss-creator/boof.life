@@ -26,13 +26,21 @@
         <h2>Services</h2>
         <button id="refresh" type="button">Refresh</button>
       </div>
+      <p id="uptime-note"></p>
       <div id="services" class="panel"></div>
+      <p id="legend" class="legend" hidden>
+        <span>Daily checks (UTC), oldest to newest:</span>
+        <span><i data-status="operational"></i>All passed</span>
+        <span><i data-status="degraded"></i>Some failed</span>
+        <span><i data-status="outage"></i>All failed</span>
+        <span><i data-status="none"></i>No data</span>
+      </p>
     </section>
     <section>
       <h2>Incident history</h2>
       <div id="incidents" class="panel"></div>
     </section>
   </main>
-  <footer><span>© 2026 Chase</span><span>Updated manually</span></footer>
+  <footer><span>© 2026 Chase</span><span>Automated checks with manual updates</span></footer>
 </body>
 </html>

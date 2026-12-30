@@ -108,6 +108,21 @@ article + article { border-top: 1px solid #353449 }
 [data-status=outage] { --accent: #ff9cb0 }
 [data-status=maintenance], [data-status=monitoring] { --accent: #c5b5ff }
 #summary { color: var(--accent, inherit) }
+#uptime-note:not(:empty) { margin-top: 10px }
+.history { margin-top: 14px }
+.history small { display: block; margin-top: 6px; font-size: 13px }
+.bars { display: flex; align-items: end; gap: 3px; height: 28px }
+.bars span { flex: 1 1 0; min-width: 0; height: 100% }
+.bars span, .legend i { border-radius: 2px; background: var(--accent, #4a4960) }
+/* Height repeats what the color says. */
+.bars [data-status=degraded] { height: 75% }
+.bars [data-status=outage] { height: 50% }
+.bars [data-status=none] { height: 20% }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; font-size: 13px }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px }
+@media (forced-colors: active) {
+  .bars span, .legend i { forced-color-adjust: none }
+}
 .incident > * + * { display: block; margin-top: 10px }
 .incident p { font-size: 16px; white-space: pre-wrap; color: #dfdfee }
 .incident small { font-size: 13px }

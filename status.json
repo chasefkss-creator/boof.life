@@ -11,19 +11,61 @@
       "id": "frankly-chat",
       "name": "Frankly chat",
       "status": "unknown",
-      "description": "One-on-one and group messaging in Frankly."
+      "description": "One-on-one and group messaging in Frankly. An automated check is still pending."
     },
     {
       "id": "frankly-downloads",
       "name": "Frankly downloads",
       "status": "unknown",
-      "description": "Frankly for Android downloads."
+      "description": "The endpoint that redeems Frankly download codes. Checks do not cover creating a code, downloading the full app or installing it."
     },
     {
       "id": "movie-night",
       "name": "Movie Night",
       "status": "unknown",
-      "description": "Movie Night rooms and invites."
+      "description": "Movie Night rooms and invites. An automated check is pending."
+    },
+    {
+      "id": "vps",
+      "name": "VPS",
+      "status": "unknown",
+      "description": "External connectivity to the VPS."
+    },
+    {
+      "id": "boofbox",
+      "name": "BoofBox",
+      "status": "unknown",
+      "description": "Reachability of the BoofBox service through its public tunnel."
+    },
+    {
+      "id": "harbor-community",
+      "name": "Game Harbor community",
+      "status": "unknown",
+      "description": "TCP listener only. Checks show that the port accepts connections, not that people can sign in or use the community."
+    },
+    {
+      "id": "harbor-public",
+      "name": "Game Harbor public",
+      "status": "unknown",
+      "description": "TCP listener only. Checks show that the port accepts connections, not that hosting or joining a game works."
+    },
+    {
+      "id": "harbor-guest",
+      "name": "Game Harbor guest",
+      "status": "unknown",
+      "description": "TCP listener only. Checks show that the port accepts connections, not that a guest can join."
+    },
+    {
+      "id": "harbor-minecraft",
+      "name": "Game Harbor Minecraft",
+      "status": "unknown",
+      "description": "TCP listener only. Checks show that the port accepts connections, not that players can log in or play."
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale Funnel",
+      "status": "unknown",
+      "description": "Reachability of the public tunnel used by VPS services."
     }
   ],
   "incidents": []

@@ -26,3 +26,18 @@ Run the tests with:
 ```sh
 python3 -B tools/test_status_admin.py
 ```
+
+## Automated uptime
+
+`tools/check_uptime.py PATH` records a fresh sample and retains 30 UTC days
+of daily pass and total counts. The public page reads `uptime.json` from the
+`uptime` branch, which is separate from the GitHub Pages source branch.
+
+On the CachyOS PC, the `boof-life-uptime.timer` user timer runs every 15 minutes.
+Its service runs the checker and pushes observations from a dedicated checkout
+under `~/.local/share/boof-life-uptime/repo`. Check the latest run with
+`journalctl --user -u boof-life-uptime.service -n 20`.
+
+Set a service back to Unknown in the editor to hand its live status back to
+the monitor. Missing samples do not count for or against the uptime percentage.
+The page expires automated current statuses after 45 minutes.
