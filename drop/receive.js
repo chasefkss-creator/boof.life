@@ -66,6 +66,7 @@
 
   function clearFile() {
     clearTimeout(expiryTimer);
+    el('remaining').hidden = true;
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     objectUrl = previewUrl = receivedFile = undefined;
@@ -87,7 +88,14 @@
   }
 
   function checkExpiry() {
-    if (fileAvailable()) expiryTimer = setTimeout(checkExpiry, expiresAt - Date.now());
+    clearTimeout(expiryTimer);
+    if (!fileAvailable()) return;
+    const milliseconds = Math.max(0, expiresAt - Date.now());
+    const seconds = Math.ceil(milliseconds / 1000);
+    const minutes = Math.floor(seconds / 60);
+    el('remaining').textContent = minutes + ':' + String(seconds % 60).padStart(2, '0') + ' left';
+    el('remaining').hidden = false;
+    expiryTimer = setTimeout(checkExpiry, milliseconds % 1000 || 1000);
   }
 
   function displayFile({blob, name, expiresAt: deadline}) {
@@ -102,8 +110,7 @@
     el('save').download = name;
     el('save').hidden = false;
     el('view').hidden = !previewType;
-    tell('Available in this tab until ' + new Date(expiresAt).toLocaleTimeString() + '.'
-      + (previewType ? '' : ' Download to open this file type.'));
+    tell(previewType ? 'Available in this tab.' : 'Download to open this file type.');
     if (!savedId) tell(el('message').textContent + ' Browser storage is unavailable. Keep this page open.');
     checkExpiry();
   }
@@ -133,8 +140,8 @@
       el('preview-image').hidden = false;
     }
   };
-  window.addEventListener('focus', fileAvailable);
-  document.addEventListener('visibilitychange', fileAvailable);
+  window.addEventListener('focus', checkExpiry);
+  document.addEventListener('visibilitychange', checkExpiry);
   purgeExpired().catch(() => {});
   if (!/^[\w-]{43}$/.test(key)) {
     savedId = history.state?.boofDropFile;

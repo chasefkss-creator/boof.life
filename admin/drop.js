@@ -2,7 +2,7 @@
   const el = id => document.getElementById('drop-' + id);
   const tell = text => { el('status').textContent = text; };
   const url = key => 'https://boof.life/drop/#' + key;
-  let api, upload, download, pending, timer, generation = 0, revision = 0;
+  let api, upload, download, pending, timer, countdown, generation = 0, revision = 0;
   const downloads = new Map();
   const submit = el('send').querySelector('button');
 
@@ -11,6 +11,7 @@
     revision++;
     pending?.abort();
     clearTimeout(timer);
+    clearInterval(countdown);
     for (const controller of downloads.values()) controller.abort();
     downloads.clear();
     api = upload = download = undefined;
@@ -58,7 +59,12 @@
     label.style.overflowWrap = 'anywhere';
     label.textContent = item.name;
     const info = document.createElement('p');
-    info.textContent = Math.ceil(item.size / 1024) + ' KiB · Expires ' + new Date(item.expires * 1000).toLocaleTimeString();
+    info.append(Math.ceil(item.size / 1024) + ' KiB · ');
+    const remaining = document.createElement('time');
+    const expiresAt = item.expires * 1000;
+    remaining.dateTime = new Date(expiresAt).toISOString();
+    remaining.title = 'Expires at ' + new Date(expiresAt).toLocaleTimeString();
+    info.append(remaining);
     const actions = document.createElement('div');
     actions.className = 'actions';
     const copy = document.createElement('button');
@@ -88,7 +94,37 @@
     if (!item.linkUsed) actions.append(copy, link);
     actions.append(remove);
     article.append(label, info, actions);
-    return article;
+    return {article, remaining, expiresAt};
+  }
+
+  function showItems(items) {
+    clearInterval(countdown);
+    const rows = items.map(row);
+    el('items').replaceChildren(...rows.map(({article}) => article));
+
+    function tick() {
+      const now = Date.now();
+      let expired = false;
+      for (const {article, remaining, expiresAt} of rows) {
+        if (!article.parentNode) continue;
+        const seconds = Math.ceil((expiresAt - now) / 1000);
+        if (seconds <= 0) {
+          article.remove();
+          expired = true;
+        } else {
+          const minutes = Math.floor(seconds / 60);
+          remaining.textContent = minutes + ':' + String(seconds % 60).padStart(2, '0') + ' left';
+        }
+      }
+      if (!el('items').childElementCount) {
+        clearInterval(countdown);
+        if (expired) tell('No active transfers.');
+        return false;
+      }
+      return true;
+    }
+
+    if (tick()) countdown = setInterval(tick, 1000);
   }
 
   async function list(key) {
@@ -98,8 +134,8 @@
     try {
       const result = await api(key ? 'drop-delete' : 'drop-list', key ? {key} : {});
       if (turn !== revision) return;
-      const items = result.items;
-      el('items').replaceChildren(...items.map(row));
+      const items = result.items.filter(item => item.expires * 1000 > Date.now());
+      showItems(items);
       if (!items.length) tell('No active transfers.');
       else tell(key ? 'File removed.' : 'Available on your signed-in devices until the time shown.');
       const nextExpiry = Math.min(...items.map(item => item.expires * 1000));

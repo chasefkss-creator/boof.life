@@ -9,7 +9,7 @@
   <title>Boof Drop · boof.life</title>
   <link rel="stylesheet" href="/status/status.css">
   <link rel="stylesheet" href="/drop/receive.css">
-  <script src="/drop/receive.js?v=3" defer></script>
+  <script src="/drop/receive.js?v=4" defer></script>
 </head>
 <body>
   <header><a class="logo" href="/">boof.life</a><a class="button" href="/admin/">Send a file</a></header>
@@ -18,6 +18,7 @@
     <section class="panel inset">
       <h2 id="name">Receive a transfer</h2>
       <p id="message" role="status">Open the link from the sender to receive a file or text.</p>
+      <p id="remaining" hidden></p>
       <div class="actions"><button id="receive" class="primary" hidden>Receive</button></div>
       <textarea id="text" aria-label="Received text" readonly hidden rows="6"></textarea>
       <div class="actions">
