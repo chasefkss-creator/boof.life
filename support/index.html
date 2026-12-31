@@ -17,6 +17,8 @@
   <meta property="og:image:alt" content="boof.life: games and apps by Chase">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/site-pages.css">
+  <link rel="stylesheet" href="/support/feedback.css">
+  <script src="/support/feedback.js" defer></script>
 </head>
 <body class="shell">
   <header class="site-header">
@@ -38,6 +40,7 @@
         <a href="#android">Android APKs</a>
         <a href="#frankly">Frankly</a>
         <a href="#hdr-stream-check">HDR Stream Check</a>
+        <a href="#report">Send feedback</a>
         <a href="/status/">Service status</a>
       </nav>
     </div>
@@ -92,7 +95,31 @@
       </section>
       <section class="panel" id="report">
         <h2>Report a problem</h2>
-        <p>For a public app issue, include the version, device or operating system, what you tried, and the exact error. Remove invitation codes and other private details before posting. For an invite-only app, contact the person who invited you.</p>
+        <p>Describe what happened or what you’d like to see. Your report goes to Chase’s private inbox. Leave out passwords, invite codes and personal details.</p>
+        <form id="public-feedback" method="post">
+          <label for="feedback-app">App or project</label>
+          <select id="feedback-app" name="app" required>
+            <option value="">Choose an app or project</option>
+            <option>Game Harbor</option>
+            <option>Game Harbor Android Companion</option>
+            <option>Frankly</option>
+            <option>Frank’s Journey</option>
+            <option>HDR Stream Check</option>
+            <option>BoofBox</option>
+            <option>boof.life website</option>
+            <option>Other</option>
+          </select>
+          <div class="feedback-fields">
+            <div><label for="feedback-version">Version (optional)</label><input id="feedback-version" name="version" maxlength="48"></div>
+            <div><label for="feedback-platform">Device or OS (optional)</label><input id="feedback-platform" name="platform" maxlength="48"></div>
+          </div>
+          <label for="feedback-message">Feedback</label>
+          <textarea id="feedback-message" name="message" rows="5" maxlength="1500" required></textarea>
+          <div hidden><label for="feedback-website">Leave blank</label><input id="feedback-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="actions"><button type="submit" class="button primary" disabled>Send feedback</button></div>
+          <p id="feedback-result" role="status"></p>
+        </form>
+        <noscript><p>Enable JavaScript to send feedback, or use the GitHub issue links below.</p></noscript>
         <div class="actions">
           <a class="button" href="https://github.com/chasefkss-creator/game-harbor/issues">Game Harbor issues</a>
           <a class="button" href="https://github.com/chasefkss-creator/hdr-stream-check/issues">HDR Stream Check issues</a>

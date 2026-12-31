@@ -71,3 +71,11 @@ trigger an alert. Release baselines refresh every ten minutes. No build
 notification is sent on the first successful sample. To roll back, disable
 and stop the timer and helper, stop the alert worker, restore both previous
 panel modules and restart boofbox-friends.service.
+
+## Public feedback
+
+Install feedback.py alongside release_panel.py and apply feedback.patch to
+the VPS copy of boof_friends.py after drop.patch. Restart boofbox-friends.service.
+The public endpoint accepts new reports from boof.life. Listing and updating
+reports still require admin sign-in. Existing SQLite entries keep their
+contents and appear as manual entries after migration.

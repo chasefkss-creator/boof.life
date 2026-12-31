@@ -26,6 +26,7 @@
     title.textContent = item.app;
     const metadata = document.createElement('p');
     metadata.textContent = [item.version, item.platform,
+      item.source === 'public' ? 'Public form' : 'Manual entry',
       new Date(item.created * 1000).toLocaleString()].filter(Boolean).join(' · ');
     const message = document.createElement('p');
     message.className = 'feedback-message';

@@ -1,0 +1,20 @@
+#public-feedback { max-width: 38rem }
+#public-feedback label { display: block; margin: .8rem 0 .3rem }
+#public-feedback input, #public-feedback select, #public-feedback textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: .65rem;
+  border: 1px solid #8d7ab5;
+  border-radius: .5rem;
+  background: #171426;
+  color: #f6f2ff;
+  font: inherit;
+}
+#public-feedback textarea { resize: vertical }
+#public-feedback button { font: inherit; cursor: pointer }
+#public-feedback button:disabled { opacity: .65; cursor: default }
+.feedback-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0 1rem;
+}

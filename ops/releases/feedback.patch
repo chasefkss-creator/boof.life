@@ -1,0 +1,21 @@
+--- boof_friends.py
++++ boof_friends.py
+@@ -35,2 +35,3 @@
+ import drop_store
++import feedback
+ import boof_rooms
+@@ -492,3 +493,3 @@
+     def end_headers(self):
+-        if self.path in (boof_panel.PATH, drop_store.PATH) and self.headers.get('Origin') == boof_panel.ORIGIN:
++        if self.path in (boof_panel.PATH, drop_store.PATH, feedback.PATH) and self.headers.get('Origin') == boof_panel.ORIGIN:
+             self.send_header('Access-Control-Allow-Origin', boof_panel.ORIGIN)
+@@ -498,3 +499,3 @@
+     def do_OPTIONS(self):
+-        if self.path not in (boof_panel.PATH, drop_store.PATH) or self.headers.get('Origin') != boof_panel.ORIGIN:
++        if self.path not in (boof_panel.PATH, drop_store.PATH, feedback.PATH) or self.headers.get('Origin') != boof_panel.ORIGIN:
+             return self.reply(403, error='Forbidden')
+@@ -511,2 +512,4 @@
+     def post(self):
++        if self.path == feedback.PATH:
++            return feedback.public(self, ROOT, boof_panel.ORIGIN)
+         if self.path == drop_store.PATH:
