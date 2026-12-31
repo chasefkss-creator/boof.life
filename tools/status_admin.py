@@ -22,6 +22,7 @@ UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[
 ISO = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z")
 # No percent-encoding, dotfiles or parent segments can match.
 ASSET = re.compile(r"/(admin|status)/((?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*)?")
+SHARED_ASSETS = {'/site-navigation.css', '/site-navigation.js', '/living-art.css', '/living-art.js'}
 CONTENT_TYPES = {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css; charset=utf-8",
@@ -239,11 +240,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def send_asset(self, path):
         match = ASSET.fullmatch(path)
-        if not match:
+        if match:
+            base = self.server.root / match[1]
+            name = match[2] or "index.html"
+        elif path in SHARED_ASSETS:
+            base = self.server.root
+            name = path[1:]
+        else:
             raise HttpError(404, "not found")
-        base = self.server.root / match[1]
         try:
-            file = (base / (match[2] or "index.html")).resolve(strict=True)
+            file = (base / name).resolve(strict=True)
         except (OSError, RuntimeError):
             raise HttpError(404, "not found") from None
         content_type = CONTENT_TYPES.get(file.suffix.lower())

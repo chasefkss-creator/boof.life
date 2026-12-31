@@ -186,7 +186,7 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
 button.button { background: transparent; font-family: inherit; cursor: pointer; }
 button.button.primary { background: #beaaff; }
 button.button[aria-pressed="true"] { background: #362d50; }
-button.button:disabled { opacity: .65; cursor: default; }
+button.button:disabled, button.button[aria-disabled="true"] { opacity: .65; cursor: default; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 #search-results, .vote-status { margin-top: 1rem; }
 .lost-at-sea { padding: 0; overflow: hidden; }

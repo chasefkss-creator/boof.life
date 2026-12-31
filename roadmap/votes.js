@@ -3,6 +3,7 @@
   const buttons = [...document.querySelectorAll('[data-vote]')];
   const status = document.getElementById('vote-status');
   let voter;
+  let busy = false;
   try {
     voter = localStorage.getItem(key);
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(voter)) {
@@ -27,9 +28,10 @@
   }
 
   async function request(item, selected) {
-    for (const button of buttons) button.disabled = true;
+    if (busy) return;
+    busy = true;
+    for (const button of buttons) button.setAttribute('aria-disabled', 'true');
     status.textContent = item ? 'Saving vote…' : 'Loading votes…';
-    let ready = false;
     try {
       const response = await fetch('https://house.polecat-arctic.ts.net/boof-access/roadmap', {
         method: 'POST', credentials: 'omit', redirect: 'error',
@@ -43,14 +45,15 @@
         return;
       }
       render(data.items);
-      ready = true;
       status.textContent = item ? (selected ? 'Vote added.' : 'Vote removed.') : '';
     } catch {
       status.textContent = item ? 'Couldn’t confirm your vote. Try again or reload.'
         : 'Couldn’t load votes. Reload to try again.';
     } finally {
-      if (ready || item) {
-        for (const button of buttons) button.disabled = button.parentElement.querySelector('[data-count]').hidden;
+      busy = false;
+      for (const button of buttons) {
+        button.removeAttribute('aria-disabled');
+        button.disabled = button.parentElement.querySelector('[data-count]').hidden;
       }
     }
   }

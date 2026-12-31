@@ -44,6 +44,7 @@ class StatusAdminTest(unittest.TestCase):
         (self.root / "admin" / "notes.txt").write_text("private")
         (self.root / "admin" / ".hidden.js").write_text("private")
         (self.root / "secret.js").write_text("private")
+        (self.root / "site-navigation.js").write_text("nav")
         (self.root / "admin" / "link.js").symlink_to(self.root / "secret.js")
 
         self.server = status_admin.StatusServer(self.root)
@@ -90,7 +91,9 @@ class StatusAdminTest(unittest.TestCase):
 
     def test_static_allowlist(self):
         for path in ("/admin/", "/status/", "/admin/app.js", "/admin/app.js?v=1"):
-            self.assertEqual(self.request("GET", path)[0], 200, path)
+            self.assertEqual(self.request("GET", "/site-navigation.js"), (200, b"nav"))
+        self.assertEqual(self.request("GET", "/secret.js")[0], 404)
+        self.assertEqual(self.request("GET", path)[0], 200, path)
         self.assertEqual(self.request("GET", "/admin")[0], 308)
         for path in (
             "/", "/secret.js", "/README.md", "/.git/config", "/tools/status_admin.py",

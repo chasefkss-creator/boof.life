@@ -82,10 +82,16 @@ contents and appear as manual entries after migration.
 
 ## Roadmap votes
 
-Install `roadmap_votes.py` beside `release_panel.py`, update
-`release_panel.py`, and apply `roadmap_votes.patch` to the deployed
-`boof_friends.py` after the feedback patch. Restart `boofbox-friends.service`
-when transfers are idle. Vote totals are available in Admin → Feedback →
-Roadmap votes. Votes use a random browser identifier retained in local storage.
-The VPS keeps the identifier and selected idea only. Addresses are held in
-memory for the hourly write limit.
+Deploy the VPS changes before publishing the website. Back up the deployed
+`release_panel.py` and `boof_friends.py`. Install `roadmap_votes.py` beside
+them first, then update `release_panel.py` and apply `roadmap_votes.patch`
+to the deployed `boof_friends.py` after the feedback patch. Restart
+`boofbox-friends.service` when transfers are idle. Before publishing, verify
+that the public vote preflight and read succeed from the site origin, another
+origin gets 403, and the signed-out `roadmap-votes` admin action returns 401.
+To roll back, restore both backed-up modules and restart the service.
+
+Vote totals are available in Admin → Feedback → Roadmap votes. Votes use a
+random browser identifier retained in local storage. The VPS keeps the
+identifier and selected idea only. Addresses are held in memory for the
+hourly write limit.

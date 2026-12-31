@@ -21,19 +21,31 @@
     if (!response.ok) throw new Error('Page unavailable');
     const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
     const main = doc.querySelector('main');
-    const pageTitle = main?.querySelector('h1')?.textContent;
-    if (!pageTitle) throw new Error('Page title unavailable');
+    const pageTitle = doc.querySelector('meta[property="og:title"]')?.content.replace(/ · boof[.]life$/, '');
+    if (!main || !pageTitle) throw new Error('Page title unavailable');
+    const description = doc.querySelector('meta[name="description"]')?.content ?? '';
     const sections = Array.from(main.querySelectorAll('section[id], article[id]'))
       .filter(section => section.querySelector('h2, h3'));
-    const targets = sections.length ? sections : [main];
-    return targets.map(section => {
-      const title = compact(section.querySelector('h2, h3')?.textContent || pageTitle);
+    const pageEntry = { title: pageTitle, pageTitle, path, snippets: [description],
+      text: description + ' ' + (main.querySelector('.page-heading p')?.textContent ?? '') };
+    if (path === '/status/') {
+      try {
+        const statusResponse = await fetch('/status.json', { signal: AbortSignal.timeout(3000) });
+        if (statusResponse.ok) {
+          const data = await statusResponse.json();
+          if (Array.isArray(data.services)) {
+            pageEntry.text += ' ' + data.services.map(service => service?.name ?? '').join(' ');
+          }
+        }
+      } catch { /* Keep the status page in the index even if service data is unavailable. */ }
+    }
+    return [pageEntry, ...sections.map(section => {
+      const title = compact(section.querySelector('h2, h3').textContent);
       const snippets = Array.from(section.querySelectorAll('p, li, summary, figcaption'))
         .map(node => compact(node.textContent)).filter(Boolean);
       const text = compact(section.textContent);
-      return { title, pageTitle, path: section.id ? path + '#' + encodeURIComponent(section.id) : path,
-        snippets, text };
-    });
+      return { title, pageTitle, path: path + '#' + encodeURIComponent(section.id), snippets, text };
+    })];
   }
 
   function score(entry) {
@@ -59,7 +71,8 @@
     const page = document.createElement('p');
     page.className = 'tag';
     page.textContent = entry.pageTitle;
-    article.append(title, page);
+    article.append(title);
+    if (entry.title !== entry.pageTitle) article.append(page);
     if (snippet) article.append(description);
     return article;
   }
