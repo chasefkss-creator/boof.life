@@ -5,10 +5,10 @@ import shutil
 import sqlite3
 import subprocess
 import time
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from pathlib import Path
 
-ACTIONS = {'alerts-list', 'alerts-read', 'alerts-phone'}
+ACTIONS = {'alerts-list', 'alerts-read', 'alerts-phone', 'alerts-feedback-phone'}
 MAINTENANCE = Path('/run/boof-control/maintenance')
 
 
@@ -45,7 +45,10 @@ def muted():
 
 def emit(db, category, message):
     now = int(time.time())
-    pending = get(db, 'phone') == 'on' and (category == 'Access' or not muted())
+    if category == 'Feedback':
+        pending = get(db, 'phone-feedback') == 'on'
+    else:
+        pending = get(db, 'phone') == 'on' and (category == 'Access' or not muted())
     db.execute('INSERT INTO events VALUES(NULL,?,?,?,1,?)', (now, category, message, pending))
     db.execute('DELETE FROM events WHERE id <= (SELECT max(id)-200 FROM events)')
 
@@ -81,11 +84,18 @@ def handle(root, data):
                 return 400, {'error': 'Choose a delivery setting.'}
             put(db, 'phone', 'on' if data['enabled'] else 'off')
             if not data['enabled']:
-                db.execute('UPDATE events SET pending=0')
+                db.execute("UPDATE events SET pending=0 WHERE category<>'Feedback'")
                 put(db, 'delivery', '')
+        if data['action'] == 'alerts-feedback-phone':
+            if type(data.get('enabled')) is not bool:
+                return 400, {'error': 'Choose a delivery setting.'}
+            put(db, 'phone-feedback', 'on' if data['enabled'] else 'off')
+            if not data['enabled']:
+                db.execute("UPDATE events SET pending=0 WHERE category='Feedback'")
         rows = db.execute('SELECT id,stamp,category,message,unread FROM events ORDER BY id DESC')
         items = [dict(id=i, stamp=t, category=c, message=m, unread=u) for i,t,c,m,u in rows]
-        return 200, dict(items=items, enabled=get(db, 'phone') == 'on', muted=muted(),
+        return 200, dict(items=items, enabled=get(db, 'phone') == 'on',
+                         feedbackEnabled=get(db, 'phone-feedback') == 'on', muted=muted(),
                          sampled=int(get(db, 'sampled', '0')), delivery=get(db, 'delivery'))
 
 
@@ -148,27 +158,53 @@ def versions():
         pass
 
 
+def newest_public_feedback(root):
+    path = root / 'feedback.sqlite'
+    if not path.exists():
+        return 0
+    with closing(sqlite3.connect(path.as_uri() + '?mode=ro', uri=True, timeout=3)) as db:
+        if not any(row[1] == 'source' for row in db.execute('PRAGMA table_info(feedback)')):
+            return 0
+        return db.execute("SELECT coalesce(max(id),0) FROM feedback WHERE source='public'").fetchone()[0]
+
+
+def collect_feedback(root):
+    latest = newest_public_feedback(root)
+    with database(root) as db:
+        previous = int(get(db, 'feedback-cursor', '0'))
+        if latest > previous:
+            emit(db, 'Feedback', 'New feedback arrived. Open Admin → Feedback to review it.')
+            put(db, 'feedback-cursor', latest)
+
+
 def deliver(root):
     import requests
     with database(root) as db:
-        if get(db, 'phone') != 'on':
-            return
         restricted = muted()
-        last = db.execute("SELECT max(id) FROM events WHERE pending=1 AND (?=0 OR category='Access')",
-                          (restricted,)).fetchone()[0]
+        last, feedback, other = db.execute(
+            """SELECT max(id), max(category='Feedback'), max(category<>'Feedback')
+               FROM events WHERE pending=1 AND (?=0 OR category='Access')""",
+            (restricted,)).fetchone()
         if not last:
             return
     try:
         topic = (Path(os.environ['CREDENTIALS_DIRECTORY'])/'topic').read_text().strip()
         if not re.fullmatch('jarvis-[0-9a-f]{40}', topic):
             raise ValueError
-        result = requests.post('https://ntfy.sh/' + topic, data='Open boof.life admin to review your alerts.',
-                               headers={'Title':'Jarvis - boof.life'}, timeout=6, allow_redirects=False)
+        message = 'Open boof.life admin to review your alerts.'
+        headers = {'Title': 'Jarvis - boof.life'}
+        if feedback:
+            message = 'New feedback arrived. Open Admin > Feedback to review it.'
+            if other:
+                message += ' Other alerts are also waiting.'
+            headers['Click'] = 'https://boof.life/admin/'
+        result = requests.post('https://ntfy.sh/' + topic, data=message,
+                               headers=headers, timeout=6, allow_redirects=False)
         sent = result.status_code == 200 and result.json().get('topic') == topic
     except (KeyError, OSError, ValueError, AttributeError):
         sent = False
     with database(root) as db:
-        if get(db, 'phone') == 'on':
+        if get(db, 'phone') == 'on' or get(db, 'phone-feedback') == 'on':
             put(db, 'delivery', 'Accepted by ntfy' if sent else 'Delivery failed. Retrying.')
         if sent:
             db.execute("UPDATE events SET pending=0 WHERE id<=? AND (?=0 OR category='Access')",
@@ -217,6 +253,10 @@ def monitor(root):
             for product, version in builds:
                 release(db, product, version)
             put(db, 'releases', now)
+    try:
+        collect_feedback(root)
+    except sqlite3.Error:
+        print('Feedback check deferred until the next run.', flush=True)
     deliver(root)
 
 

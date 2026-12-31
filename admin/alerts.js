@@ -1,17 +1,20 @@
 (() => {
   const el = id => document.getElementById('alerts-' + id);
-  let send, timer, generation = 0, busy, enabled, through;
+  let send, timer, generation = 0, busy, enabled, feedbackEnabled, through;
   const when = seconds => new Date(seconds * 1000).toLocaleString();
   function display(data) {
     const unread = data.items.filter(i => i.unread).length;
     through = data.items[0]?.id || 0;
     enabled = data.enabled;
+    feedbackEnabled = data.feedbackEnabled;
+    el('feedback-phone').textContent = feedbackEnabled ? 'Turn off feedback alerts' : 'Enable feedback alerts';
     el('tab').textContent = unread ? 'Alerts (' + unread + ')' : 'Alerts';
     el('phone').textContent = enabled ? 'Turn off phone alerts' : 'Enable phone alerts';
     el('status').textContent = [
       data.sampled ? 'Last check ' + when(data.sampled) : 'Waiting for the first check',
       data.sampled && Date.now()/1000 - data.sampled > 180 ? 'Checks overdue' : '',
-      enabled ? 'Phone alerts on' : 'Phone alerts off', data.delivery,
+      enabled ? 'Other phone alerts on' : 'Other phone alerts off',
+      feedbackEnabled ? 'Feedback alerts on' : 'Feedback alerts off', data.delivery,
       data.muted ? 'Maintenance active. Only access alerts go to your phone.' : ''
     ].filter(Boolean).join(' · ');
     el('items').replaceChildren(...data.items.map(item => {
@@ -25,14 +28,14 @@
     }));
     if (!through) el('items').textContent = 'No alerts yet.';
     el('read').disabled = !unread;
-    el('phone').disabled = false;
+    el('phone').disabled = el('feedback-phone').disabled = false;
   }
   async function update(action='alerts-list', values={}) {
     if (!send || busy) return;
     busy = true;
     const turn = generation;
     clearTimeout(timer);
-    for (const id of ['read','phone','refresh']) el(id).disabled = true;
+    for (const id of ['read','phone','feedback-phone','refresh']) el(id).disabled = true;
     try {
       const data = await send(action, values);
       if (turn === generation) display(data);
@@ -55,7 +58,8 @@
     el('status').textContent = '';
     el('tab').textContent = 'Alerts';
     el('phone').textContent = 'Phone alerts';
-    el('read').disabled = el('phone').disabled = true;
+    el('feedback-phone').textContent = 'Feedback alerts';
+    el('read').disabled = el('phone').disabled = el('feedback-phone').disabled = true;
   }
   el('read').onclick = () => update('alerts-read', {through});
   el('refresh').onclick = () => update();
@@ -63,5 +67,6 @@
     if (!enabled && !confirm('Send generic alerts to the Jarvis ntfy topic saved on this VPS? Anyone subscribed to that topic can see these reminders.')) return;
     update('alerts-phone', {enabled: !enabled});
   };
+  el('feedback-phone').onclick = () => update('alerts-feedback-phone', {enabled: !feedbackEnabled});
   window.boofAlerts = {connect(api) { close(); send = api; update(); }, open: () => update(), close};
 })();

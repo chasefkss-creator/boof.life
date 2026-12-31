@@ -1,9 +1,12 @@
 import os
+import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch, Mock
 import alerts
+import feedback
 
 
 class Alerts(unittest.TestCase):
@@ -59,6 +62,45 @@ class Alerts(unittest.TestCase):
             self.assertFalse(alerts.backup_result())
             run.side_effect = alerts.subprocess.TimeoutExpired('systemctl',4)
             self.assertIsNone(alerts.backup_result())
+
+    def test_public_feedback_delivery_is_independent_and_retried(self):
+        fields = ['Game Harbor', '27', 'Android', 'Private report text']
+        with alerts.database(self.root) as db:
+            alerts.put(db, 'phone-feedback', 'on')
+        with closing(sqlite3.connect(self.root/'feedback.sqlite')) as db:
+            feedback.open_records(db)
+            feedback.insert(db, fields, 'manual')
+            db.commit()
+        alerts.collect_feedback(self.root)
+        self.assertEqual(self.call()['items'], [])
+        with closing(sqlite3.connect(self.root/'feedback.sqlite')) as db:
+            feedback.open_records(db)
+            feedback.insert(db, fields, 'public')
+            db.commit()
+        alerts.collect_feedback(self.root)
+        alerts.collect_feedback(self.root)
+        self.assertEqual([row['category'] for row in self.call()['items']], ['Feedback'])
+        self.assertFalse(self.call()['enabled'])
+        self.call('alerts-phone', enabled=False)
+        topic = 'jarvis-' + 'a'*40
+        (self.root/'topic').write_text(topic)
+        with patch.dict(os.environ, CREDENTIALS_DIRECTORY=str(self.root)), patch('requests.post') as post:
+            alerts.MAINTENANCE.write_text('4102444800')
+            alerts.deliver(self.root)
+            post.assert_not_called()
+            alerts.MAINTENANCE.unlink()
+            post.side_effect = OSError
+            alerts.deliver(self.root)
+            post.side_effect = None
+            post.return_value = Mock(status_code=200)
+            post.return_value.json.return_value = {'topic': topic}
+            alerts.deliver(self.root)
+            alerts.deliver(self.root)
+            self.assertEqual(post.call_count, 2)
+            self.assertIn('New feedback arrived', post.call_args.kwargs['data'])
+            self.assertNotIn(fields[3], str(post.call_args))
+            self.call('alerts-feedback-phone', enabled=False)
+            self.assertFalse(self.call()['feedbackEnabled'])
 
     def test_phone(self):
         (self.root/'topic').write_text('jarvis-'+'a'*40)
