@@ -18,7 +18,9 @@
   <link rel="stylesheet" href="/admin/control.css?v=1">
   <script src="/admin/control.js?v=1" defer></script>
   <script src="/admin/alerts.js?v=1" defer></script>
-  <script src="/admin/friends.js?v=inbox1" defer></script>
+  <link rel="stylesheet" href="/admin/feedback.css">
+  <script src="/admin/feedback.js" defer></script>
+  <script src="/admin/friends.js?v=feedback1" defer></script>
   <script src="/admin/admin.js" defer></script>
 </head>
 <body>
@@ -57,6 +59,7 @@
           <button type="button" id="friends-tab" aria-pressed="false" aria-controls="friend-controls">BoofBox Friends</button>
           <button type="button" id="releases-tab" aria-pressed="false" aria-controls="release-controls">Releases</button>
           <button type="button" id="drop-tab" aria-pressed="false" aria-controls="drop-controls">Boof Drop</button>
+          <button type="button" id="feedback-tab" aria-pressed="false" aria-controls="feedback-controls">Feedback</button>
           <button type="button" id="exit">Sign out</button>
         </nav>
         <section id="overview-controls" aria-labelledby="overview-heading">
@@ -100,6 +103,35 @@
           </div>
           <p role="status" id="alerts-status"></p>
           <div class="panel" id="alerts-items"></div>
+        </section>
+        <section id="feedback-controls" aria-labelledby="feedback-heading" hidden>
+          <div class="row"><h2 id="feedback-heading">Feedback inbox</h2><button type="button" id="feedback-refresh">Refresh</button></div>
+          <details class="panel inset" id="feedback-entry">
+            <summary>Add feedback</summary>
+            <form id="feedback-form">
+              <label for="feedback-app">App or project</label>
+              <input id="feedback-app" name="app" maxlength="60" required>
+              <div class="fields">
+                <div><label for="feedback-version">Version (optional)</label><input id="feedback-version" name="version" maxlength="48"></div>
+                <div><label for="feedback-platform">Platform (optional)</label><input id="feedback-platform" name="platform" maxlength="48"></div>
+              </div>
+              <label for="feedback-message">Feedback</label>
+              <textarea id="feedback-message" name="message" rows="4" maxlength="1500" required></textarea>
+              <div class="actions"><button class="primary" type="submit">Save feedback</button></div>
+            </form>
+          </details>
+          <div class="actions">
+            <label for="feedback-filter">Filter by status</label>
+            <select id="feedback-filter">
+              <option value="">All statuses</option>
+              <option value="new">New</option>
+              <option value="reviewed">Reviewed</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+          <p id="feedback-notice" role="status"></p>
+          <div id="feedback-items" class="panel"></div>
+          <button type="button" id="feedback-more" hidden>Load older feedback</button>
         </section>
         <section id="drop-controls" hidden>
           <div class="row"><h2>Boof Drop</h2><button type="button" id="drop-refresh">Refresh</button></div>

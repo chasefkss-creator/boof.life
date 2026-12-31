@@ -23,7 +23,7 @@
     el('digits').textContent = el('until').textContent = '';
     el('result').hidden = true;
   }
-  const tabs = ['overview-tab', 'friends-tab', 'releases-tab', 'drop-tab', 'alerts-tab', 'control-tab'].map(el);
+  const tabs = ['overview-tab', 'friends-tab', 'releases-tab', 'drop-tab', 'alerts-tab', 'control-tab', 'feedback-tab'].map(el);
   function navigate(tab) {
     if (!session || el('manage').hidden) return;
     for (const item of tabs) {
@@ -34,6 +34,7 @@
     if (tab === el('control-tab')) window.boofControl?.open();
     else window.boofControl?.hide();
     if (tab === el('alerts-tab')) window.boofAlerts?.open();
+    if (tab === el('feedback-tab')) window.boofFeedback?.open();
     if (tab === el('drop-tab')) window.boofDrop.open();
     if (tab === el('friends-tab')) run('list');
   }
@@ -46,6 +47,7 @@
     };
   }
   function closePanels() {
+    window.boofFeedback?.close();
     window.boofAlerts?.close();
     window.boofControl?.close();
     window.boofDrop?.close();
@@ -168,6 +170,7 @@
         window.boofReleases?.connect(send);
         window.boofControl?.connect(send);
         window.boofAlerts?.connect(send);
+        window.boofFeedback?.connect(send);
         navigate(el('overview-tab'));
         window.boofOverview?.connect(send);
         return;

@@ -1,0 +1,3 @@
+#feedback-items article { overflow-wrap: anywhere }
+#feedback-items label { max-width: 12rem }
+.feedback-message { white-space: pre-wrap }
