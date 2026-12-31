@@ -7,7 +7,7 @@ The project page at https://boof.life, served by GitHub Pages. App downloads are
 - [BoofBox Mobile](https://boof.life/downloads/#boofbox) · [GitHub release, APK, and source](https://github.com/chasefkss-creator/boof.life/releases/tag/boofbox-mobile-0.2.3)
 - [BoofBox Friends](https://boof.life/downloads/#boofbox-friends) · Android phones and Android TV by invitation
 - [Movie Night](https://boof.life/downloads/#movie-night) · [GitHub release](https://github.com/chasefkss-creator/boof.life/releases/tag/movie-night-0.13.0)
-- [Crate](https://boof.life/downloads/#crate-night-press) · [Android 0.9.1 debug preview](https://github.com/chasefkss-creator/boof.life/releases/tag/crate-0.9.1-14-debug)
+- [Crate](https://boof.life/downloads/#crate-night-press) · [Android 0.10.2 debug preview](https://github.com/chasefkss-creator/boof.life/releases/tag/crate-0.10.2-17-debug)
 - [Frank’s Journey](https://boof.life/downloads/#franks-journey) · [GitHub release](https://github.com/chasefkss-creator/boof.life/releases/tag/franks-journey-1.4)
 - [Game Harbor Android Companion](https://boof.life/downloads/#game-harbor) · [GitHub release](https://github.com/chasefkss-creator/game-harbor/releases/tag/windows-host-v0.1.0-preview.13)
 - [Frankly](https://boof.life/downloads/#frankly) · Android download code required
