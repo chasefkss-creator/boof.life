@@ -48,6 +48,7 @@
   }
   function closePanels() {
     window.boofFeedback?.close();
+    window.boofRoadmap?.close();
     window.boofAlerts?.close();
     window.boofControl?.close();
     window.boofDrop?.close();
@@ -171,6 +172,7 @@
         window.boofControl?.connect(send);
         window.boofAlerts?.connect(send);
         window.boofFeedback?.connect(send);
+        window.boofRoadmap?.connect(send);
         navigate(el('overview-tab'));
         window.boofOverview?.connect(send);
         return;

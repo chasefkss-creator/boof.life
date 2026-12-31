@@ -11,22 +11,28 @@
   <meta property="og:title" content="What’s New · boof.life">
   <meta property="og:description" content="Release notes and development updates for boof.life projects.">
   <meta property="og:url" content="https://boof.life/whats-new/">
-  <meta property="og:image" content="https://boof.life/social-card.png">
+  <meta property="og:image" content="https://boof.life/artwork/previews/whats-new.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="boof.life: games and apps by Chase">
+  <meta property="og:image:alt" content="What’s New · boof.life">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/site-pages.css">
+  <link rel="stylesheet" href="/site-navigation.css">
+  <script defer src="/site-navigation.js"></script>
 </head>
 <body class="shell">
-  <header class="site-header">
+  <header class="site-header public-header">
     <a class="logo" href="/">boof.life</a>
-    <nav class="site-nav" aria-label="Site">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="public-nav">Menu</button>
+    <nav id="public-nav" class="public-nav" aria-label="Site">
       <a href="/downloads/">Downloads</a>
-      <a aria-current="page" href="/whats-new/">What’s New</a>
+      <a href="/whats-new/" aria-current="page">What’s New</a>
       <a href="/roadmap/">Roadmap</a>
       <a href="/support/">Support</a>
       <a href="/status/">Status</a>
+      <a href="/about/">About</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/search/">Search</a>
     </nav>
   </header>
   <main>
@@ -35,6 +41,14 @@
       <p>Recent app releases and changes to boof.life.</p>
     </div>
     <div class="stack">
+      <article class="panel release" id="site-gallery-and-roadmap">
+        <time datetime="2026-12-30">Dec 30, 2026</time>
+        <div>
+          <h2>Search, gallery, and roadmap voting</h2>
+          <p>Find downloads and help with site search, explore app previews in the gallery, or vote for the ideas you’d like to see next.</p>
+          <div class="actions"><a class="button" href="/search/">Search</a><a class="button" href="/gallery/">Gallery</a><a class="button" href="/roadmap/#ideas">Vote on the roadmap</a></div>
+        </div>
+      </article>
       <article class="panel release" id="boofbox-mobile-0-2-3">
         <time datetime="2026-12-29">Dec 29, 2026</time>
         <div>

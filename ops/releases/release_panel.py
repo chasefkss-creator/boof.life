@@ -15,6 +15,7 @@ import drop_store
 import alerts
 import control
 import feedback
+import roadmap_votes
 
 FRANKLY_SOCKET = "/run/frankly-release-panel/admin.sock"
 ORIGIN = "https://boof.life"
@@ -28,7 +29,7 @@ COMPANION_FILE = re.compile(r"Game-Harbor-Android-Preview-[0-9]{1,9}\.apk", re.I
 CODE = re.compile(r"[0-9]{12}")
 TARGETS = {"harbor": {"windows", "linux", "android"}, "frankly": {"android"}}
 ACTIONS = {"release-info", "release-issue", "release-check", "release-review",
-           "release-reviewed"} | operations.ACTIONS | drop_store.ACTIONS | alerts.ACTIONS | control.ACTIONS | feedback.ACTIONS
+           "release-reviewed"} | operations.ACTIONS | drop_store.ACTIONS | alerts.ACTIONS | control.ACTIONS | feedback.ACTIONS | {roadmap_votes.ACTION}
 
 
 class FranklyConnection(http.client.HTTPConnection):
@@ -105,6 +106,8 @@ def review(root, data, *, save=False):
 
 def handle(root, data):
     action = data["action"]
+    if action == roadmap_votes.ACTION:
+        return roadmap_votes.totals(root)
     if action in feedback.ACTIONS:
         return feedback.handle(root, data)
     if action in alerts.ACTIONS:

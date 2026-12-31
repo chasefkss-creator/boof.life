@@ -1,0 +1,41 @@
+.public-header { position: relative; }
+.public-header .public-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem .45rem;
+}
+.public-nav a {
+  padding: .55rem .65rem;
+  border-radius: .5rem;
+  color: #d4cfe6;
+  font-size: .92rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.public-nav a:hover, .public-nav [aria-current="page"] { background: #362d50; color: white; }
+.public-header .menu-toggle {
+  display: none;
+  background: #191928;
+  color: #faf9ff;
+  border: 1px solid #615675;
+  border-radius: .55rem;
+  font: 650 .94rem/1.4 system-ui, sans-serif;
+  padding: .65rem .95rem;
+  cursor: pointer;
+}
+.public-header .menu-toggle:focus-visible, .public-nav a:focus-visible {
+  outline: 3px solid #ffda94;
+  outline-offset: 3px;
+}
+@media (max-width: 780px) {
+  .public-header { flex-wrap: wrap; }
+  .public-header .public-nav { width: 100%; justify-content: flex-start; }
+  .public-header[data-menu] .menu-toggle { display: block; }
+  .public-header[data-menu="closed"] .public-nav { display: none; }
+  .public-header[data-menu="open"] .public-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem;
+  }
+}

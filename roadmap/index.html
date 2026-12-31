@@ -11,22 +11,29 @@
   <meta property="og:title" content="Roadmap · boof.life">
   <meta property="og:description" content="See what’s shipped and what’s proposed for boof.life.">
   <meta property="og:url" content="https://boof.life/roadmap/">
-  <meta property="og:image" content="https://boof.life/social-card.png">
+  <meta property="og:image" content="https://boof.life/artwork/previews/roadmap.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="boof.life: games and apps by Chase">
+  <meta property="og:image:alt" content="Roadmap · boof.life">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/site-pages.css">
+  <link rel="stylesheet" href="/site-navigation.css">
+  <script defer src="/site-navigation.js"></script>
+  <script defer src="/roadmap/votes.js"></script>
 </head>
 <body class="shell">
-  <header class="site-header">
+  <header class="site-header public-header">
     <a class="logo" href="/">boof.life</a>
-    <nav class="site-nav" aria-label="Site">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="public-nav">Menu</button>
+    <nav id="public-nav" class="public-nav" aria-label="Site">
       <a href="/downloads/">Downloads</a>
       <a href="/whats-new/">What’s New</a>
-      <a aria-current="page" href="/roadmap/">Roadmap</a>
+      <a href="/roadmap/" aria-current="page">Roadmap</a>
       <a href="/support/">Support</a>
       <a href="/status/">Status</a>
+      <a href="/about/">About</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/search/">Search</a>
     </nav>
   </header>
   <main class="roadmap">
@@ -43,17 +50,23 @@
     </section>
     <section aria-labelledby="ideas">
       <h2 class="group-title" id="ideas">Proposed</h2>
-      <article class="panel">
+      <p>Upvote the ideas you’d use. Your browser remembers your votes.</p>
+      <noscript><p>Enable JavaScript to vote.</p></noscript>
+      <p id="vote-status" class="vote-status" role="status"></p>
+      <article class="panel" id="browser-utilities">
         <h3>Browser utilities</h3>
         <p>Check a controller for stick drift, look for dead pixels with full-screen test colors, or estimate a streaming bitrate.</p>
+        <div class="actions"><button type="button" class="button" aria-label="Upvote Browser utilities" aria-pressed="false" disabled data-vote="browser-utilities">Upvote</button><span class="tag" data-count hidden></span></div>
       </article>
-      <article class="panel">
+      <article class="panel" id="shared-invites">
         <h3>One place to open invites</h3>
         <p>Give Movie Night, Game Harbor, and Frankly invitations a consistent landing page with a way to open or install the right app.</p>
+        <div class="actions"><button type="button" class="button" aria-label="Upvote One place to open invites" aria-pressed="false" disabled data-vote="shared-invites">Upvote</button><span class="tag" data-count hidden></span></div>
       </article>
-      <article class="panel">
+      <article class="panel" id="franks-journey-web">
         <h3>Frank’s Journey in the browser</h3>
         <p>Make the pocket-sized adventure playable from the site.</p>
+        <div class="actions"><button type="button" class="button" aria-label="Upvote Frank’s Journey in the browser" aria-pressed="false" disabled data-vote="franks-journey-web">Upvote</button><span class="tag" data-count hidden></span></div>
       </article>
     </section>
     <section aria-labelledby="available">

@@ -170,3 +170,45 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted
   .boofbox .actions, .boofbox-install { grid-column: 1 / -1; }
   .boofbox .button { flex: 1 0 auto; max-width: 100%; overflow-wrap: anywhere; }
 }
+
+.search-form { margin-top: 1rem; }
+.search-form .actions { margin-top: .4rem; }
+.search-form input {
+  width: min(100%, 32rem);
+  min-height: 2.7rem;
+  padding: .5rem .75rem;
+  border: 1px solid #6e6286;
+  border-radius: .55rem;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+button.button { background: transparent; font-family: inherit; cursor: pointer; }
+button.button.primary { background: #beaaff; }
+button.button[aria-pressed="true"] { background: #362d50; }
+button.button:disabled { opacity: .65; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+#search-results, .vote-status { margin-top: 1rem; }
+.lost-at-sea { padding: 0; overflow: hidden; }
+.lost-at-sea img { display: block; width: 100%; height: auto; max-height: 22rem; object-fit: cover; }
+.lost-at-sea > div { padding: clamp(1rem, 5vw, 2rem); }
+.gallery-media { margin: 1rem 0 0; }
+.gallery-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 29rem;
+  object-fit: contain;
+  background: #11121d;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+}
+.gallery-media figcaption { margin-top: .5rem; color: var(--muted); }
+.gallery-media:has(img[src="/franks-journey.png"]) img { image-rendering: pixelated; }
+.gallery-media + details video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: .75rem;
+  border-radius: .7rem;
+}

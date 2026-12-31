@@ -1,0 +1,22 @@
+--- boof_friends.py
++++ boof_friends.py
+@@ -36,2 +36,3 @@
+ import feedback
++import roadmap_votes
+ import boof_rooms
+@@ -493,3 +494,3 @@
+     def end_headers(self):
+-        if self.path in (boof_panel.PATH, drop_store.PATH, feedback.PATH) and self.headers.get('Origin') == boof_panel.ORIGIN:
++        if self.path in (boof_panel.PATH, drop_store.PATH, feedback.PATH, roadmap_votes.PATH) and self.headers.get('Origin') == boof_panel.ORIGIN:
+             self.send_header('Access-Control-Allow-Origin', boof_panel.ORIGIN)
+@@ -499,3 +500,3 @@
+     def do_OPTIONS(self):
+-        if self.path not in (boof_panel.PATH, drop_store.PATH, feedback.PATH) or self.headers.get('Origin') != boof_panel.ORIGIN:
++        if self.path not in (boof_panel.PATH, drop_store.PATH, feedback.PATH, roadmap_votes.PATH) or self.headers.get('Origin') != boof_panel.ORIGIN:
+             return self.reply(403, error='Forbidden')
+@@ -512,3 +513,5 @@
+     def post(self):
++        if self.path == roadmap_votes.PATH:
++            return roadmap_votes.public(self, ROOT, boof_panel.ORIGIN)
+         if self.path == feedback.PATH:
+             return feedback.public(self, ROOT, boof_panel.ORIGIN)

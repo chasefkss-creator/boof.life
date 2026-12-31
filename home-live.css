@@ -1,0 +1,18 @@
+.live-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #151424;
+  border: 1px solid #353449;
+  border-radius: .9rem;
+  margin: 0 0 1.2rem;
+}
+.live-strip a { display: grid; align-content: center; gap: .15rem; padding: .8rem 1rem; }
+.live-strip a:hover strong { text-decoration: underline; text-underline-offset: .18em; }
+.live-strip a + a { border-inline-start: 1px solid #353449; }
+.live-strip span { font-size: .78rem; color: #c4bfd9; }
+.live-strip strong { font-size: .95rem; color: var(--signal-color, #f5eeff); overflow-wrap: anywhere; }
+@media (max-width: 550px) {
+  .live-strip { grid-template-columns: 1fr; }
+  .live-strip a { grid-template-columns: minmax(6.4rem, 35%) 1fr; align-items: start; gap: .5rem; }
+  .live-strip a + a { border-inline-start: 0; border-block-start: 1px solid #353449; }
+}

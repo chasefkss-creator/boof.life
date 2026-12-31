@@ -79,3 +79,13 @@ the VPS copy of boof_friends.py after drop.patch. Restart boofbox-friends.servic
 The public endpoint accepts new reports from boof.life. Listing and updating
 reports still require admin sign-in. Existing SQLite entries keep their
 contents and appear as manual entries after migration.
+
+## Roadmap votes
+
+Install `roadmap_votes.py` beside `release_panel.py`, update
+`release_panel.py`, and apply `roadmap_votes.patch` to the deployed
+`boof_friends.py` after the feedback patch. Restart `boofbox-friends.service`
+when transfers are idle. Vote totals are available in Admin → Feedback →
+Roadmap votes. Votes use a random browser identifier retained in local storage.
+The VPS keeps the identifier and selected idea only. Addresses are held in
+memory for the hourly write limit.

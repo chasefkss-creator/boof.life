@@ -11,30 +11,37 @@
   <meta property="og:title" content="Downloads · boof.life">
   <meta property="og:description" content="Download BoofBox Mobile for Android, Movie Night, Game Harbor, Frank’s Journey, HDR Stream Check, and invite-only apps.">
   <meta property="og:url" content="https://boof.life/downloads/">
-  <meta property="og:image" content="https://boof.life/social-card.png">
+  <meta property="og:image" content="https://boof.life/artwork/previews/downloads.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="boof.life: games and apps by Chase">
+  <meta property="og:image:alt" content="Downloads · boof.life">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/site-pages.css">
   <script defer src="/downloads/harbor-builds.js"></script>
   <script defer src="/downloads/harbor-release.js?v=releases1"></script>
+  <link rel="stylesheet" href="/site-navigation.css">
+  <script defer src="/site-navigation.js"></script>
 </head>
 <body class="shell">
-  <header class="site-header">
+  <header class="site-header public-header">
     <a class="logo" href="/">boof.life</a>
-    <nav class="site-nav" aria-label="Site">
-      <a aria-current="page" href="/downloads/">Downloads</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="public-nav">Menu</button>
+    <nav id="public-nav" class="public-nav" aria-label="Site">
+      <a href="/downloads/" aria-current="page">Downloads</a>
       <a href="/whats-new/">What’s New</a>
       <a href="/roadmap/">Roadmap</a>
       <a href="/support/">Support</a>
       <a href="/status/">Status</a>
+      <a href="/about/">About</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/search/">Search</a>
     </nav>
   </header>
   <main>
     <div class="page-heading">
       <h1>Downloads</h1>
       <p>Pick an app and your platform. Check the release notes before switching builds.</p>
+      <div class="actions"><a class="button" href="/gallery/">Browse the gallery</a></div>
       <nav class="jump-links" aria-label="Apps">
         <a href="#boofbox">BoofBox Mobile</a>
         <a href="#boofbox-friends">BoofBox Friends</a>

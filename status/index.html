@@ -11,21 +11,94 @@
   <meta property="og:title" content="Service status — boof.life">
   <meta property="og:description" content="Service availability and incident reports for boof.life games and apps.">
   <meta property="og:url" content="https://boof.life/status/">
-  <meta property="og:image" content="https://boof.life/social-card.png">
+  <meta property="og:image" content="https://boof.life/artwork/previews/status.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="boof.life: games and apps by Chase">
+  <meta property="og:image:alt" content="Status · boof.life">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/status/status.css">
-  <script src="/status/status.js" defer></script>
+  <link rel="stylesheet" href="/living-art.css">
+  <script src="/living-art.js" defer></script>
+  <script src="/status/status-data.js" defer></script>
+  <script src="/status/status.js?v=public2" defer></script>
+  <link rel="stylesheet" href="/site-navigation.css">
+  <script defer src="/site-navigation.js"></script>
 </head>
 <body>
-  <header>
-    <a class="logo" href="https://boof.life/">boof.life</a>
-    <a class="button" href="https://boof.life/">← Games &amp; apps</a>
+  <header class="site-header public-header">
+    <a class="logo" href="/">boof.life</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="public-nav">Menu</button>
+    <nav id="public-nav" class="public-nav" aria-label="Site">
+      <a href="/downloads/">Downloads</a>
+      <a href="/whats-new/">What’s New</a>
+      <a href="/roadmap/">Roadmap</a>
+      <a href="/support/">Support</a>
+      <a href="/status/" aria-current="page">Status</a>
+      <a href="/about/">About</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/search/">Search</a>
+    </nav>
   </header>
   <main>
-    <div class="banner" aria-live="polite">
+    <div class="banner" data-health="unknown" aria-live="polite">
+      <div class="banner-art"><svg class="tower-art" aria-hidden="true" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 240">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#231d4c"/>
+      <stop offset=".46" stop-color="#6253c2"/>
+      <stop offset=".72" stop-color="#ee819f"/>
+      <stop offset="1" stop-color="#ffca93"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop class="tower-halo-color" stop-color="#fff3ba" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ffad84" stop-opacity="0"/>
+    </radialGradient>
+    <path id="fir" d="M0 0l-16 1 9-17-6 2 8-18-5 3 7-19-4 2 7-26 7 26-4-2 7 19-5-3 8 18-6-2 9 17Z"/>
+    <path id="star" d="M0-6Q0 0 5 0Q0 0 0 6Q0 0-5 0Q0 0 0-6"/>
+  </defs>
+  <path class="local-sky" fill="url(#sky)" d="M0 0h540v240H0z"/>
+  <g fill="#ffeddb">
+    <use href="#star" x="188" y="62"/><use href="#star" x="480" y="37"/>
+    <use href="#star" x="439" y="108"/><use href="#star" x="110" y="111"/>
+    <path opacity=".8" d="M122 20h2v2h-2zM210 91h2v2h-2zM219 36h2v2h-2zM310 17h2v2h-2zM398 27h2v2h-2zM505 80h2v2h-2zM140 71h2v2h-2zM379 105h2v2h-2zM255 77h2v2h-2zM427 62h2v2h-2zM173 29h2v2h-2zM466 93h2v2h-2zM516 18h2v2h-2z"/>
+    <path d="M400 75l61-29-59 32z" opacity=".55"/>
+    <circle cx="400" cy="77" r="2"/>
+  </g>
+  <circle cx="238" cy="158" r="79" fill="url(#halo)"/>
+  <circle cx="238" cy="158" r="40" fill="#ffdfaa"/>
+  <path fill="#ffbbc0" opacity=".62" d="M110 124h50l23 4h-73zM146 141h54l15 3h-69zM451 129h89v5H423zM380 142h62l-15 4h-58z"/>
+  <path fill="#99508f" d="M0 149l132-23 93 54 45-13 35 8 113-23 37 9 85-31v110H0z"/>
+  <path fill="#493577" d="M0 134l104 8 136 47 135-19 22 5 64-23 22 6 57-25v107H0z"/>
+  <path fill="#2a255c" d="M0 125l235 94 71-46 66-5 77 28 91-34v78H0z"/>
+  <g transform="translate(341 61)">
+    <circle fill="url(#halo)" r="28"/>
+    <g stroke="#19173c" fill="none" stroke-linejoin="round">
+      <path stroke-width="5" d="M0 3v33M-22 118L0 21l22 97M-12 43h24M-20 81h40"/>
+      <path stroke-width="3" d="M-19 113l33-32-19-37m24 69l-33-32L5 44"/>
+    </g>
+    <path stroke="#ffdfa5" stroke-width="4" d="M-4 39l-3 15M-13 78l-3 15"/>
+    <circle class="tower-lamp" r="6" fill="#ffb195"/><circle r="3" fill="#fffce8"/>
+    <path class="tower-waves" stroke="#ffefd8" stroke-width="3" stroke-linecap="round" fill="none" d="M-12-12a17 17 0 0 0 0 24m24 0a17 17 0 0 0 0-24M-20-20a28 28 0 0 0 0 40m40 0a28 28 0 0 0 0-40M-28-28a40 40 0 0 0 0 56m56 0a40 40 0 0 0 0-56"/>
+  </g>
+  <g fill="#19173c">
+    <path d="M0 166l194 56 84-28 34-23 64-2 22 10 66 18 76-14v57H0z"/>
+    <path d="M369 179v-22l17-12 17 12v24z"/>
+    <path fill="#ffbd85" d="M376 159h6v8h-6zm10 0h6v8h-6z"/>
+    <use href="#fir" transform="translate(278 197) scale(.56)"/>
+    <use href="#fir" transform="translate(292 191) scale(.36)"/>
+    <use href="#fir" transform="translate(413 189) scale(.53)"/>
+    <use href="#fir" transform="translate(428 195) scale(.74)"/>
+    <use href="#fir" transform="translate(442 196) scale(.43)"/>
+  </g>
+  <g fill="#100f2b">
+    <path d="M0 193l117 2 119 45h94l110-26 100-53v79H0z"/>
+    <use href="#fir" x="464" y="210"/>
+    <use href="#fir" transform="translate(484 205) scale(1.46)"/>
+    <use href="#fir" x="503" y="190"/>
+    <use href="#fir" transform="translate(527 197) scale(1.9)"/>
+    <use href="#fir" transform="translate(438 221) scale(.69)"/>
+  </g>
+</svg></div>
       <div class="eyebrow">Service status</div>
       <h1 id="summary">Loading status…</h1>
       <p id="updated"></p>

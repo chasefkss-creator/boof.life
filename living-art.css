@@ -1,0 +1,22 @@
+:root[data-sky="night"] .local-sky { filter: brightness(.52) saturate(.8) hue-rotate(20deg); }
+:root[data-sky="dawn"] .local-sky { filter: hue-rotate(-18deg) brightness(1.1); }
+:root[data-sky="day"] .local-sky { filter: hue-rotate(-38deg) brightness(1.24) saturate(.73); }
+[data-health="operational"] { --signal-color: #aaf6d6; }
+[data-health="degraded"], [data-health="maintenance"] { --signal-color: #ffe39f; }
+[data-health="outage"] { --signal-color: #ff8a94; }
+[data-health="unknown"] { --signal-color: #c4bddd; }
+.lighthouse-lamp, .lighthouse-beam, .tower-lamp { fill: var(--signal-color, #fff4ad); }
+.tower-halo-color { stop-color: var(--signal-color, #fff4ad); }
+.tower-waves { stroke: var(--signal-color, #fff4ad); }
+[data-health="unknown"] :is(.lighthouse-beam, .tower-waves),
+[data-health="outage"] :is(.lighthouse-beam, .tower-waves) { opacity: .17; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-health="operational"] .lighthouse-beam {
+    animation: lighthouse-sweep 1.8s ease-in-out 2 alternate;
+    transform-origin: 390px 89px;
+  }
+  @keyframes lighthouse-sweep {
+    from { transform: scaleY(.66); opacity: .28; }
+    to { transform: scaleY(1); opacity: .55; }
+  }
+}

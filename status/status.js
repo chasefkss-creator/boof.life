@@ -2,19 +2,11 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
-  const UPTIME_URL = 'https://raw.githubusercontent.com/chasefkss-creator/boof.life/uptime/uptime.json';
+  const { UPTIME_URL, FRESH_FOR, SERVICE_LABELS, fetchJson, isObject, validStatus,
+    uptimeIsFresh, uptimeFor, withCurrentStatus, summarize } = window.boofStatus;
   const MINUTE = 60 * 1000;
   const DAY = 24 * 60 * MINUTE;
-  const FRESH_FOR = 45 * MINUTE;
-  const CLOCK_SKEW = 5 * MINUTE;
   const HISTORY_DAYS = 30;
-  const SERVICE_LABELS = {
-    operational: 'Operational',
-    degraded: 'Degraded',
-    outage: 'Outage',
-    maintenance: 'Maintenance',
-    unknown: 'Unknown',
-  };
   // A probe only shows that something answered, so it gets weaker wording.
   const CHECK_LABELS = {
     operational: 'Check passing',
@@ -27,13 +19,6 @@
     resolved: 'Resolved',
   };
   // Worst first: the first status any service has decides the summary.
-  const SUMMARIES = [
-    ['outage', 'Service outage'],
-    ['degraded', 'Some services are degraded'],
-    ['maintenance', 'Maintenance in progress'],
-    ['unknown', 'Some service statuses are unknown'],
-  ];
-
   let statusDoc = null;
   let uptime = null;
   let uptimeState = 'loading'; // loading, ready or failed
@@ -64,65 +49,23 @@
     return `${count.toLocaleString()} ${noun}${count === 1 ? '' : 's'}`;
   }
 
-  function isObject(value) {
-    return typeof value === 'object' && value !== null && !Array.isArray(value);
-  }
-
   function setSummary(text, value) {
     // Rewriting identical text could make a screen reader announce it again.
     if ($('summary').textContent !== text) $('summary').textContent = text;
     $('summary').dataset.status = value;
-  }
-
-  function uptimeIsFresh() {
-    const age = Date.now() - Date.parse(uptime?.checkedAt);
-    return age >= -CLOCK_SKEW && age <= FRESH_FOR; // False for an invalid date.
-  }
-
-  function uptimeFor(id) {
-    const services = uptime?.services;
-    return services && Object.hasOwn(services, id) && isObject(services[id]) ? services[id] : null;
-  }
-
-  // A manual status always wins. Checks only fill in for "unknown".
-  function withCurrentStatus(service) {
-    const manual = Object.hasOwn(SERVICE_LABELS, service.status) ? service.status : 'unknown';
-    const ok = uptimeIsFresh() ? uptimeFor(service.id)?.ok : undefined;
-    if (manual !== 'unknown' || typeof ok !== 'boolean') {
-      return { ...service, status: manual, automated: false };
-    }
-    return { ...service, status: ok ? 'operational' : 'outage', automated: true };
-  }
-
-  function awaitingFirstUpdate({ updatedAt, services, incidents }) {
-    return updatedAt === null && services.length > 0 && !incidents.length
-      && services.every((s) => s.status === 'unknown');
-  }
-
-  function summarize(doc) {
-    const { services, incidents } = doc;
-    if (!services.length) return ['Status unknown', 'unknown'];
-    if (awaitingFirstUpdate(doc)) return ['Awaiting first update', 'unknown'];
-    const worst = SUMMARIES.find(([value]) => services.some((s) => s.status === value));
-    if (worst) return [worst[1], worst[0]];
-    if (incidents.some((i) => i.status !== 'resolved')) {
-      return ['Incident in progress', 'degraded'];
-    }
-    return services.some((s) => s.automated)
-      ? ['All checks passing', 'operational']
-      : ['All services operational', 'operational'];
+    $('summary').closest('.banner').dataset.health = value;
   }
 
   function describeUpdates(doc) {
     const parts = [];
     if (doc.updatedAt) parts.push(`Last manual update: ${formatDate(doc.updatedAt)}`);
-    if (uptimeIsFresh()) parts.push(`Last automated check: ${formatDate(uptime.checkedAt)}`);
+    if (uptimeIsFresh(uptime)) parts.push(`Last automated check: ${formatDate(uptime.checkedAt)}`);
     return parts.join(' · ') || 'No current status updates';
   }
 
   // Oldest first. A day without valid observed checks has total 0.
   function dailyHistory(id) {
-    const days = uptimeFor(id)?.days;
+    const days = uptimeFor(uptime, id)?.days;
     const now = Date.now();
     return Array.from({ length: HISTORY_DAYS }, (_, index) => {
       const date = new Date(now - (HISTORY_DAYS - 1 - index) * DAY).toISOString().slice(0, 10);
@@ -205,7 +148,7 @@
     }
     const notes = [];
     if (uptimeState === 'failed') notes.push('Could not refresh uptime. Showing the last history loaded.');
-    if (!uptimeIsFresh()) {
+    if (!uptimeIsFresh(uptime)) {
       notes.push(`Automated checks are out of date (last run: ${formatDate(uptime.checkedAt)}), so they are not used for current status.`);
     }
     return notes.join(' ');
@@ -213,7 +156,7 @@
 
   function render() {
     if (!statusDoc) return;
-    const doc = { ...statusDoc, services: statusDoc.services.map(withCurrentStatus) };
+    const doc = { ...statusDoc, services: statusDoc.services.map(service => withCurrentStatus(service, uptime)) };
     const incidents = [...doc.incidents].sort((a, b) =>
       (a.status === 'resolved') - (b.status === 'resolved')
       || String(b.updatedAt).localeCompare(String(a.updatedAt)));
@@ -231,19 +174,10 @@
     setSummary(...summarize(doc));
   }
 
-  async function fetchJson(url) {
-    const response = await fetch(url, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(15000),
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
-  }
-
   async function loadStatus() {
     try {
       const doc = await fetchJson('/status.json');
-      if (!Array.isArray(doc?.services) || !Array.isArray(doc?.incidents)) {
+      if (!validStatus(doc)) {
         throw new Error('Unexpected format');
       }
       statusDoc = doc;
@@ -268,7 +202,7 @@
       uptime = doc;
       uptimeState = 'ready';
       clearTimeout(expiryTimer);
-      if (uptimeIsFresh()) {
+      if (uptimeIsFresh(uptime)) {
         // Drop the sampled status on time if the page is left open.
         expiryTimer = setTimeout(render, Date.parse(uptime.checkedAt) + FRESH_FOR - Date.now() + 1000);
       }

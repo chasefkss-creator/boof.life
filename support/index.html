@@ -11,24 +11,30 @@
   <meta property="og:title" content="Support · boof.life">
   <meta property="og:description" content="Install and troubleshoot Game Harbor, Frankly, Frank’s Journey, and HDR Stream Check.">
   <meta property="og:url" content="https://boof.life/support/">
-  <meta property="og:image" content="https://boof.life/social-card.png">
+  <meta property="og:image" content="https://boof.life/artwork/previews/support.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="boof.life: games and apps by Chase">
+  <meta property="og:image:alt" content="Support · boof.life">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/site-pages.css">
   <link rel="stylesheet" href="/support/feedback.css">
   <script src="/support/feedback.js" defer></script>
+  <link rel="stylesheet" href="/site-navigation.css">
+  <script defer src="/site-navigation.js"></script>
 </head>
 <body class="shell">
-  <header class="site-header">
+  <header class="site-header public-header">
     <a class="logo" href="/">boof.life</a>
-    <nav class="site-nav" aria-label="Site">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="public-nav">Menu</button>
+    <nav id="public-nav" class="public-nav" aria-label="Site">
       <a href="/downloads/">Downloads</a>
       <a href="/whats-new/">What’s New</a>
       <a href="/roadmap/">Roadmap</a>
-      <a aria-current="page" href="/support/">Support</a>
+      <a href="/support/" aria-current="page">Support</a>
       <a href="/status/">Status</a>
+      <a href="/about/">About</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/search/">Search</a>
     </nav>
   </header>
   <main>
@@ -40,6 +46,7 @@
         <a href="#android">Android APKs</a>
         <a href="#frankly">Frankly</a>
         <a href="#hdr-stream-check">HDR Stream Check</a>
+        <a href="#faq">FAQ</a>
         <a href="#report">Send feedback</a>
         <a href="/status/">Service status</a>
       </nav>
@@ -92,6 +99,25 @@
         <p>Extract the ZIP on the Linux PC running Sunshine. Wake the streaming display, open a terminal in the extracted folder, and run <code>python3 hdr_check.py</code>. The live check needs Python 3.9 or later and <code>modetest</code> from libdrm.</p>
         <p>To see sample output, run <code>python3 hdr_check.py --demo</code>.</p>
         <div class="actions"><a class="button" href="/downloads/#hdr-stream-check">Get the Linux ZIP</a></div>
+      </section>
+      <section class="panel" id="faq">
+        <h2>Frequently asked questions</h2>
+        <details class="details">
+          <summary>Where do I get an app or check what changed?</summary>
+          <p>Start with <a href="/downloads/">Downloads</a> and choose your device. Each release entry links to its notes or installation steps. Recent changes are listed in <a href="/whats-new/">What’s New</a>.</p>
+        </details>
+        <details class="details">
+          <summary>Do I need an invite?</summary>
+          <p>Public downloads like Frank’s Journey are open. Frankly’s Android download and chat use separate codes or invitations. BoofBox Friends uses a four-digit friend code to link a phone.</p>
+        </details>
+        <details class="details">
+          <summary>How can I tell if a service is down?</summary>
+          <p>Check <a href="/status/">Status</a> for current checks and incident updates. If it’s still failing on your device, <a href="#report">send a report</a> with your app version, device, and what you were trying to do.</p>
+        </details>
+        <details class="details">
+          <summary>Where can I suggest a new feature?</summary>
+          <p>Vote for an idea on the <a href="/roadmap/#ideas">Roadmap</a>, or choose an app in the <a href="#report">feedback form</a> and describe your suggestion.</p>
+        </details>
       </section>
       <section class="panel" id="report">
         <h2>Report a problem</h2>

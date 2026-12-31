@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find apps, downloads, and help across boof.life.">
+  <title>Search · boof.life</title>
+  <link rel="canonical" href="https://boof.life/search/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="boof.life">
+  <meta property="og:title" content="Search · boof.life">
+  <meta property="og:description" content="Find apps, downloads, and help across boof.life.">
+  <meta property="og:url" content="https://boof.life/search/">
+  <meta property="og:image" content="https://boof.life/artwork/previews/search.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Search · boof.life">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/site-pages.css">
+  <link rel="stylesheet" href="/site-navigation.css">
+  <script defer src="/site-navigation.js"></script>
+  <script defer src="/search/search.js"></script>
+</head>
+<body class="shell">
+  <header class="site-header public-header">
+    <a class="logo" href="/">boof.life</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="public-nav">Menu</button>
+    <nav id="public-nav" class="public-nav" aria-label="Site">
+      <a href="/downloads/">Downloads</a>
+      <a href="/whats-new/">What’s New</a>
+      <a href="/roadmap/">Roadmap</a>
+      <a href="/support/">Support</a>
+      <a href="/status/">Status</a>
+      <a href="/about/">About</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/search/" aria-current="page">Search</a>
+    </nav>
+  </header>
+  <main>
+    <div class="page-heading">
+      <h1>Search boof.life</h1>
+      <form class="search-form" role="search" action="/search/">
+        <label for="site-query">Search apps, release notes, and help</label>
+        <div class="actions"><input type="search" id="site-query" name="q" required maxlength="100"><button class="button primary" type="submit">Search</button></div>
+      </form>
+    </div>
+    <p id="search-status" role="status"></p>
+    <div id="search-results" class="stack"></div>
+    <noscript><p>Search needs JavaScript. Browse <a href="/downloads/">Downloads</a>, <a href="/whats-new/">What’s New</a>, <a href="/roadmap/">Roadmap</a>, or <a href="/support/">Support</a>.</p></noscript>
+  </main>
+  <footer><span>© 2026 Chase</span><a href="/">Home</a><a href="/support/#report">Send feedback</a></footer>
+</body>
+</html>
