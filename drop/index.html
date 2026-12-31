@@ -10,9 +10,27 @@
   <link rel="stylesheet" href="/status/status.css">
   <link rel="stylesheet" href="/drop/receive.css">
   <script src="/drop/receive.js?v=4" defer></script>
+  <link rel="stylesheet" href="/site-navigation.css?v=showcase1">
+  <script src="/site-navigation.js?v=showcase1" defer></script>
+  <link rel="stylesheet" href="/admin/showcase.css?v=1">
 </head>
 <body>
-  <header><a class="logo" href="/">boof.life</a><a class="button" href="/admin/">Send a file</a></header>
+  <header class="site-header public-header">
+    <a class="logo" href="/">boof.life</a>
+    <a class="header-search" href="/search/" aria-label="Search boof.life"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.3 16.3 5.1 5.1"/></svg></a>
+    <button class="menu-toggle" aria-label="Menu" type="button" aria-expanded="false" aria-controls="public-nav"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="public-nav" class="public-nav" aria-label="Site">
+      <a href="/downloads/">Downloads</a>
+      <a href="/whats-new/">What’s New</a>
+      <a href="/roadmap/">Roadmap</a>
+      <a href="/support/">Support</a>
+      <a href="/status/">Status</a>
+      <a href="/about/">About</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/search/">Search</a>
+      <a href="/admin/">Admin</a>
+    </nav>
+  </header>
   <main>
     <div class="banner"><div class="eyebrow">One-time transfer</div><h1>Boof Drop</h1></div>
     <section class="panel inset">
@@ -31,6 +49,7 @@
         <textarea id="preview-text" aria-label="File preview" rows="12" readonly hidden></textarea>
       </div>
     </section>
+    <p class="send-link"><a href="/admin/">Send a file →</a></p>
   </main>
 </body>
 </html>

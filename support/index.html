@@ -16,16 +16,18 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Support · boof.life">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/site-pages.css">
+  <link rel="stylesheet" href="/site-pages.css?v=showcase1">
   <link rel="stylesheet" href="/support/feedback.css">
   <script src="/support/feedback.js" defer></script>
-  <link rel="stylesheet" href="/site-navigation.css">
-  <script defer src="/site-navigation.js"></script>
+  <link rel="stylesheet" href="/site-navigation.css?v=showcase1">
+  <script defer src="/site-navigation.js?v=showcase1"></script>
+  <link rel="stylesheet" href="/showcase.css">
 </head>
-<body class="shell">
+<body class="showcase page-support">
   <header class="site-header public-header">
     <a class="logo" href="/">boof.life</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="public-nav">Menu</button>
+    <a class="header-search" href="/search/" aria-label="Search boof.life"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.3 16.3 5.1 5.1"/></svg></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="public-nav"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span class="sr-only">Menu</span></button>
     <nav id="public-nav" class="public-nav" aria-label="Site">
       <a href="/downloads/">Downloads</a>
       <a href="/whats-new/">What’s New</a>
@@ -35,24 +37,29 @@
       <a href="/about/">About</a>
       <a href="/gallery/">Gallery</a>
       <a href="/search/">Search</a>
+      <a href="/admin/">Admin</a>
     </nav>
   </header>
   <main>
     <div class="page-heading">
+      <img class="heading-art" src="/artwork/showcase/frankly.svg" alt="" width="600" height="320">
       <h1>Support</h1>
       <p>Install an app, fix a connection problem, or check for a service outage.</p>
-      <nav class="jump-links" aria-label="Jump to help">
-        <a href="#game-harbor">Game Harbor</a>
-        <a href="#android">Android APKs</a>
-        <a href="#frankly">Frankly</a>
-        <a href="#hdr-stream-check">HDR Stream Check</a>
-        <a href="#faq">FAQ</a>
-        <a href="#report">Send feedback</a>
-        <a href="/status/">Service status</a>
-      </nav>
     </div>
-    <div class="stack">
-      <section class="panel" id="game-harbor">
+    <div data-disclosure-index>
+      <nav class="app-list" aria-label="Jump to help">
+        <a class="app-row" href="#game-harbor"><img class="lighthouse" src="/artwork/showcase/harbor.svg" alt="" width="70" height="58"><span><strong>Game Harbor</strong><small>Hosting, joining and invites</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+        <a class="app-row" href="#android"><img class="penguin" src="/artwork/boofbox/scene-1.svg" alt="" width="70" height="58"><span><strong>Installing an Android APK</strong><small>Install on a phone</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+        <a class="app-row" href="#frankly"><img src="/artwork/showcase/frankly.svg" alt="" width="70" height="58"><span><strong>Frankly</strong><small>Invitations and codes</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+        <a class="app-row" href="#hdr-stream-check"><img src="/artwork/showcase/hdr.svg" alt="" width="70" height="58"><span><strong>HDR Stream Check</strong><small>Dark Moonlight streams</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+        <a class="app-row" href="#faq"><img class="chat" src="/artwork/showcase/chat.svg" alt="" width="70" height="58"><span><strong>Frequently asked questions</strong><small>Downloads, access and updates</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+      </nav>
+      <a class="button primary block" href="#report">Report a problem</a>
+      <a class="text-link" href="/status/">Check service status →</a>
+    </div>
+    <a class="back-link" data-disclosure-back href="/support/" hidden>‹ Support</a>
+    <div class="stack" data-disclosure>
+      <section class="panel" id="game-harbor" data-art="/artwork/showcase/harbor.svg">
         <h2>Game Harbor</h2>
         <details class="details">
           <summary>How do I install it?</summary>
@@ -72,7 +79,7 @@
           <a class="button" href="https://github.com/chasefkss-creator/game-harbor/blob/main/portable/Connection%20guide.md">Connection guide</a>
         </div>
       </section>
-      <section class="panel" id="android">
+      <section class="panel" id="android" data-art="/artwork/boofbox/scene-1.svg">
         <h2>Installing an Android APK</h2>
         <p><a href="/downloads/#boofbox">Get BoofBox Mobile</a> for Android phones. For BoofBox Friends, open <strong>Profile → TorBox → Enter friend code</strong>. Ask for a new code if ten minutes have passed or you’ve already used it on another device.</p>
         <ol>
@@ -82,7 +89,7 @@
         </ol>
         <div class="actions"><a class="button" href="https://support.google.com/android/answer/2812853">About Google Play Protect</a></div>
       </section>
-      <section class="panel" id="frankly">
+      <section class="panel" id="frankly" data-art="/artwork/showcase/frankly.svg">
         <h2>Frankly</h2>
         <details class="details">
           <summary>My download code was rejected</summary>
@@ -94,13 +101,13 @@
         </details>
         <div class="actions"><a class="button" href="/#frankly">Find the Android code entry</a></div>
       </section>
-      <section class="panel" id="hdr-stream-check">
+      <section class="panel" id="hdr-stream-check" data-art="/artwork/showcase/hdr.svg">
         <h2>HDR Stream Check</h2>
         <p>Extract the ZIP on the Linux PC running Sunshine. Wake the streaming display, open a terminal in the extracted folder, and run <code>python3 hdr_check.py</code>. The live check needs Python 3.9 or later and <code>modetest</code> from libdrm.</p>
         <p>To see sample output, run <code>python3 hdr_check.py --demo</code>.</p>
         <div class="actions"><a class="button" href="/downloads/#hdr-stream-check">Get the Linux ZIP</a></div>
       </section>
-      <section class="panel" id="faq">
+      <section class="panel" id="faq" data-art="/artwork/showcase/frankly.svg">
         <h2>Frequently asked questions</h2>
         <details class="details">
           <summary>Where do I get an app or check what changed?</summary>
@@ -119,7 +126,7 @@
           <p>Vote for an idea on the <a href="/roadmap/#ideas">Roadmap</a>, or choose an app in the <a href="#report">feedback form</a> and describe your suggestion.</p>
         </details>
       </section>
-      <section class="panel" id="report">
+      <section class="panel" id="report" data-art="/artwork/showcase/frankly.svg">
         <h2>Report a problem</h2>
         <p>Describe what happened or what you’d like to see. Your report goes to Chase’s private inbox. Leave out passwords, invite codes and personal details.</p>
         <form id="public-feedback" method="post">
@@ -157,5 +164,6 @@
     <span>© 2026 Chase</span><a href="/admin/">Admin</a>
     <a href="/status/">Check service status</a>
   </footer>
+  <script src="/showcase.js"></script>
 </body>
 </html>

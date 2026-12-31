@@ -51,8 +51,10 @@
       ? Math.floor(seconds / 86400) + 'd ' + Math.floor(seconds / 3600 % 24) + 'h ' + Math.floor(seconds / 60 % 60) + 'm'
       : '';
     const averages = Array.isArray(load) && load.length === 3 && load.every(n => Number.isFinite(n) && n >= 0)
-      ? load.map(n => n.toFixed(2)).join(' · ') : '';
-    return [metric('Uptime', uptime), metric('CPU load', averages, '1 / 5 / 15 min averages')];
+      ? load.map(n => n.toFixed(2)) : [];
+    const cpu = metric('CPU load · 1 min', averages[0], averages.length
+      ? '5m ' + averages[1] + ' · 15m ' + averages[2] : '');
+    return [metric('Uptime', uptime), cpu];
   }
 
   function service(label, value, detail) {
@@ -152,8 +154,8 @@
     'Cancel all pending friend codes? Linked devices keep their access.',
     'Pending friend codes canceled. Linked devices were not changed.');
 
-  const accessSection = node('section');
-  const accessHeading = node('h3', 'Remote access');
+  const accessSection = node('details');
+  const accessHeading = node('summary', 'Remote access');
   accessHeading.id = 'access-heading';
   accessSection.setAttribute('aria-labelledby', accessHeading.id);
   const accessPanel = node('div', '', 'panel ops-access');
@@ -166,6 +168,8 @@
     el('ops-metrics').replaceChildren(...metrics(vps), capacity('Memory used', vps.memory), capacity('Disk used', vps.disk));
     const services = Array.isArray(data?.services) ? data.services.filter(s => s?.label) : [];
     const backups = data?.backups;
+    el('ops-backup').textContent = validTime(backups?.lastRun)
+      ? 'Last backup timer trigger · ' + date(backups.lastRun) : 'Backup timer trigger unavailable';
     el('ops-services').replaceChildren(
       ...services.map(s => service(s.label, s.state, s.detail)),
       ...(!services.length ? [node('article', 'Service information unavailable.')] : []),
@@ -244,7 +248,7 @@
     api = undefined;
     clearTimeout(staleTimer);
     shortcuts(null);
-    for (const id of ['ops-checks', 'ops-services', 'ops-metrics', 'ops-message']) el(id).replaceChildren();
+    for (const id of ['ops-checks', 'ops-services', 'ops-metrics', 'ops-message', 'ops-backup']) el(id).replaceChildren();
     showAccess(null);
     accessMessage.textContent = '';
     for (const button of [el('ops-refresh'), ...accessButtons]) button.disabled = false;

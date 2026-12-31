@@ -23,29 +23,32 @@
     el('digits').textContent = el('until').textContent = '';
     el('result').hidden = true;
   }
-  const tabs = ['overview-tab', 'friends-tab', 'releases-tab', 'drop-tab', 'alerts-tab', 'control-tab', 'feedback-tab'].map(el);
-  function navigate(tab) {
+  const picker = el('admin-section');
+  function navigate(section) {
     if (!session || el('manage').hidden) return;
-    for (const item of tabs) {
-      el(item.getAttribute('aria-controls')).hidden = item !== tab;
-      item.setAttribute('aria-pressed', item === tab);
+    picker.value = section;
+    for (const option of picker.options) {
+      el(option.value).hidden = option.value !== section;
     }
-    if (tab === el('releases-tab')) window.boofReleases?.open();
-    if (tab === el('control-tab')) window.boofControl?.open();
+    if (section === 'release-controls') window.boofReleases?.open();
+    if (section === 'control-controls') window.boofControl?.open();
     else window.boofControl?.hide();
-    if (tab === el('alerts-tab')) window.boofAlerts?.open();
-    if (tab === el('feedback-tab')) window.boofFeedback?.open();
-    if (tab === el('drop-tab')) window.boofDrop.open();
-    if (tab === el('friends-tab')) run('list');
+    if (section === 'alerts-controls') window.boofAlerts?.open();
+    if (section === 'feedback-controls') window.boofFeedback?.open();
+    if (section === 'drop-controls') window.boofDrop.open();
+    if (section === 'friend-controls') run('list');
   }
-  for (const tab of tabs) tab.onclick = () => navigate(tab);
-  for (const name of ['friends', 'releases']) {
-    el('ops-' + name).onclick = () => {
-      const tab = el(name + '-tab');
-      navigate(tab);
-      tab.focus();
-    };
+  picker.onchange = () => navigate(picker.value);
+  function shortcut(section) {
+    navigate(section);
+    picker.focus();
+    picker.scrollIntoView({block:'nearest'});
   }
+  for (const button of document.querySelectorAll('.quick-access button')) {
+    button.onclick = () => shortcut(button.getAttribute('aria-controls'));
+  }
+  el('ops-friends').onclick = () => shortcut('friend-controls');
+  el('ops-releases').onclick = () => shortcut('release-controls');
   function closePanels() {
     window.boofFeedback?.close();
     window.boofRoadmap?.close();
@@ -173,7 +176,7 @@
         window.boofAlerts?.connect(send);
         window.boofFeedback?.connect(send);
         window.boofRoadmap?.connect(send);
-        navigate(el('overview-tab'));
+        navigate('overview-controls');
         window.boofOverview?.connect(send);
         return;
       }

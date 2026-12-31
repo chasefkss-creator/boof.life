@@ -1,14 +1,3 @@
-.release-nav {
-  display: flex;
-  gap: .65rem;
-  flex-wrap: wrap;
-  margin: 0 0 1rem;
-}
-.release-nav [aria-pressed="true"] {
-  background: #c7b7ff;
-  color: #151125;
-}
-.release-nav #exit { margin-inline-start: auto; }
 #release-controls { margin-top: 0; }
 .release-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .release-card { margin: 0; min-width: 0; }

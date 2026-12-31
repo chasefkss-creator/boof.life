@@ -8,7 +8,7 @@
     enabled = data.enabled;
     feedbackEnabled = data.feedbackEnabled;
     el('feedback-phone').textContent = feedbackEnabled ? 'Turn off feedback alerts' : 'Enable feedback alerts';
-    el('tab').textContent = unread ? 'Alerts (' + unread + ')' : 'Alerts';
+    el('option').textContent = el('tab').textContent = unread ? 'Alerts (' + unread + ')' : 'Alerts';
     el('phone').textContent = enabled ? 'Turn off phone alerts' : 'Enable phone alerts';
     el('status').textContent = [
       data.sampled ? 'Last check ' + when(data.sampled) : 'Waiting for the first check',
@@ -56,7 +56,7 @@
     busy = false;
     el('items').replaceChildren();
     el('status').textContent = '';
-    el('tab').textContent = 'Alerts';
+    el('option').textContent = el('tab').textContent = 'Alerts';
     el('phone').textContent = 'Phone alerts';
     el('feedback-phone').textContent = 'Feedback alerts';
     el('read').disabled = el('phone').disabled = el('feedback-phone').disabled = true;

@@ -16,14 +16,16 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="About · boof.life">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/site-pages.css">
-  <link rel="stylesheet" href="/site-navigation.css">
-  <script defer src="/site-navigation.js"></script>
+  <link rel="stylesheet" href="/site-pages.css?v=showcase1">
+  <link rel="stylesheet" href="/site-navigation.css?v=showcase1">
+  <script defer src="/site-navigation.js?v=showcase1"></script>
+  <link rel="stylesheet" href="/showcase.css">
 </head>
-<body class="shell">
+<body class="showcase page-about">
   <header class="site-header public-header">
     <a class="logo" href="/">boof.life</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="public-nav">Menu</button>
+    <a class="header-search" href="/search/" aria-label="Search boof.life"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.3 16.3 5.1 5.1"/></svg></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="public-nav"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span class="sr-only">Menu</span></button>
     <nav id="public-nav" class="public-nav" aria-label="Site">
       <a href="/downloads/">Downloads</a>
       <a href="/whats-new/">What’s New</a>
@@ -33,10 +35,12 @@
       <a href="/about/" aria-current="page">About</a>
       <a href="/gallery/">Gallery</a>
       <a href="/search/">Search</a>
+      <a href="/admin/">Admin</a>
     </nav>
   </header>
   <main>
     <div class="page-heading">
+      <img class="heading-art" src="/franks-journey.png" alt="" width="180" height="80">
       <h1>About boof.life</h1>
       <p>boof.life is Chase’s home for indie games, apps, and tools for playing and connecting with friends.</p>
     </div>

@@ -22,7 +22,7 @@ UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[
 ISO = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z")
 # No percent-encoding, dotfiles or parent segments can match.
 ASSET = re.compile(r"/(admin|status)/((?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*[A-Za-z0-9_-][A-Za-z0-9._-]*)?")
-SHARED_ASSETS = {'/site-navigation.css', '/site-navigation.js', '/living-art.css', '/living-art.js'}
+SHARED_ASSETS = {'/site-navigation.css', '/site-navigation.js', '/living-art.css', '/living-art.js', '/showcase.css'}
 CONTENT_TYPES = {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css; charset=utf-8",

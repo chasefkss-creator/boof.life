@@ -9,35 +9,45 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://house.polecat-arctic.ts.net https://api.github.com; base-uri 'none'; object-src 'none'; form-action 'none'">
   <link rel="stylesheet" href="/admin/friends.css">
-  <link rel="stylesheet" href="/admin/releases.css?v=companion1">
+  <link rel="stylesheet" href="/admin/releases.css?v=showcase1">
   <script src="/downloads/harbor-builds.js" defer></script>
-  <script src="/admin/releases.js?v=ops1" defer></script>
-  <link rel="stylesheet" href="/admin/overview.css?v=access1">
-  <script src="/admin/overview.js?v=access1" defer></script>
+  <script src="/admin/releases.js?v=showcase1" defer></script>
+  <link rel="stylesheet" href="/admin/overview.css?v=showcase1">
+  <script src="/admin/overview.js?v=showcase1" defer></script>
   <script src="/admin/drop.js?v=countdown1" defer></script>
   <link rel="stylesheet" href="/admin/control.css?v=1">
   <script src="/admin/control.js?v=1" defer></script>
-  <script src="/admin/alerts.js?v=feedback1" defer></script>
+  <script src="/admin/alerts.js?v=showcase1" defer></script>
   <link rel="stylesheet" href="/admin/feedback.css">
   <script src="/admin/feedback.js?v=public1" defer></script>
   <script src="/admin/roadmap.js" defer></script>
-  <script src="/admin/friends.js?v=roadmap1" defer></script>
+  <script src="/admin/friends.js?v=showcase1" defer></script>
   <script src="/admin/admin.js" defer></script>
+  <link rel="stylesheet" href="/site-navigation.css?v=showcase1">
+  <script src="/site-navigation.js?v=showcase1" defer></script>
+  <link rel="stylesheet" href="/admin/showcase.css?v=1">
 </head>
 <body>
-  <header>
-    <a class="logo" href="https://boof.life/">boof.life</a>
-    <a class="button" href="/status/">View status →</a>
+  <header class="site-header public-header">
+    <a class="logo" href="/">boof.life</a>
+    <a class="header-search" href="/search/" aria-label="Search boof.life"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.3 16.3 5.1 5.1"/></svg></a>
+    <button class="menu-toggle" aria-label="Menu" type="button" aria-expanded="false" aria-controls="public-nav"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="public-nav" class="public-nav" aria-label="Site">
+      <a href="/downloads/">Downloads</a>
+      <a href="/whats-new/">What’s New</a>
+      <a href="/roadmap/">Roadmap</a>
+      <a href="/support/">Support</a>
+      <a href="/status/">Status</a>
+      <a href="/about/">About</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/search/">Search</a>
+      <a href="/admin/" aria-current="page">Admin</a>
+    </nav>
   </header>
   <main>
     <div id="friends" hidden>
-      <div class="banner">
-        <div class="eyebrow">Administration</div>
-        <h1>Admin panel</h1>
-        <p>Check your VPS, manage friend access and prepare app releases.</p>
-      </div>
+      <div class="banner"><h1>Admin sign in</h1></div>
       <form class="panel inset" id="signin" method="post">
-        <h2>Admin sign in</h2>
         <div class="fields">
           <div>
             <label for="password">Password</label>
@@ -53,16 +63,18 @@
       </form>
       <p id="message" role="status"></p>
       <div id="manage" hidden>
-        <nav class="release-nav" aria-label="Administration">
-          <button type="button" id="overview-tab" aria-pressed="true" aria-controls="overview-controls">Overview</button>
-          <button type="button" id="alerts-tab" aria-pressed="false" aria-controls="alerts-controls">Alerts</button>
-          <button type="button" id="control-tab" aria-pressed="false" aria-controls="control-controls">VPS controls</button>
-          <button type="button" id="friends-tab" aria-pressed="false" aria-controls="friend-controls">BoofBox Friends</button>
-          <button type="button" id="releases-tab" aria-pressed="false" aria-controls="release-controls">Releases</button>
-          <button type="button" id="drop-tab" aria-pressed="false" aria-controls="drop-controls">Boof Drop</button>
-          <button type="button" id="feedback-tab" aria-pressed="false" aria-controls="feedback-controls">Feedback</button>
-          <button type="button" id="exit">Sign out</button>
-        </nav>
+        <div class="admin-picker">
+          <label for="admin-section">Admin</label>
+          <select id="admin-section">
+            <option value="overview-controls">Overview</option>
+            <option value="drop-controls">Boof Drop</option>
+            <option value="feedback-controls">Feedback</option>
+            <option value="control-controls">VPS controls</option>
+            <option value="alerts-controls" id="alerts-option">Alerts</option>
+            <option value="friend-controls">BoofBox Friends</option>
+            <option value="release-controls">Releases</option>
+          </select>
+        </div>
         <section id="overview-controls" aria-labelledby="overview-heading">
           <div class="row">
             <h2 id="overview-heading">VPS overview</h2>
@@ -70,8 +82,18 @@
           </div>
           <p id="ops-message" role="status"></p>
           <div id="ops-metrics" class="panel"></div>
-          <section aria-labelledby="shortcuts-heading">
-            <h3 id="shortcuts-heading">Project controls</h3>
+          <p id="ops-backup"></p>
+          <h3>Quick access</h3>
+          <nav class="quick-access" aria-label="Quick access">
+            <button type="button" id="drop-tab" aria-controls="drop-controls">Boof Drop</button>
+            <button type="button" id="feedback-tab" aria-controls="feedback-controls">Feedback inbox</button>
+            <button type="button" id="control-tab" aria-controls="control-controls">VPS controls</button>
+            <button type="button" id="alerts-tab" aria-controls="alerts-controls">Alerts</button>
+            <button type="button" id="friends-tab" aria-controls="friend-controls">BoofBox Friends</button>
+            <button type="button" id="releases-tab" aria-controls="release-controls">Releases</button>
+          </nav>
+          <details>
+            <summary>Project controls</summary>
             <div class="ops-directory">
               <button type="button" id="ops-releases">Releases →<small>Game Harbor builds and Frankly codes</small></button>
               <button type="button" id="ops-friends">BoofBox Friends →<small>Invite devices or revoke access</small></button>
@@ -79,17 +101,17 @@
               <a id="ops-household" target="_blank" rel="noopener noreferrer">Household dashboard ↗<small>Private VPS dashboard</small></a>
             </div>
             <p>Jarvis and the household dashboard require Tailscale. Sign in separately if prompted.</p>
-          </section>
+          </details>
           <div class="ops-columns">
-            <section aria-labelledby="service-heading">
-              <h3 id="service-heading">Services</h3>
+            <details>
+              <summary>Service health</summary>
               <div id="ops-services" class="panel"></div>
-            </section>
-            <section aria-labelledby="checks-heading">
-              <h3 id="checks-heading">Endpoint checks</h3>
+            </details>
+            <details>
+              <summary>Endpoint checks</summary>
               <div id="ops-checks" class="panel"></div>
               <p>Checks run from the VPS. See <a href="/status/" target="_blank" rel="noopener noreferrer">public uptime history ↗</a> for external checks.</p>
-            </section>
+            </details>
           </div>
         </section>
         <section id="control-controls" hidden></section>
@@ -108,6 +130,18 @@
         </section>
         <section id="feedback-controls" aria-labelledby="feedback-heading" hidden>
           <div class="row"><h2 id="feedback-heading">Feedback inbox</h2><button type="button" id="feedback-refresh">Refresh</button></div>
+          <div class="actions">
+            <label for="feedback-filter">Filter by status</label>
+            <select id="feedback-filter">
+              <option value="">All statuses</option>
+              <option value="new">New</option>
+              <option value="reviewed">Reviewed</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+          <p id="feedback-notice" role="status"></p>
+          <div id="feedback-items" class="panel"></div>
+          <button type="button" id="feedback-more" hidden>Load older feedback</button>
           <details class="panel inset" id="feedback-entry">
             <summary>Add feedback</summary>
             <form id="feedback-form">
@@ -122,37 +156,31 @@
               <div class="actions"><button class="primary" type="submit">Save feedback</button></div>
             </form>
           </details>
-          <div class="actions">
-            <label for="feedback-filter">Filter by status</label>
-            <select id="feedback-filter">
-              <option value="">All statuses</option>
-              <option value="new">New</option>
-              <option value="reviewed">Reviewed</option>
-              <option value="closed">Closed</option>
-            </select>
-          </div>
           <details class="panel inset" id="roadmap-votes">
             <summary>Roadmap votes</summary>
             <p id="roadmap-vote-status" role="status"></p>
             <ul id="roadmap-vote-items"></ul>
             <p><a href="/roadmap/#ideas">Open public roadmap</a></p>
           </details>
-          <p id="feedback-notice" role="status"></p>
-          <div id="feedback-items" class="panel"></div>
-          <button type="button" id="feedback-more" hidden>Load older feedback</button>
         </section>
         <section id="drop-controls" hidden>
           <div class="row"><h2>Boof Drop</h2><button type="button" id="drop-refresh">Refresh</button></div>
-          <form id="drop-send" class="panel inset">
-            <label for="drop-file">Choose a file · up to 32 MiB</label>
-            <input id="drop-file" type="file">
-            <label for="drop-text">Or paste text · up to 64 KiB</label>
-            <textarea rows="3" id="drop-text" autocomplete="off" spellcheck="false"></textarea>
-            <p>Files appear here on every signed-in device for 10 minutes after upload. Use a one-time link to share a file with someone outside Admin.</p>
-            <div class="actions"><button class="primary">Add to Boof Drop</button></div>
-          </form>
           <p id="drop-status" role="status"></p>
-          <div id="drop-items" class="panel"></div>
+          <div class="panel drop-inbox">
+            <h3>Shared inbox</h3>
+            <div id="drop-items"></div>
+          </div>
+          <details class="panel inset">
+            <summary>Add a file or paste text</summary>
+            <form id="drop-send">
+              <label for="drop-file">Choose a file · up to 32 MiB</label>
+              <input id="drop-file" type="file">
+              <label for="drop-text">Or paste text · up to 64 KiB</label>
+              <textarea rows="3" id="drop-text" autocomplete="off" spellcheck="false"></textarea>
+              <p>Files appear here on every signed-in device for 10 minutes after upload. Use a one-time link to share a file with someone outside Admin.</p>
+              <div class="actions"><button class="primary">Add to Boof Drop</button></div>
+            </form>
+          </details>
         </section>
         <div id="friend-controls" hidden>
         <form id="invite" class="panel inset" method="post">
@@ -260,6 +288,10 @@
             <p>Review the draft before adding it to What’s New.</p>
           </section>
         </section>
+        <div class="row admin-end">
+          <button type="button" id="exit">Sign out</button>
+          <a href="/status/">View status</a>
+        </div>
       </div>
     </div>
     <noscript>Enable JavaScript to open the admin panel.</noscript>

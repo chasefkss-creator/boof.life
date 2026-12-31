@@ -1,0 +1,61 @@
+html { color-scheme: dark; background: #0c101c; --gold: #ffdc9c; --paper: #1a2033; --muted: #b6bed2 }
+body { width: min(960px, 90%); color: #fffaf4 }
+.public-header { padding-inline: 0 }
+a:hover, .eyebrow, .send-link, .admin-end a, .release-card summary, .ops-columns a, .ops-directory > *, #drop-items time { color: var(--gold) }
+p, #friends p, footer { color: var(--muted) }
+#friends p:empty { margin: 0 }
+#friends .banner, body > main > .banner { margin: 0 0 20px; padding: 18px 5%; min-height: clamp(130px, 26vw, 225px); align-content: end; border: 0; border-radius: 0 0 20px 20px; background: var(--paper) }
+#friends .banner::before, body > main > .banner::before { position: absolute; inset: 0; aspect-ratio: auto; margin: 0; background: linear-gradient(0deg,#0c101c 0%,#0c101c22 90%),url(/status/beacon.svg) center 48%/cover }
+#friends:has(#manage:not([hidden])) > .banner, body:has(#manage:not([hidden])) > footer { display: none }
+h1 { font-size: clamp(34px, 5vw, 46px) }
+h2 { font-size: clamp(22px, 4vw, 27px) }
+h3 { font-size: 20px; letter-spacing: -.04em }
+.panel, .ops-directory > * { border-radius: 17px; background: var(--paper); border-color: transparent }
+.panel { margin-top: 12px }
+input, select, textarea { background: #0c101c; border-color: #707689; accent-color: var(--gold) }
+button, .button { max-width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 12px; background: #ffffff12; border-color: transparent; font-size: 14px }
+.primary { background: var(--gold); color: #171522 }
+button:hover, .button:hover, .ops-directory a[href]:hover { background: #38415d; color: white }
+.primary:hover { background: #ffeac6; color: #171522 }
+.actions { gap: 8px; margin: 12px 0 0 }
+summary { font-weight: 700; cursor: pointer }
+#signin .fields { margin-top: 0 }
+#signin .primary { flex: 1 }
+.send-link, .admin-end { margin: 20px 0 35px; font-size: 15px }
+#exit { padding-left: 0; background: transparent }
+#exit:hover { color: var(--gold) }
+.admin-picker { display: flex; align-items: center; gap: 12px; padding: 10px 0 0 }
+.admin-picker label { flex: none; margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--gold); text-transform: uppercase }
+.admin-picker select { font-weight: 680 }
+#manage > :is(section, #friend-controls) { margin-top: 18px }
+#friends :is(#ops-message,#ops-backup) { font-size: 13px; margin: 8px 0 }
+#ops-metrics { background: transparent; border: 0; padding: 0; gap: 10px }
+#ops-metrics > div { background: var(--paper); padding: 13px; border-radius: 16px }
+#ops-metrics small { font-size: 13px; color: var(--muted) }
+#ops-metrics small:first-child { font-weight: 680 }
+#ops-metrics strong { font-size: clamp(18px,4.8vw,22px); line-height: 1.2 }
+#overview-controls h3 { margin: 22px 0 8px }
+.quick-access { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-bottom: 15px }
+.quick-access button { background: var(--paper); border-color: #ffffff12; display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 55px; text-align: left }
+.quick-access button:hover { background: #38415d }
+.quick-access button::after { content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); flex: none }
+.ops-columns { display: block }
+#overview-controls details { border-bottom: 1px solid #ffffff20 }
+#overview-controls summary { padding: 15px 0; font-size: 17px }
+#overview-controls details[open] { padding-bottom: 14px }
+#overview-controls details .panel { margin-top: 0 }
+#alerts-items small { display: block }
+#alerts-items:not(:has(article)):not(:empty), #feedback-items:not(:has(article)):not(:empty) { padding: 18px }
+.drop-inbox h3 { padding: 16px 18px 0 }
+.drop-inbox:not(:has(article)) { display: none }
+#drop-items article { padding: 12px 18px 18px }
+#friends #drop-items p { margin: 4px 0 }
+#drop-send { margin-top: 16px }
+#drop-file { margin-bottom: 14px }
+.control-graph path:first-of-type { stroke: var(--gold) }
+@media (max-width: 700px) {
+  #friends .banner, body > main > .banner { margin-inline: -5vw; padding-inline: 5vw }
+  .quick-access { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .quick-access button { padding: 9px 11px }
+  .row { gap: 8px }
+}

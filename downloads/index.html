@@ -16,16 +16,18 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Downloads · boof.life">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/site-pages.css">
+  <link rel="stylesheet" href="/site-pages.css?v=showcase1">
   <script defer src="/downloads/harbor-builds.js"></script>
   <script defer src="/downloads/harbor-release.js?v=releases1"></script>
-  <link rel="stylesheet" href="/site-navigation.css">
-  <script defer src="/site-navigation.js"></script>
+  <link rel="stylesheet" href="/site-navigation.css?v=showcase1">
+  <script defer src="/site-navigation.js?v=showcase1"></script>
+  <link rel="stylesheet" href="/showcase.css">
 </head>
-<body class="shell">
+<body class="showcase page-downloads">
   <header class="site-header public-header">
     <a class="logo" href="/">boof.life</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="public-nav">Menu</button>
+    <a class="header-search" href="/search/" aria-label="Search boof.life"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.3 16.3 5.1 5.1"/></svg></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="public-nav"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span class="sr-only">Menu</span></button>
     <nav id="public-nav" class="public-nav" aria-label="Site">
       <a href="/downloads/" aria-current="page">Downloads</a>
       <a href="/whats-new/">What’s New</a>
@@ -35,25 +37,30 @@
       <a href="/about/">About</a>
       <a href="/gallery/">Gallery</a>
       <a href="/search/">Search</a>
+      <a href="/admin/">Admin</a>
     </nav>
   </header>
   <main>
     <div class="page-heading">
+      <img class="heading-art" src="/artwork/boofbox/scene-1.svg" alt="" width="600" height="320">
       <h1>Downloads</h1>
       <p>Pick an app and your platform. Check the release notes before switching builds.</p>
-      <div class="actions"><a class="button" href="/gallery/">Browse the gallery</a></div>
-      <nav class="jump-links" aria-label="Apps">
-        <a href="#boofbox">BoofBox Mobile</a>
-        <a href="#boofbox-friends">BoofBox Friends</a>
-        <a href="#movie-night">Movie Night</a>
-        <a href="#game-harbor">Game Harbor</a>
-        <a href="#franks-journey">Frank’s Journey</a>
-        <a href="#frankly">Frankly</a>
-        <a href="#hdr-stream-check">HDR Stream Check</a>
-      </nav>
     </div>
-    <div class="grid">
-      <section class="panel wide boofbox" id="boofbox" aria-labelledby="boofbox-title">
+    <div data-disclosure-index>
+      <nav class="app-list" aria-label="Apps">
+        <a class="app-row" href="#boofbox"><img class="penguin" src="/artwork/boofbox/scene-1.svg" alt="" width="70" height="58"><span><strong>BoofBox Mobile</strong><small>Android</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+        <a class="app-row" href="#boofbox-friends"><img class="penguin" src="/artwork/boofbox/scene-2.svg" alt="" width="70" height="58"><span><strong>BoofBox Friends</strong><small>TV access by invitation</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+        <a class="app-row" href="#movie-night"><img class="penguin" src="/artwork/boofbox/scene-2.svg" alt="" width="70" height="58"><span><strong>Movie Night</strong><small>Android</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+        <a class="app-row" href="#game-harbor"><img class="lighthouse" src="/artwork/showcase/harbor.svg" alt="" width="70" height="58"><span><strong>Game Harbor</strong><small>Windows · Linux · Android</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+        <a class="app-row" href="#franks-journey"><img class="journey" src="/franks-journey.png" alt="" width="70" height="58"><span><strong>Frank’s Journey</strong><small>Android</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+        <a class="app-row" href="#frankly"><img src="/artwork/showcase/frankly.svg" alt="" width="70" height="58"><span><strong>Frankly</strong><small>Android · Windows</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+        <a class="app-row" href="#hdr-stream-check"><img src="/artwork/showcase/hdr.svg" alt="" width="70" height="58"><span><strong>HDR Stream Check</strong><small>Linux</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+      </nav>
+      <a class="text-link" href="/gallery/">Browse the gallery →</a>
+    </div>
+    <a class="back-link" data-disclosure-back href="/downloads/" hidden>‹ All downloads</a>
+    <div class="grid" data-disclosure>
+      <section class="panel wide boofbox" id="boofbox" aria-labelledby="boofbox-title" data-art="/artwork/boofbox/scene-1.svg">
         <div class="boofbox-intro">
           <div class="heading-row">
             <h2 id="boofbox-title">BoofBox Mobile</h2>
@@ -77,14 +84,14 @@
         <p class="boofbox-install">Open the app with an internet connection to finish setup. You can check your connection during setup or under <strong>Settings → Playback</strong>.</p>
         <p class="boofbox-install">To install the APK, turn on <strong>“Allow from this source”</strong> for the browser or file manager you use to open the APK.</p>
       </section>
-      <section class="panel" id="boofbox-friends">
+      <section class="panel" id="boofbox-friends" data-art="/artwork/boofbox/scene-2.svg">
         <div class="heading-row">
           <h2>BoofBox Friends</h2>
           <span class="tag preview">Invite only</span>
         </div>
         <p>On Android phones, install BoofBox Mobile above for automatic setup. The invite-only TV app is available through the Friends download page.</p>
       </section>
-      <section class="panel" id="movie-night">
+      <section class="panel" id="movie-night" data-art="/artwork/boofbox/scene-2.svg">
         <div class="heading-row">
           <h2>Movie Night</h2>
           <span class="tag">v0.13.0</span>
@@ -95,7 +102,7 @@
           <a class="button" href="https://github.com/chasefkss-creator/boof.life/releases/tag/movie-night-0.13.0">Release and checksum</a>
         </div>
       </section>
-      <section class="panel wide" id="game-harbor" data-published="2026-12-31T00:00:40Z">
+      <section class="panel wide" id="game-harbor" data-published="2026-12-31T00:00:40Z" data-art="/artwork/showcase/harbor.svg">
         <div class="heading-row">
           <h2>Game Harbor</h2>
           <span class="tag preview" data-harbor="badge">Lighthouse Preview 27 · In testing</span>
@@ -123,7 +130,7 @@
           </ul>
         </details>
       </section>
-      <section class="panel" id="franks-journey">
+      <section class="panel" id="franks-journey" data-art="/franks-journey.png">
         <div class="heading-row">
           <h2>Frank’s Journey</h2>
           <span class="tag">v1.4</span>
@@ -141,7 +148,7 @@
           </div>
         </details>
       </section>
-      <section class="panel" id="frankly">
+      <section class="panel" id="frankly" data-art="/artwork/showcase/frankly.svg">
         <div class="heading-row">
           <h2>Frankly</h2>
           <span class="tag preview">Invite only</span>
@@ -159,7 +166,7 @@
           </div>
         </details>
       </section>
-      <section class="panel" id="hdr-stream-check">
+      <section class="panel" id="hdr-stream-check" data-art="/artwork/showcase/hdr.svg">
         <div class="heading-row">
           <h2>HDR Stream Check</h2>
           <span class="tag">v0.1.0</span>
@@ -176,5 +183,6 @@
     <span>© 2026 Chase</span><a href="/admin/">Admin</a>
     <a href="/support/">Installation help</a>
   </footer>
+  <script src="/showcase.js"></script>
 </body>
 </html>

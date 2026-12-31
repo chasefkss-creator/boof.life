@@ -32,9 +32,6 @@
 }
 @media (max-width: 700px) {
   .ops-columns, .ops-directory { grid-template-columns: minmax(0, 1fr); gap: 8px }
-  .release-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
-  .release-nav button { padding: 10px 5px }
-  .release-nav #exit { margin: 0 }
   #ops-metrics { gap: 14px; padding: 14px }
   #ops-metrics strong { font-size: 1rem }
   .ops-columns article, .ops-access article { padding: 13px }
