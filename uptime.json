@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-31T01:15:01.821380+00:00",
+  "checkedAt": "2026-12-31T01:30:08.435992+00:00",
   "services": {
     "website": {
       "ok": true,
@@ -9,8 +9,8 @@
           "total": 91
         },
         "2026-12-31": {
-          "passed": 6,
-          "total": 6
+          "passed": 7,
+          "total": 7
         }
       }
     },
@@ -22,8 +22,8 @@
           "total": 91
         },
         "2026-12-31": {
-          "passed": 6,
-          "total": 6
+          "passed": 7,
+          "total": 7
         }
       }
     },
@@ -35,8 +35,8 @@
           "total": 91
         },
         "2026-12-31": {
-          "passed": 6,
-          "total": 6
+          "passed": 7,
+          "total": 7
         }
       }
     },
@@ -48,8 +48,8 @@
           "total": 91
         },
         "2026-12-31": {
-          "passed": 6,
-          "total": 6
+          "passed": 7,
+          "total": 7
         }
       }
     },
@@ -61,8 +61,8 @@
           "total": 91
         },
         "2026-12-31": {
-          "passed": 6,
-          "total": 6
+          "passed": 7,
+          "total": 7
         }
       }
     },
@@ -74,8 +74,8 @@
           "total": 91
         },
         "2026-12-31": {
-          "passed": 6,
-          "total": 6
+          "passed": 7,
+          "total": 7
         }
       }
     },
@@ -87,8 +87,8 @@
           "total": 91
         },
         "2026-12-31": {
-          "passed": 6,
-          "total": 6
+          "passed": 7,
+          "total": 7
         }
       }
     },
@@ -100,8 +100,8 @@
           "total": 91
         },
         "2026-12-31": {
-          "passed": 6,
-          "total": 6
+          "passed": 7,
+          "total": 7
         }
       }
     }
