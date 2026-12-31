@@ -91,9 +91,8 @@ class StatusAdminTest(unittest.TestCase):
 
     def test_static_allowlist(self):
         for path in ("/admin/", "/status/", "/admin/app.js", "/admin/app.js?v=1"):
-            self.assertEqual(self.request("GET", "/site-navigation.js"), (200, b"nav"))
-        self.assertEqual(self.request("GET", "/secret.js")[0], 404)
-        self.assertEqual(self.request("GET", path)[0], 200, path)
+            self.assertEqual(self.request("GET", path)[0], 200, path)
+        self.assertEqual(self.request("GET", "/site-navigation.js"), (200, b"nav"))
         self.assertEqual(self.request("GET", "/admin")[0], 308)
         for path in (
             "/", "/secret.js", "/README.md", "/.git/config", "/tools/status_admin.py",

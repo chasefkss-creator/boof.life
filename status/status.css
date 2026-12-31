@@ -173,6 +173,7 @@ textarea { resize: vertical }
   .banner { padding: 0 20px 22px; margin: 22px 0 }
   .banner::before, .banner-art {
     position: relative;
+    inset: auto;
     margin: 0 -20px 12px;
     aspect-ratio: 2.6;
   }
