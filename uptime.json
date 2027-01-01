@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-01T00:15:01.285315+00:00",
+  "checkedAt": "2027-01-01T00:30:07.904850+00:00",
   "services": {
     "website": {
       "ok": true,
@@ -13,8 +13,8 @@
           "total": 96
         },
         "2027-01-01": {
-          "passed": 2,
-          "total": 2
+          "passed": 3,
+          "total": 3
         }
       }
     },
@@ -30,8 +30,8 @@
           "total": 96
         },
         "2027-01-01": {
-          "passed": 2,
-          "total": 2
+          "passed": 3,
+          "total": 3
         }
       }
     },
@@ -47,8 +47,8 @@
           "total": 96
         },
         "2027-01-01": {
-          "passed": 2,
-          "total": 2
+          "passed": 3,
+          "total": 3
         }
       }
     },
@@ -64,8 +64,8 @@
           "total": 96
         },
         "2027-01-01": {
-          "passed": 2,
-          "total": 2
+          "passed": 3,
+          "total": 3
         }
       }
     },
@@ -81,8 +81,8 @@
           "total": 96
         },
         "2027-01-01": {
-          "passed": 2,
-          "total": 2
+          "passed": 3,
+          "total": 3
         }
       }
     },
@@ -98,8 +98,8 @@
           "total": 96
         },
         "2027-01-01": {
-          "passed": 2,
-          "total": 2
+          "passed": 3,
+          "total": 3
         }
       }
     },
@@ -115,8 +115,8 @@
           "total": 96
         },
         "2027-01-01": {
-          "passed": 2,
-          "total": 2
+          "passed": 3,
+          "total": 3
         }
       }
     },
@@ -132,8 +132,8 @@
           "total": 96
         },
         "2027-01-01": {
-          "passed": 2,
-          "total": 2
+          "passed": 3,
+          "total": 3
         }
       }
     }
